@@ -156,9 +156,9 @@ void __fastcall OBJECTS_InitFunction17_Waypoint(D2ObjInitFnStrc* pOp)
         if (pObjectRoomCoord->pRoom == pOp->pRoom
             || (pOp->pRoom && DungeonTestRoomGame(pOp->pRoom, pObjectRoomCoord->nX, pObjectRoomCoord->nY)))
         {
-            if (!pOp->pObject || pOp->pObject->dwAnimMode == OBJMODE_NEUTRAL)
+            if (!pOp->pObject || pOp->pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
             {
-                UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPERATING);
+                UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPERATING);
 
                 D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pOp->pObject ? pOp->pObject->dwClassId : -1);
                 EVENT_SetEvent(pOp->pGame, pOp->pObject, EVENTTYPE_ENDANIM, pOp->pGame->dwGameFrame + (pObjectsTxtRecord->dwFrameCnt[1] >> 8), 0, 0);
@@ -174,7 +174,7 @@ void __fastcall OBJECTS_InitFunction17_Waypoint(D2ObjInitFnStrc* pOp)
 
     if (DUNGEON_IsRoomInTown(pOp->pRoom))
     {
-        UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+        UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
     }
 }
 

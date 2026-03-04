@@ -53,7 +53,7 @@ void __fastcall ACT3Q0_InitQuestData(D2QuestDataStrc* pQuestData)
 	memset(pQuestDataEx, 0x00, sizeof(D2Act3Quest0Strc));
 	pQuestData->pQuestDataEx = pQuestDataEx;
 
-	pQuestData->nQuestFilter = QUESTSTATEFLAG_A3Q0;
+	pQuestData->nQuestFilter = ACT3_PROLOGUE_SEEN;
 	pQuestData->pfStatusFilter = ACT3Q0_StatusFilterCallback;
 	pQuestData->pfActiveFilter = ACT3Q0_ActiveFilterCallback;
 }
@@ -69,8 +69,8 @@ void __fastcall ACT3Q0_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestData->pGame->nDifficulty];
 	if (pQuestArg->nMessageIndex == 465 || pQuestArg->nMessageIndex == 466)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q0, QFLAG_REWARDGRANTED);
-		QUESTS_SetGlobalState(pQuestData->pGame, QUESTSTATEFLAG_A3Q0, QFLAG_PRIMARYGOALDONE);
+		QUESTRECORD_SetQuestState(pQuestFlags, ACT3_PROLOGUE_SEEN, QFLAG_REWARDGRANTED);
+		QUESTS_SetGlobalState(pQuestData->pGame, ACT3_PROLOGUE_SEEN, QFLAG_PRIMARYGOALDONE);
 	}
 }
 
@@ -82,7 +82,7 @@ void __fastcall ACT3Q0_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 		return;
 	}
 
-	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], QUESTSTATEFLAG_A3Q0, QFLAG_REWARDGRANTED))
+	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], ACT3_PROLOGUE_SEEN, QFLAG_REWARDGRANTED))
 	{
 		return;
 	}
@@ -100,15 +100,15 @@ void __fastcall ACT3Q0_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 //D2Game.0x6FCA6CB0
 bool __fastcall ACT3Q0_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNpcId, D2UnitStrc* pPlayer, D2BitBufferStrc* pQuestFlags, D2UnitStrc* pNPC)
 {
-	return nNpcId == MONSTER_HRATLI && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q0, QFLAG_REWARDGRANTED);
+	return nNpcId == MONSTER_HRATLI && !QUESTRECORD_GetQuestState(pQuestFlags, ACT3_PROLOGUE_SEEN, QFLAG_REWARDGRANTED);
 }
 
 //D2Game.0x6FCA6CE0
 void __fastcall ACT3Q0_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
-	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], QUESTSTATEFLAG_A3Q0, QFLAG_REWARDGRANTED) == 1)
+	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], ACT3_PROLOGUE_SEEN, QFLAG_REWARDGRANTED) == 1)
 	{
-		QUESTS_SetGlobalState(pQuestData->pGame, QUESTSTATEFLAG_A3Q0, QFLAG_PRIMARYGOALDONE);
+		QUESTS_SetGlobalState(pQuestData->pGame, ACT3_PROLOGUE_SEEN, QFLAG_PRIMARYGOALDONE);
 	}
 }
 
@@ -116,7 +116,7 @@ void __fastcall ACT3Q0_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData,
 void __fastcall OBJECTS_InitFunction49_HratliStart(D2ObjInitFnStrc* pOp)
 {
 	D2QuestDataStrc* pQuestData = QUESTS_GetQuestData(pOp->pGame, QUEST_A3Q0_HRATLIGOSSIP);
-	if (!pQuestData || QUESTS_GetGlobalState(pOp->pGame, QUESTSTATEFLAG_A3Q0, QFLAG_PRIMARYGOALDONE))
+	if (!pQuestData || QUESTS_GetGlobalState(pOp->pGame, ACT3_PROLOGUE_SEEN, QFLAG_PRIMARYGOALDONE))
 	{
 		return;
 	}
@@ -149,7 +149,7 @@ void __fastcall OBJECTS_InitFunction50_HratliEnd(D2ObjInitFnStrc* pOp)
 	pQuestDataEx->nHratliX = pOp->nX;
 	pQuestDataEx->nHratliY = pOp->nY;
 
-	if (!QUESTS_GetGlobalState(pOp->pGame, QUESTSTATEFLAG_A3Q0, QFLAG_PRIMARYGOALDONE) || pQuestDataEx->bHratliEndCreated)
+	if (!QUESTS_GetGlobalState(pOp->pGame, ACT3_PROLOGUE_SEEN, QFLAG_PRIMARYGOALDONE) || pQuestDataEx->bHratliEndCreated)
 	{
 		return;
 	}

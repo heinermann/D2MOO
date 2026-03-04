@@ -41,7 +41,7 @@ void __fastcall ACT2Q8_InitQuestData(D2QuestDataStrc* pQuestData)
 	pQuestDataEx->unk0x00[0] = 0;
 	pQuestDataEx->unk0x00[1] = 0;
 
-	pQuestData->nQuestFilter = QUESTSTATEFLAG_A2Q8;
+	pQuestData->nQuestFilter = GUARD_IN_DESERT_WARNING_COMPLETE;
 	pQuestData->pfStatusFilter = ACT2Q8_StatusFilterCallback;
 	pQuestData->pfActiveFilter = ACT2Q8_ActiveFilterCallback;
 }
@@ -51,7 +51,7 @@ void __fastcall ACT2Q8_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 {
 	if (pQuestArg->nNPCNo == MONSTER_ACT2GUARD5 && pQuestArg->nMessageIndex == 303)
 	{
-		QUESTRECORD_SetQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], QUESTSTATEFLAG_A2Q8, 0);
+		QUESTRECORD_SetQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], GUARD_IN_DESERT_WARNING_COMPLETE, 0);
 	}
 }
 
@@ -76,7 +76,7 @@ void __fastcall ACT2Q8_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 	}
 
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestData->pGame->nDifficulty];
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDPENDING) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDGRANTED))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDPENDING) && !QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDGRANTED))
 	{
 		QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, MONSTER_ACT2GUARD5, 0);
 	}
@@ -98,9 +98,9 @@ bool __fastcall ACT2Q8_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNp
 	}
 
 	return pQuestData->bNotIntro && pQuestData->fState < 2
-		&& QUESTS_GetGlobalState(pQuest->pGame, QUESTSTATEFLAG_A2Q3, QFLAG_PRIMARYGOALDONE)
-		&& !QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDPENDING)
-		&& !QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDGRANTED);
+		&& QUESTS_GetGlobalState(pQuest->pGame, TAINTED_SUN_COMPLETE, QFLAG_PRIMARYGOALDONE)
+		&& !QUESTRECORD_GetQuestState(pFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDPENDING)
+		&& !QUESTRECORD_GetQuestState(pFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDGRANTED);
 }
 
 //

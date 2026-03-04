@@ -1036,7 +1036,7 @@ D2UnitStrc* __fastcall SUNIT_CreatePresetUnit(D2GameStrc* pGame, D2ActiveRoomStr
             }
 
             D2ItemDropStrc itemDrop = {};
-            itemDrop.nQuality = ITEMQUAL_NORMAL;
+            itemDrop.nQuality = ITEMMODTYPE_NORMAL;
             itemDrop.nItemLvl = DUNGEON_GetLevelIdFromRoom(pRoom);
             if (!D2GAME_InitItemStats_6FC4E520(pGame, &pUnit, &itemDrop, 1))
             {

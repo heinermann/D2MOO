@@ -144,14 +144,14 @@ D2NPCMessageTableStrc gpAct2Q4NpcMessages[] =
 //D2Game.0x6FCA25C0
 bool __fastcall ACT2Q4_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNpcId, D2UnitStrc* pPlayer, D2BitBufferStrc* pQuestFlags, D2UnitStrc* pNPC)
 {
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDGRANTED) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDGRANTED) == 1)
 	{
 		return false;
 	}
 
 	if (nNpcId == MONSTER_ACT2GUARD2)
 	{
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDPENDING) == 1)
+		if (QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDPENDING) == 1)
 		{
 			return false;
 		}
@@ -159,19 +159,19 @@ bool __fastcall ACT2Q4_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNp
 		D2Act2Quest4Strc* pQuestDataEx = (D2Act2Quest4Strc*)pQuest->pQuestDataEx;
 		if (pQuestDataEx->nHaremBlockerObjectMode)
 		{
-			if (pQuestDataEx->nHaremBlockerObjectMode != OBJMODE_OPENED || !pQuestDataEx->bIsHaremBlockerNeutral)
+			if (pQuestDataEx->nHaremBlockerObjectMode != OBJECT_MODE_OPENED || !pQuestDataEx->bIsHaremBlockerNeutral)
 			{
 				return false;
 			}
 
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_CUSTOM4))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_CUSTOM4))
 			{
 				return true;
 			}
 		}
 		else
 		{
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_CUSTOM3))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_CUSTOM3))
 			{
 				return true;
 			}
@@ -179,24 +179,24 @@ bool __fastcall ACT2Q4_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNp
 	}
 	else if (nNpcId == MONSTER_DROGNAN)
 	{
-		if (pQuest->fState != 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDPENDING))
+		if (pQuest->fState != 1 || QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDPENDING))
 		{
 			return false;
 		}
 
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDGRANTED))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDGRANTED))
 		{
 			return true;
 		}
 	}
 	else if (nNpcId == MONSTER_JERHYN)
 	{
-		if (pQuest->fState != 2 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDPENDING))
+		if (pQuest->fState != 2 || QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDPENDING))
 		{
 			return false;
 		}
 
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDGRANTED))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDGRANTED))
 		{
 			return true;
 		}
@@ -210,9 +210,9 @@ int32_t __fastcall ACT2Q4_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitSt
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_COMPLETEDBEFORE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_PRIMARYGOALDONE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_COMPLETEDNOW))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_COMPLETEDBEFORE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_PRIMARYGOALDONE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_COMPLETEDNOW))
 	{
 		QUESTS_StatusCyclerEx(pGame, pUnit, QUEST_A2Q4_HORAZONTOME);
 	}
@@ -223,7 +223,7 @@ int32_t __fastcall ACT2Q4_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitSt
 int32_t __fastcall ACT2Q4_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDPENDING) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDPENDING) == 1)
 	{
 		return 0;
 	}
@@ -236,21 +236,21 @@ int32_t __fastcall ACT2Q4_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D
 
 	if (pQuestData->fState == 2)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_STARTED);
+		QUESTRECORD_SetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_STARTED);
 	}
 	else if (pQuestData->fState == 3)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_LEAVETOWN);
+		QUESTRECORD_SetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_LEAVETOWN);
 	}
 	else if (pQuestData->fState == 4)
 	{
 		if (pQuestData->fLastState == 2 || pQuestData->fLastState == 3)
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_ENTERAREA);
+			QUESTRECORD_SetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_ENTERAREA);
 		}
 		else if (pQuestData->fLastState == 4)
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_CUSTOM1);
+			QUESTRECORD_SetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_CUSTOM1);
 		}
 	}
 
@@ -262,14 +262,14 @@ int32_t __fastcall ACT2Q4_IsHaremBlockerObjectOpened(D2GameStrc* pGame)
 {
 	D2QuestDataStrc* pQuestData = QUESTS_GetQuestData(pGame, QUEST_A2Q4_HORAZONTOME);
 
-	return pQuestData && ((D2Act2Quest4Strc*)pQuestData->pQuestDataEx)->nHaremBlockerObjectMode == OBJMODE_OPENED;
+	return pQuestData && ((D2Act2Quest4Strc*)pQuestData->pQuestDataEx)->nHaremBlockerObjectMode == OBJECT_MODE_OPENED;
 }
 
 //D2Game.0x6FCA27B0
 void __fastcall ACT2Q4_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDPENDING) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDPENDING) == 1)
 	{
 		return;
 	}
@@ -286,12 +286,12 @@ void __fastcall ACT2Q4_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitS
 		return;
 	}
 
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_PRIMARYGOALDONE);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDPENDING);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDGRANTED);
-	QUESTRECORD_ResetIntermediateStateFlags(pQuestFlags, QUESTSTATEFLAG_A2Q4);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_CUSTOM4);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_CUSTOM3);
+	QUESTRECORD_SetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_PRIMARYGOALDONE);
+	QUESTRECORD_SetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDPENDING);
+	QUESTRECORD_SetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDGRANTED);
+	QUESTRECORD_ResetIntermediateStateFlags(pQuestFlags, ARCANE_SANCTUARY_COMPLETE);
+	QUESTRECORD_SetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_CUSTOM4);
+	QUESTRECORD_SetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_CUSTOM3);
 }
 
 //D2Game.0x6FCA2840
@@ -308,7 +308,7 @@ void __fastcall ACT2Q4_InitQuestData(D2QuestDataStrc* pQuestData)
 	pQuestData->bActive = 1;
 	pQuestData->fState = 0;
 	pQuestData->pQuestDataEx = D2_ALLOC_STRC_POOL(pQuestData->pGame->pMemoryPool, D2Act2Quest4Strc);
-	pQuestData->nQuestFilter = QUESTSTATEFLAG_A2Q4;
+	pQuestData->nQuestFilter = ARCANE_SANCTUARY_COMPLETE;
 	pQuestData->pfStatusFilter = 0;
 	pQuestData->nInitNo = 5;
 	pQuestData->pfActiveFilter = ACT2Q4_ActiveFilterCallback;
@@ -359,11 +359,11 @@ void __fastcall ACT2Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 	{
 		if (nMessageIndex == 186)
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_CUSTOM3);
+			QUESTRECORD_SetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_CUSTOM3);
 		}
 		else if (nMessageIndex > 186 && nMessageIndex <= 189)
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_CUSTOM4);
+			QUESTRECORD_SetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_CUSTOM4);
 		}
 	}
 	else
@@ -372,9 +372,9 @@ void __fastcall ACT2Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 			|| nMessageIndex == 405 || nMessageIndex == 407 || nMessageIndex == 402 || nMessageIndex == 401 || nMessageIndex == 404)
 		{
 			QUESTS_NPCActivateSpeeches(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
-			if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDPENDING))
+			if (QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDPENDING))
 			{
-				QUESTRECORD_ClearQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDPENDING);
+				QUESTRECORD_ClearQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDPENDING);
 
 				QUESTS_AddPlayerGUID(&pQuestData->tPlayerGUIDs, (pQuestArg->pPlayer ? pQuestArg->pPlayer->dwUnitId : -1));
 			}
@@ -411,12 +411,12 @@ void __fastcall ACT2Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 				pQuestDataEx->bDrognanActivated = 1;
 				pQuestDataEx->bPalaceOpen = 1;
 
-				if (pQuestDataEx->nHaremBlockerObjectMode == OBJMODE_NEUTRAL)
+				if (pQuestDataEx->nHaremBlockerObjectMode == OBJECT_MODE_NEUTRAL)
 				{
 					pQuestDataEx->bIsHaremBlockerNeutral = 1;
 				}
 
-				pQuestDataEx->nHaremBlockerObjectMode = OBJMODE_OPENED;
+				pQuestDataEx->nHaremBlockerObjectMode = OBJECT_MODE_OPENED;
 				SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, 0, ACT2Q4_UnitIterate_UpdateQuestStateFlags);
 
 				if (pQuestDataEx->bHaremBlockerInitialized == 1)
@@ -424,7 +424,7 @@ void __fastcall ACT2Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 					D2UnitStrc* pHaremBlocker = SUNIT_GetServerUnit(pQuestData->pGame, UNIT_OBJECT, pQuestDataEx->nHaremBlockerGUID);
 					if (pHaremBlocker)
 					{
-						UNITS_ChangeAnimMode(pHaremBlocker, OBJMODE_OPENED);
+						UNITS_ChangeAnimMode(pHaremBlocker, OBJECT_MODE_OPENED);
 						UNITS_FreeCollisionPath(pHaremBlocker);
 					}
 				}
@@ -473,7 +473,7 @@ void __fastcall ACT2Q4_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 		}
 	}
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDPENDING))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDPENDING))
 	{
 		QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, nNpcId, 4);
 	}
@@ -481,8 +481,8 @@ void __fastcall ACT2Q4_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 	{
 		QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, nNpcId, 5);
 	}
-	else if (pQuestData->fState && pQuestData->bNotIntro && QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDGRANTED) != 1
-		&& (pQuestData->fState < 5 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_PRIMARYGOALDONE)))
+	else if (pQuestData->fState && pQuestData->bNotIntro && QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDGRANTED) != 1
+		&& (pQuestData->fState < 5 || QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_PRIMARYGOALDONE)))
 	{
 		const int32_t nIndex = nIndices[pQuestData->fState];
 		if (nIndex != -1 && nIndex < 12)
@@ -521,8 +521,8 @@ void __fastcall ACT2Q4_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2Qu
 	else if (pQuestArg->nNewLevel == LEVEL_HAREMLEV1)
 	{
 		D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestData->pGame->nDifficulty];
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_CUSTOM4);
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_CUSTOM3);
+		QUESTRECORD_SetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_CUSTOM4);
+		QUESTRECORD_SetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_CUSTOM3);
 	}
 
 	if (pQuestArg->nOldLevel == LEVEL_LUTGHOLEIN)
@@ -571,7 +571,7 @@ void __fastcall ACT2Q4_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2Qu
 		QUESTS_QuickRemovePlayerGUID(pQuestData, pQuestArg);
 
 		D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDGRANTED) != 1 && QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDPENDING) != 1 && pQuestData->fState == 3)
+		if (QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDGRANTED) != 1 && QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDPENDING) != 1 && pQuestData->fState == 3)
 		{
 			QUESTS_StateDebug(pQuestData, 4, __FILE__, __LINE__);
 			SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, 0, ACT2Q4_UnitIterate_UpdateQuestStateFlags);
@@ -678,17 +678,17 @@ void __fastcall ACT2Q4_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData,
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
 	D2Act2Quest4Strc* pQuestDataEx = (D2Act2Quest4Strc*)pQuestData->pQuestDataEx;
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_REWARDGRANTED))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_REWARDGRANTED))
 	{
 		pQuestDataEx->bPalaceOpen = 1;
-		pQuestDataEx->nHaremBlockerObjectMode = OBJMODE_OPENED;
+		pQuestDataEx->nHaremBlockerObjectMode = OBJECT_MODE_OPENED;
 	}
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDPENDING) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDPENDING) == 1)
 	{
-		QUESTS_SetGlobalState(pQuestData->pGame, QUESTSTATEFLAG_A2Q4, QFLAG_PRIMARYGOALDONE);
+		QUESTS_SetGlobalState(pQuestData->pGame, ARCANE_SANCTUARY_COMPLETE, QFLAG_PRIMARYGOALDONE);
 		pQuestDataEx->bPalaceOpen = 1;
-		pQuestDataEx->nHaremBlockerObjectMode = OBJMODE_OPENED;
+		pQuestDataEx->nHaremBlockerObjectMode = OBJECT_MODE_OPENED;
 		return;
 	}
 
@@ -698,40 +698,40 @@ void __fastcall ACT2Q4_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData,
 		pQuestData->fState = 1;
 	}
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_CUSTOM1) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_CUSTOM1) == 1)
 	{
 		pQuestData->fLastState = 4;
 		pQuestData->fState = 4;
 	}
-	else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_ENTERAREA) == 1)
+	else if (QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_ENTERAREA) == 1)
 	{
 		pQuestData->fLastState = 3;
 		pQuestData->fState = 4;
 	}
-	else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_LEAVETOWN) == 1)
+	else if (QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_LEAVETOWN) == 1)
 	{
 		pQuestData->fLastState = 3;
 		pQuestData->fState = 3;
 	}
-	else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_STARTED) == 1)
+	else if (QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_STARTED) == 1)
 	{
 		pQuestData->fLastState = 2;
 		pQuestData->fState = 2;
 	}
-	else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q2, QFLAG_REWARDGRANTED) != 1)
+	else if (QUESTRECORD_GetQuestState(pQuestFlags, STAFF_OF_MANY_PARTS_COMPLETE, QFLAG_REWARDGRANTED) != 1)
 	{
 		return;
 	}
 
 	pQuestDataEx->bPalaceOpen = 1;
-	pQuestDataEx->nHaremBlockerObjectMode = OBJMODE_OPENED;
+	pQuestDataEx->nHaremBlockerObjectMode = OBJECT_MODE_OPENED;
 }
 
 //D2Game.0x6FCA3320
 void __fastcall ACT2Q4_InitializeJerhynStartObject(D2QuestDataStrc* pQuestData, D2ObjInitFnStrc* pOp)
 {
 	D2Act2Quest4Strc* pQuestDataEx = (D2Act2Quest4Strc*)pQuestData->pQuestDataEx;
-	if (pQuestDataEx->bJerhynPalaceInitialized || QUESTS_GetGlobalState(pQuestData->pGame, QUESTSTATEFLAG_A2Q0, QFLAG_PRIMARYGOALDONE) || QUESTS_GetGlobalState(pQuestData->pGame, QUESTSTATEFLAG_A2Q4, QFLAG_PRIMARYGOALDONE))
+	if (pQuestDataEx->bJerhynPalaceInitialized || QUESTS_GetGlobalState(pQuestData->pGame, ACT2_PROLOGUE_SEEN, QFLAG_PRIMARYGOALDONE) || QUESTS_GetGlobalState(pQuestData->pGame, ARCANE_SANCTUARY_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		return;
 	}
@@ -761,7 +761,7 @@ void __fastcall ACT2Q4_InitializeJerhynStartObject(D2QuestDataStrc* pQuestData, 
 void __fastcall ACT2Q4_InitializeJerhynPalaceObject(D2QuestDataStrc* pQuestData, D2ObjInitFnStrc* pOp)
 {
 	D2Act2Quest4Strc* pQuestDataEx = (D2Act2Quest4Strc*)pQuestData->pQuestDataEx;
-	if (QUESTS_GetGlobalState(pQuestData->pGame, QUESTSTATEFLAG_A2Q6, QFLAG_PRIMARYGOALDONE) != 1)
+	if (QUESTS_GetGlobalState(pQuestData->pGame, SEVEN_TOMBS_COMPLETE, QFLAG_PRIMARYGOALDONE) != 1)
 	{
 		pQuestDataEx->pGuardCoords.nX = pOp->nX + 1;
 		pQuestDataEx->pGuardCoords.nY = pOp->nY;
@@ -780,7 +780,7 @@ void __fastcall ACT2Q4_InitializeJerhynPalaceObject(D2QuestDataStrc* pQuestData,
 		return;
 	}
 
-	if (!QUESTS_GetGlobalState(pQuestData->pGame, QUESTSTATEFLAG_A2Q0, QFLAG_PRIMARYGOALDONE) && !QUESTS_GetGlobalState(pQuestData->pGame, QUESTSTATEFLAG_A2Q1, QFLAG_PRIMARYGOALDONE))
+	if (!QUESTS_GetGlobalState(pQuestData->pGame, ACT2_PROLOGUE_SEEN, QFLAG_PRIMARYGOALDONE) && !QUESTS_GetGlobalState(pQuestData->pGame, RADAMENTS_LAIR_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pQuestData->pGame, QUEST_A2Q6_DURIEL);
 		if (pQuest && pQuest->bNotIntro && pQuest->fState < 2)
@@ -822,7 +822,7 @@ void __fastcall ACT2Q4_InitializeHaremBlockerObject(D2QuestDataStrc* pQuestData,
 		return;
 	}
 
-	pQuestDataEx->nHaremBlockerObjectMode = OBJMODE_NEUTRAL;
+	pQuestDataEx->nHaremBlockerObjectMode = OBJECT_MODE_NEUTRAL;
 	pQuestDataEx->pHaremBlockerCoords.nX = pCoord.nX - 2;
 	pQuestDataEx->pHaremBlockerCoords.nY = pCoord.nY - 1;
 
@@ -865,7 +865,7 @@ void __fastcall OBJECTS_InitFunction30_HaremBlocker(D2ObjInitFnStrc* pOp)
 	}
 	pQuestDataEx->nHaremBlockerGUID = nUnitId;
 
-	if (pQuestDataEx->nHaremBlockerObjectMode == OBJMODE_OPENED)
+	if (pQuestDataEx->nHaremBlockerObjectMode == OBJECT_MODE_OPENED)
 	{
 		UNITS_FreeCollisionPath(pOp->pObject);
 	}
@@ -894,7 +894,7 @@ int32_t __fastcall ACT2Q4_HasGuardMovedToEndPosition(D2GameStrc* pGame)
 	D2Act2Quest4Strc* pQuestDataEx = (D2Act2Quest4Strc*)pQuestData->pQuestDataEx;
 	if (!pQuestDataEx->unk0x18 && !pQuestDataEx->unk0x19)
 	{
-		return pQuestDataEx->nHaremBlockerObjectMode == OBJMODE_OPENED;
+		return pQuestDataEx->nHaremBlockerObjectMode == OBJECT_MODE_OPENED;
 	}
 
 	return 0;
@@ -947,7 +947,7 @@ void __fastcall ACT2Q4_GetAndUpdatePalaceNpcState(D2GameStrc* pGame, D2UnitStrc*
 	}
 
 	D2QuestDataStrc* pQuestData13 = QUESTS_GetQuestData(pGame, QUEST_A2Q6_DURIEL);
-	if (QUESTS_GetGlobalState(pGame, QUESTSTATEFLAG_A2Q4, QFLAG_PRIMARYGOALDONE) || QUESTS_GetGlobalState(pGame, QUESTSTATEFLAG_A2Q6, QFLAG_PRIMARYGOALDONE) || !pQuestData13 || !pQuestData13->bNotIntro || pQuestData13->fState >= 2 || pQuestDataEx->unk0x14)
+	if (QUESTS_GetGlobalState(pGame, ARCANE_SANCTUARY_COMPLETE, QFLAG_PRIMARYGOALDONE) || QUESTS_GetGlobalState(pGame, SEVEN_TOMBS_COMPLETE, QFLAG_PRIMARYGOALDONE) || !pQuestData13 || !pQuestData13->bNotIntro || pQuestData13->fState >= 2 || pQuestDataEx->unk0x14)
 	{
 		*a3 = 1;
 		*pIdle = 0;
@@ -1030,7 +1030,7 @@ void __fastcall ACT2Q4_GetAndUpdatePalaceNpcState(D2GameStrc* pGame, D2UnitStrc*
 int32_t __fastcall ACT2Q4_UnitIterate_CheckDistanceToHaremBlocker(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDPENDING) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDPENDING) == 1)
 	{
 		return 0;
 	}
@@ -1065,9 +1065,9 @@ int32_t __fastcall OBJECTS_OperateFunction42_SanctuaryTome(D2ObjOperateFnStrc* p
 
 	D2UnitStrc* pObject = pOp->pObject;
 
-	if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+	if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
 	{
-		UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+		UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
 
 		D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pOp->nObjectIdx);
 		EVENT_SetEvent(pOp->pGame, pObject, EVENTTYPE_ENDANIM, pOp->pGame->dwGameFrame + (pObjectsTxtRecord->dwFrameCnt[1] >> 8), 0, 0);
@@ -1101,9 +1101,9 @@ int32_t __fastcall ACT2Q4_UnitIterate_SetCompletionFlag(D2GameStrc* pGame, D2Uni
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDGRANTED) != 1 && QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDPENDING) != 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDGRANTED) != 1 && QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDPENDING) != 1)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_COMPLETEDNOW);
+		QUESTRECORD_SetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_COMPLETEDNOW);
 	}
 
 	return 0;
@@ -1113,7 +1113,7 @@ int32_t __fastcall ACT2Q4_UnitIterate_SetCompletionFlag(D2GameStrc* pGame, D2Uni
 int32_t __fastcall ACT2Q4_UnitIterate_SetPrimaryGoalDoneForPartyMembers(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDPENDING) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDPENDING) == 1)
 	{
 		return 0;
 	}
@@ -1124,12 +1124,12 @@ int32_t __fastcall ACT2Q4_UnitIterate_SetPrimaryGoalDoneForPartyMembers(D2GameSt
 		return 0;
 	}
 
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_PRIMARYGOALDONE);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDPENDING);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDGRANTED);
-	QUESTRECORD_ResetIntermediateStateFlags(pQuestFlags, QUESTSTATEFLAG_A2Q4);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_CUSTOM4);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_CUSTOM3);
+	QUESTRECORD_SetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_PRIMARYGOALDONE);
+	QUESTRECORD_SetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDPENDING);
+	QUESTRECORD_SetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDGRANTED);
+	QUESTRECORD_ResetIntermediateStateFlags(pQuestFlags, ARCANE_SANCTUARY_COMPLETE);
+	QUESTRECORD_SetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_CUSTOM4);
+	QUESTRECORD_SetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_CUSTOM3);
 
 	const int16_t nPartyId = SUNIT_GetPartyId(pUnit);
 	if (nPartyId != -1)
@@ -1143,7 +1143,7 @@ int32_t __fastcall ACT2Q4_UnitIterate_SetPrimaryGoalDoneForPartyMembers(D2GameSt
 //D2Game.0x6FCA3C70
 int32_t __fastcall ACT2Q4_UnitIterate_UselessGoalCheck(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
-	QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A2Q4, QFLAG_PRIMARYGOALDONE);//TODO: Meant to be set?
+	QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], ARCANE_SANCTUARY_COMPLETE, QFLAG_PRIMARYGOALDONE);//TODO: Meant to be set?
 
 	return 0;
 }
@@ -1164,9 +1164,9 @@ void __fastcall OBJECTS_InitFunction29_ArcaneSanctuaryPortal(D2ObjInitFnStrc* pO
 	if (nLevelId == LEVEL_ARCANESANCTUARY)
 	{
 		UNITS_ChangeAnimMode(pOp->pObject, pQuestDataEx->nPortalModeInSanctuary);
-		if (pQuestDataEx->nPortalModeInSanctuary == OBJMODE_OPERATING)
+		if (pQuestDataEx->nPortalModeInSanctuary == OBJECT_MODE_OPERATING)
 		{
-			pQuestDataEx->nPortalModeInSanctuary = OBJMODE_OPENED;
+			pQuestDataEx->nPortalModeInSanctuary = OBJECT_MODE_OPENED;
 
 			if (pOp->pObject)
 			{
@@ -1178,9 +1178,9 @@ void __fastcall OBJECTS_InitFunction29_ArcaneSanctuaryPortal(D2ObjInitFnStrc* pO
 	else if (nLevelId == LEVEL_PALACECELLARLEV3)
 	{
 		UNITS_ChangeAnimMode(pOp->pObject, pQuestDataEx->nPortalModeInCellar);
-		if (pQuestDataEx->nPortalModeInCellar == OBJMODE_OPERATING)
+		if (pQuestDataEx->nPortalModeInCellar == OBJECT_MODE_OPERATING)
 		{
-			pQuestDataEx->nPortalModeInCellar = OBJMODE_OPENED;
+			pQuestDataEx->nPortalModeInCellar = OBJECT_MODE_OPENED;
 
 			if (pOp->pObject)
 			{
@@ -1205,16 +1205,16 @@ void __fastcall ACT2Q4_SetPortalMode(D2GameStrc* pGame, int32_t nLevelId)
 	{
 		if (!pQuestDataEx->nPortalModeInCellar)
 		{
-			pQuestDataEx->nPortalModeInCellar = OBJMODE_OPERATING;
-			pQuestDataEx->nPortalModeInSanctuary = OBJMODE_OPENED;
+			pQuestDataEx->nPortalModeInCellar = OBJECT_MODE_OPERATING;
+			pQuestDataEx->nPortalModeInSanctuary = OBJECT_MODE_OPENED;
 		}
 	}
 	else if (nLevelId == LEVEL_PALACECELLARLEV3)
 	{
 		if (!pQuestDataEx->nPortalModeInSanctuary)
 		{
-			pQuestDataEx->nPortalModeInSanctuary = OBJMODE_OPERATING;
-			pQuestDataEx->nPortalModeInCellar = OBJMODE_OPENED;
+			pQuestDataEx->nPortalModeInSanctuary = OBJECT_MODE_OPERATING;
+			pQuestDataEx->nPortalModeInCellar = OBJECT_MODE_OPENED;
 		}
 	}
 }

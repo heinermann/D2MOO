@@ -133,7 +133,7 @@ bool __fastcall ACT2Q1_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNp
 void __fastcall ACT2Q1_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_REWARDPENDING) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_REWARDPENDING) == 1)
 	{
 		return;
 	}
@@ -150,9 +150,9 @@ void __fastcall ACT2Q1_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitS
 		return;
 	}
 
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_PRIMARYGOALDONE);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_REWARDPENDING);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_CUSTOM1);
+	QUESTRECORD_SetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_PRIMARYGOALDONE);
+	QUESTRECORD_SetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_REWARDPENDING);
+	QUESTRECORD_SetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_CUSTOM1);
 	QUESTS_UpdatePlayerFlags(pGame, pUnit);
 }
 
@@ -175,7 +175,7 @@ void __fastcall ACT2Q1_InitQuestData(D2QuestDataStrc* pQuestData)
 
 	D2Act2Quest1Strc* pQuestDataEx = D2_ALLOC_STRC_POOL(pQuestData->pGame->pMemoryPool, D2Act2Quest1Strc);
 	pQuestData->pQuestDataEx = pQuestDataEx;
-	pQuestData->nQuestFilter = QUESTSTATEFLAG_A2Q1;
+	pQuestData->nQuestFilter = RADAMENTS_LAIR_COMPLETE;
 	pQuestData->pfStatusFilter = nullptr;
 	pQuestData->nInitNo = 4;
 	pQuestData->pfActiveFilter = ACT2Q1_ActiveFilterCallback;
@@ -208,9 +208,9 @@ int32_t __fastcall ACT2Q1_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitSt
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_COMPLETEDBEFORE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_PRIMARYGOALDONE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_COMPLETEDNOW))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_COMPLETEDBEFORE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_PRIMARYGOALDONE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_COMPLETEDNOW))
 	{
 		QUESTS_StatusCyclerEx(pGame, pUnit, QUEST_A2Q1_RADAMENT);
 	}
@@ -261,7 +261,7 @@ void __fastcall ACT2Q1_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 
 			if (!pQuestData->bNotIntro)
 			{
-				QUESTS_SetGlobalState(pQuestData->pGame, QUESTSTATEFLAG_A2Q1, QFLAG_PRIMARYGOALDONE);
+				QUESTS_SetGlobalState(pQuestData->pGame, RADAMENTS_LAIR_COMPLETE, QFLAG_PRIMARYGOALDONE);
 			}
 		}
 		else
@@ -293,7 +293,7 @@ void __fastcall ACT2Q1_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 int32_t __fastcall ACT2Q1_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_REWARDPENDING) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_REWARDPENDING) == 1)
 	{
 		return 0;
 	}
@@ -306,17 +306,17 @@ int32_t __fastcall ACT2Q1_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D
 
 	if (pQuestData->fState == 2)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_STARTED);
+		QUESTRECORD_SetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_STARTED);
 	}
 	else if (pQuestData->fState == 3)
 	{
 		if (pQuestData->fLastState == 1)
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_LEAVETOWN);
+			QUESTRECORD_SetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_LEAVETOWN);
 		}
 		else
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_ENTERAREA);
+			QUESTRECORD_SetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_ENTERAREA);
 		}
 	}
 
@@ -398,7 +398,7 @@ void __fastcall ACT2Q1_Callback08_MonsterKilled(D2QuestDataStrc* pQuestData, D2Q
 	for (int32_t i = 0; i < pQuestDataEx->nSkillBookDropCount; ++i)
 	{
 		int32_t nItemLevel = 0;
-		D2GAME_DropItemAtUnit_6FC4FEC0(pQuestData->pGame, pQuestArg->pTarget, ITEMQUAL_NORMAL, &nItemLevel, 0, -1, 0);
+		D2GAME_DropItemAtUnit_6FC4FEC0(pQuestData->pGame, pQuestArg->pTarget, ITEMMODTYPE_NORMAL, &nItemLevel, 0, -1, 0);
 	}
 }
 
@@ -407,9 +407,9 @@ int32_t __fastcall ACT2Q1_UnitIterate_SetCompletionFlag(D2GameStrc* pGame, D2Uni
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_REWARDGRANTED) != 1 && QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_REWARDPENDING) != 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_REWARDGRANTED) != 1 && QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_REWARDPENDING) != 1)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_COMPLETEDNOW);
+		QUESTRECORD_SetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_COMPLETEDNOW);
 		QUESTS_SendLogUpdateEx(pUnit, QUEST_A2Q1_RADAMENT, 0);
 	}
 
@@ -461,7 +461,7 @@ int32_t __fastcall ACT2Q1_UnitIterate_SetPrimaryGoalDoneForPartyMembers(D2GameSt
 
 	QUESTRECORD_SetQuestState(pQuestFlags, pQuestData->nQuestFilter, QFLAG_PRIMARYGOALDONE);
 	QUESTRECORD_SetQuestState(pQuestFlags, pQuestData->nQuestFilter, QFLAG_REWARDPENDING);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_CUSTOM1);
+	QUESTRECORD_SetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_CUSTOM1);
 	QUESTS_UpdatePlayerFlags(pQuestData->pGame, pUnit);
 	
 	const int16_t nPartyId = SUNIT_GetPartyId(pUnit);
@@ -491,7 +491,7 @@ bool __fastcall ACT2Q1_Timer_StatusCycler(D2GameStrc* pGame, D2QuestDataStrc* pQ
 //D2Game.0x6FC9FEA0
 int32_t __fastcall ACT2Q1_UnitIterate_DetermineSkillBookDropCount(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
-	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A2Q1, QFLAG_CUSTOM1))
+	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], RADAMENTS_LAIR_COMPLETE, QFLAG_CUSTOM1))
 	{
 		D2QuestDataStrc* pQuestData = QUESTS_GetQuestData(pGame, QUEST_A2Q1_RADAMENT);
 		if (pQuestData && !ITEMS_FindQuestItem(pGame, pUnit, ' ssa'))
@@ -500,7 +500,7 @@ int32_t __fastcall ACT2Q1_UnitIterate_DetermineSkillBookDropCount(D2GameStrc* pG
 		}
 	}
 
-	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A2Q1, QFLAG_PRIMARYGOALDONE))
+	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], RADAMENTS_LAIR_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		SUNIT_AttachSound(pUnit, 50, pUnit);
 	}
@@ -559,39 +559,39 @@ void __fastcall ACT2Q1_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData,
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_REWARDGRANTED) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_REWARDGRANTED) == 1)
 	{
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_CUSTOM1) == 1 && !ITEMS_FindQuestItem(pQuestArg->pGame, pQuestArg->pPlayer, ' ssa'))
+		if (QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_CUSTOM1) == 1 && !ITEMS_FindQuestItem(pQuestArg->pGame, pQuestArg->pPlayer, ' ssa'))
 		{
-			QUESTRECORD_ClearQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_REWARDGRANTED);
-			QUESTRECORD_ClearQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_REWARDPENDING);
-			QUESTRECORD_ClearQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_COMPLETEDBEFORE);
-			QUESTRECORD_ClearQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_CUSTOM1);
+			QUESTRECORD_ClearQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_REWARDGRANTED);
+			QUESTRECORD_ClearQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_REWARDPENDING);
+			QUESTRECORD_ClearQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_COMPLETEDBEFORE);
+			QUESTRECORD_ClearQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_CUSTOM1);
 		}
-		QUESTS_SetGlobalState(pQuestData->pGame, QUESTSTATEFLAG_A2Q1, QFLAG_PRIMARYGOALDONE);
+		QUESTS_SetGlobalState(pQuestData->pGame, RADAMENTS_LAIR_COMPLETE, QFLAG_PRIMARYGOALDONE);
 		pQuestData->bNotIntro = 0;
 		pQuestData->fState = 0;
 	}
-	else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_COMPLETEDBEFORE) == QFLAG_REWARDPENDING)
+	else if (QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_COMPLETEDBEFORE) == QFLAG_REWARDPENDING)
 	{
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_REWARDPENDING) == 1)
+		if (QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_REWARDPENDING) == 1)
 		{
 			((D2Act2Quest1Strc*)pQuestData->pQuestDataEx)->bRewardPending = 1;
 		}
 		pQuestData->fState = 0;
 		pQuestData->bNotIntro = 0;
 	}
-	else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_ENTERAREA) == 1)
+	else if (QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_ENTERAREA) == 1)
 	{
 		pQuestData->fLastState = 2;
 		pQuestData->fState = 3;
 	}
-	else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_LEAVETOWN) == 1)
+	else if (QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_LEAVETOWN) == 1)
 	{
 		pQuestData->fState = 3;
 		pQuestData->fLastState = 1;
 	}
-	else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_STARTED) == 1)
+	else if (QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_STARTED) == 1)
 	{
 		pQuestData->fState = 2;
 		pQuestData->fLastState = 1;

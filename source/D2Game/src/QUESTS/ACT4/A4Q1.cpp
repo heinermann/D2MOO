@@ -65,21 +65,21 @@ D2NPCMessageTableStrc gpAct4Q1NpcMessages[] =
 //D2Game.0x6FCAD830
 bool __fastcall ACT4Q1_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNpcId, D2UnitStrc* pPlayer, D2BitBufferStrc* pQuestFlags, D2UnitStrc* pNPC)
 {
-	if (!pQuest->bNotIntro || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_REWARDGRANTED))
+	if (!pQuest->bNotIntro || QUESTRECORD_GetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_REWARDGRANTED))
 	{
 		return false;
 	}
 
 	if (nNpcId == MONSTER_TYRAEL2)
 	{
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_REWARDPENDING) == 1 || pQuest->fState == 1)
+		if (QUESTRECORD_GetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_REWARDPENDING) == 1 || pQuest->fState == 1)
 		{
 			return true;
 		}
 	}
 	else if (nNpcId == MONSTER_IZUALGHOST)
 	{
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_CUSTOM1))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_CUSTOM1))
 		{
 			return true;
 		}
@@ -92,7 +92,7 @@ bool __fastcall ACT4Q1_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNp
 void __fastcall ACT4Q1_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_REWARDPENDING))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_REWARDPENDING))
 	{
 		return;
 	}
@@ -109,9 +109,9 @@ void __fastcall ACT4Q1_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitS
 		return;
 	}
 
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_PRIMARYGOALDONE);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_REWARDPENDING);
-	QUESTRECORD_ResetIntermediateStateFlags(pQuestFlags, QUESTSTATEFLAG_A4Q1);
+	QUESTRECORD_SetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_PRIMARYGOALDONE);
+	QUESTRECORD_SetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_REWARDPENDING);
+	QUESTRECORD_ResetIntermediateStateFlags(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE);
 }
 
 //D2Game.0x6FCAD930
@@ -128,7 +128,7 @@ void __fastcall ACT4Q1_InitQuestData(D2QuestDataStrc* pQuestData)
 	pQuestData->pfCallback[QUESTEVENT_NPCDEACTIVATE] = ACT4Q1_Callback02_NpcDeactivate;
 	pQuestData->pfCallback[QUESTEVENT_SCROLLMESSAGE] = ACT4Q1_Callback11_ScrollMessage;
 	pQuestData->pfCallback[QUESTEVENT_PLAYERSTARTEDGAME] = ACT4Q1_Callback13_PlayerStartedGame;
-	pQuestData->nQuestFilter = QUESTSTATEFLAG_A4Q1;
+	pQuestData->nQuestFilter = THE_FALLEN_ANGEL_COMPLETE;
 	pQuestData->nInitNo = 4;
 	pQuestData->pfStatusFilter = 0;
 	pQuestData->pfActiveFilter = ACT4Q1_ActiveFilterCallback;
@@ -234,7 +234,7 @@ void __fastcall ACT4Q1_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 int32_t __fastcall ACT4Q1_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_REWARDGRANTED) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_REWARDGRANTED) == 1)
 	{
 		return 0;
 	}
@@ -248,17 +248,17 @@ int32_t __fastcall ACT4Q1_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D
 	D2Act4Quest1Strc* pQuestDataEx = (D2Act4Quest1Strc*)pQuestData->pQuestDataEx;
 	if (pQuestData->fState == 2)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_STARTED);
+		QUESTRECORD_SetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_STARTED);
 	}
 	else if (pQuestData->fState == 3)
 	{
 		if (pQuestDataEx->unk0x0C)
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_ENTERAREA);
+			QUESTRECORD_SetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_ENTERAREA);
 		}
 		else
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_LEAVETOWN);
+			QUESTRECORD_SetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_LEAVETOWN);
 		}
 	}
 
@@ -270,9 +270,9 @@ int32_t __fastcall ACT4Q1_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitSt
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty];
 
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_COMPLETEDBEFORE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_PRIMARYGOALDONE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_COMPLETEDNOW))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_COMPLETEDBEFORE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_PRIMARYGOALDONE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_COMPLETEDNOW))
 	{
 		QUESTS_StatusCyclerEx(pGame, pPlayer, QUEST_A4Q1_IZUAL);
 	}
@@ -343,10 +343,10 @@ void __fastcall ACT4Q1_Callback08_MonsterKilled(D2QuestDataStrc* pQuestData, D2Q
 		if (pQuestArg->pPlayer)
 		{
 			D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_REWARDPENDING))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_REWARDPENDING))
 			{
-				QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_PRIMARYGOALDONE);
-				QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_REWARDPENDING);
+				QUESTRECORD_SetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_PRIMARYGOALDONE);
+				QUESTRECORD_SetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_REWARDPENDING);
 				QUESTRECORD_ResetIntermediateStateFlags(pQuestFlags, pQuestData->nQuestFilter);
 			}
 		}
@@ -370,9 +370,9 @@ int32_t __fastcall ACT4Q1_UnitIterate_SetCompletionFlag(D2GameStrc* pGame, D2Uni
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_REWARDGRANTED) != 1 && QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_REWARDPENDING) != 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_REWARDGRANTED) != 1 && QUESTRECORD_GetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_REWARDPENDING) != 1)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_COMPLETEDNOW);
+		QUESTRECORD_SetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_COMPLETEDNOW);
 		QUESTS_SendLogUpdateEx(pUnit, QUEST_A4Q1_IZUAL, 0);
 	}
 
@@ -382,7 +382,7 @@ int32_t __fastcall ACT4Q1_UnitIterate_SetCompletionFlag(D2GameStrc* pGame, D2Uni
 //D2Game.0x6FCAE020
 int32_t __fastcall ACT4Q1_UnitIterate_SetPrimaryGoalDoneForPartyMembers(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
-	if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A4Q1, QFLAG_PRIMARYGOALDONE))
+	if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], THE_FALLEN_ANGEL_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		return 0;
 	}
@@ -466,10 +466,10 @@ int32_t __fastcall ACT4Q1_UnitIterate_SetRewardPending(D2GameStrc* pGame, D2Unit
 	}
 
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_REWARDPENDING))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_REWARDPENDING))
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_PRIMARYGOALDONE);
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_REWARDPENDING);
+		QUESTRECORD_SetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_PRIMARYGOALDONE);
+		QUESTRECORD_SetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_REWARDPENDING);
 	}
 
 	return 0;
@@ -531,19 +531,19 @@ void __fastcall ACT4Q1_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData,
 		return;
 	}
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_ENTERAREA) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_ENTERAREA) == 1)
 	{
 		D2Act4Quest1Strc* pQuestDataEx = (D2Act4Quest1Strc*)pQuestData->pQuestDataEx;
 		pQuestDataEx->unk0x0C = 1;
 		pQuestData->fLastState = 2;
 		pQuestData->fState = 3;
 	}
-	else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_LEAVETOWN) == 1)
+	else if (QUESTRECORD_GetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_LEAVETOWN) == 1)
 	{
 		pQuestData->fState = 3;
 		pQuestData->fLastState = 1;
 	}
-	else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q1, QFLAG_STARTED) == 1)
+	else if (QUESTRECORD_GetQuestState(pQuestFlags, THE_FALLEN_ANGEL_COMPLETE, QFLAG_STARTED) == 1)
 	{
 		pQuestData->fState = 2;
 		pQuestData->fLastState = 1;
@@ -605,7 +605,7 @@ void __fastcall ACT4Q1_AttachCompletionSoundToPlayers(D2GameStrc* pGame)
 //D2Game.0x6FCAE480
 int32_t __fastcall ACT4Q1_UnitIterate_AttachCompletionSound(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
-	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A4Q1, QFLAG_PRIMARYGOALDONE))
+	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], THE_FALLEN_ANGEL_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		SUNIT_AttachSound(pUnit, 74, pUnit);
 	}

@@ -82,7 +82,7 @@ void __fastcall ACT1Q3_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitS
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDPENDING) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDPENDING) == 1)
 	{
 		return;
 	}
@@ -92,8 +92,8 @@ void __fastcall ACT1Q3_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitS
 		return;
 	}
 
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_PRIMARYGOALDONE);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDPENDING);
+	QUESTRECORD_SetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_PRIMARYGOALDONE);
+	QUESTRECORD_SetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDPENDING);
 }
 
 //D2Game.0x6FC98F50
@@ -101,10 +101,10 @@ int32_t __fastcall ACT1Q3_SetRewardGranted(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDGRANTED);
-	QUESTRECORD_ClearQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDPENDING);
+	QUESTRECORD_SetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDGRANTED);
+	QUESTRECORD_ClearQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDPENDING);
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_COMPLETEDBEFORE))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_COMPLETEDBEFORE))
 	{
 		return 1;
 	}
@@ -135,18 +135,18 @@ int32_t __fastcall OBJECTS_OperateFunction21_HoradrimMalus(D2ObjOperateFnStrc* p
 
 	if (!pQuestData->bNotIntro)
 	{
-		UNITS_ChangeAnimMode(pObject, OBJMODE_OPENED);
+		UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPENED);
 		SUNIT_AttachSound(pOp->pPlayer, 19, pOp->pPlayer);
 		return 0;
 	}
 
-	if (pObject->dwAnimMode != OBJMODE_NEUTRAL)
+	if (pObject->dwAnimMode != OBJECT_MODE_NEUTRAL)
 	{
 		return 1;
 	}
 
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pOp->pPlayer)->pQuestData[pOp->pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDPENDING) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDPENDING) == 1)
 	{
 		return 1;
 	}
@@ -159,16 +159,16 @@ int32_t __fastcall OBJECTS_OperateFunction21_HoradrimMalus(D2ObjOperateFnStrc* p
 
 	int32_t nItemLevel = 0;
 	pObject->dwDropItemCode = ' mdh';
-	if (!D2GAME_DropItemAtUnit_6FC4FEC0(pOp->pGame, pObject, ITEMQUAL_NORMAL, &nItemLevel, 0, -1, 0))
+	if (!D2GAME_DropItemAtUnit_6FC4FEC0(pOp->pGame, pObject, ITEMMODTYPE_NORMAL, &nItemLevel, 0, -1, 0))
 	{
 		return 1;
 	}
 
-	UNITS_ChangeAnimMode(pObject, OBJMODE_OPENED);
+	UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPENED);
 
 	D2Act1Quest3Strc* pQuestDataEx = (D2Act1Quest3Strc*)pQuestData->pQuestDataEx;
 	pQuestDataEx->bMalusInitialized = 1;
-	pQuestDataEx->nMalusObjectMode = OBJMODE_OPENED;
+	pQuestDataEx->nMalusObjectMode = OBJECT_MODE_OPENED;
 	pQuestDataEx->nMalusGUID = pObject->dwUnitId;
 	++pQuestDataEx->nMalusItemsInGame;
 
@@ -192,9 +192,9 @@ int32_t __fastcall ACT1Q3_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitSt
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_COMPLETEDBEFORE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_PRIMARYGOALDONE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_COMPLETEDNOW))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_COMPLETEDBEFORE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_PRIMARYGOALDONE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_COMPLETEDNOW))
 	{
 		QUESTS_StatusCyclerEx(pGame, pUnit, QUEST_A1Q3_MALUS);
 	}
@@ -207,7 +207,7 @@ int32_t __fastcall ACT1Q3_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDPENDING) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDPENDING) == 1)
 	{
 		return 0;
 	}
@@ -220,11 +220,11 @@ int32_t __fastcall ACT1Q3_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D
 
 	if (pQuestData->fState == 2)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_STARTED);
+		QUESTRECORD_SetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_STARTED);
 	}
 	else if (pQuestData->fState == 3 || pQuestData->fState == 4)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_LEAVETOWN);
+		QUESTRECORD_SetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_LEAVETOWN);
 	}
 
 	return 0;
@@ -233,12 +233,12 @@ int32_t __fastcall ACT1Q3_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D
 //D2Game.0x6FC99240
 bool __fastcall ACT1Q3_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNpcId, D2UnitStrc* pPlayer, D2BitBufferStrc* pQuestFlags, D2UnitStrc* pNPC)
 {
-	if (nNpcId != MONSTER_CHARSI || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDGRANTED) == 1)
+	if (nNpcId != MONSTER_CHARSI || QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDGRANTED) == 1)
 	{
 		return false;
 	}
 
-	if (pQuest->fState == 1 && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDPENDING))
+	if (pQuest->fState == 1 && !QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDPENDING))
 	{
 		return true;
 	}
@@ -271,7 +271,7 @@ bool __fastcall ACT1Q3_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc*
 {
 	*pStatus = 0;
 
-	if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDPENDING))
+	if (QUESTRECORD_GetQuestState(pFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDPENDING))
 	{
 		*pStatus = 10;
 		return true;
@@ -279,7 +279,7 @@ bool __fastcall ACT1Q3_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc*
 
 	if (ITEMS_FindQuestItem(pPlayer->pGame, pPlayer, ' mdh'))
 	{
-		if (!QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDGRANTED))
+		if (!QUESTRECORD_GetQuestState(pFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDGRANTED))
 		{
 			*pStatus = 2;
 		}
@@ -296,7 +296,7 @@ bool __fastcall ACT1Q3_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc*
 
 		if (pQuestDataEx->bMalusAcquired)
 		{
-			if (!QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDGRANTED))
+			if (!QUESTRECORD_GetQuestState(pFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDGRANTED))
 			{
 				*pStatus = 2;
 			}
@@ -310,13 +310,13 @@ bool __fastcall ACT1Q3_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc*
 		return true;
 	}
 
-	if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A1Q3, QFLAG_PRIMARYGOALDONE))
+	if (QUESTRECORD_GetQuestState(pFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
-		*pStatus = QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDPENDING) != 0 ? 10 : 13;
+		*pStatus = QUESTRECORD_GetQuestState(pFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDPENDING) != 0 ? 10 : 13;
 		return true;
 	}
 
-	if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A1Q3, QFLAG_COMPLETEDNOW))
+	if (QUESTRECORD_GetQuestState(pFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_COMPLETEDNOW))
 	{
 		*pStatus = 12;
 		return true;
@@ -328,7 +328,7 @@ bool __fastcall ACT1Q3_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc*
 		return true;
 	}
 
-	if (QUESTS_GetGlobalState(pQuest->pGame, QUESTSTATEFLAG_A1Q3, QFLAG_PRIMARYGOALDONE))
+	if (QUESTS_GetGlobalState(pQuest->pGame, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		*pStatus = 8 * (STATLIST_GetUnitBaseStat(pPlayer, STAT_LEVEL, 0) >= 8) + 4;
 	}
@@ -353,7 +353,7 @@ void __fastcall ACT1Q3_InitQuestData(D2QuestDataStrc* pQuestData)
 	pQuestData->pfSeqFilter = ACT1Q3_SeqCallback;
 	pQuestData->pNPCMessages = gpAct1Q3NpcMessages;
 	pQuestData->bActive = 1;
-	pQuestData->nQuestFilter = QUESTSTATEFLAG_A1Q3;
+	pQuestData->nQuestFilter = TOOLS_OF_THE_TRADE_COMPLETE;
 
 	D2Act1Quest3Strc* pQuestDataEx = D2_ALLOC_STRC_POOL(pQuestData->pGame->pMemoryPool, D2Act1Quest3Strc);
 	pQuestData->pQuestDataEx = pQuestDataEx;
@@ -413,7 +413,7 @@ void __fastcall ACT1Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 	D2Act1Quest3Strc* pQuestDataEx = (D2Act1Quest3Strc*)pQuestData->pQuestDataEx;
 	if (pQuestArg->nMessageIndex == 163)
 	{
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDGRANTED))
+		if (QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDGRANTED))
 		{
 			return;
 		}
@@ -427,8 +427,8 @@ void __fastcall ACT1Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 		QUESTS_AddPlayerGUID(&pQuestDataEx->tPlayerGUIDs, nUnitId);
 		if (ITEMS_FindQuestItem(pQuestArg->pGame, pQuestArg->pPlayer, ' mdh'))
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_PRIMARYGOALDONE);
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDPENDING);
+			QUESTRECORD_SetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_PRIMARYGOALDONE);
+			QUESTRECORD_SetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDPENDING);
 			QUESTS_UpdatePlayerFlags(pQuestData->pGame, pQuestArg->pPlayer);
 			QUESTS_DeleteItem(pQuestArg->pGame, pQuestArg->pPlayer, ' mdh');
 			--pQuestDataEx->nMalusItemsInGame;
@@ -445,7 +445,7 @@ void __fastcall ACT1Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 				{
 					QUESTS_StateDebug(pQuestData, 5, __FILE__, __LINE__);
 					pQuestDataEx->bCharsiEndActivated = 1;
-					QUESTS_SetGlobalState(pQuestData->pGame, QUESTSTATEFLAG_A1Q3, QFLAG_PRIMARYGOALDONE);
+					QUESTS_SetGlobalState(pQuestData->pGame, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_PRIMARYGOALDONE);
 					if (IsBadCodePtr((FARPROC)pQuestData->pfSeqFilter))
 					{
 						FOG_DisplayAssert("pQuestInfo->pSequence", __FILE__, __LINE__);
@@ -498,19 +498,19 @@ void __fastcall ACT1Q3_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 		nNpcId = pQuestArg->pTarget->dwClassId;
 	}
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDGRANTED) == 1 && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_PRIMARYGOALDONE))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDGRANTED) == 1 && !QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		return;
 	}
 
 	if (ITEMS_FindQuestItem(pQuestArg->pGame, pQuestArg->pPlayer, ' mdh'))
 	{
-		if (STATLIST_GetUnitBaseStat(pQuestArg->pPlayer, STAT_LEVEL, 0) >= 8 && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, 0))
+		if (STATLIST_GetUnitBaseStat(pQuestArg->pPlayer, STAT_LEVEL, 0) >= 8 && !QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, 0))
 		{
 			QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, nNpcId, 3);
 		}
 	}
-	else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_REWARDGRANTED) != 1)
+	else if (QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDGRANTED) != 1)
 	{
 		if (!pQuestData->fState || pQuestData->fState == 4)
 		{
@@ -566,9 +566,9 @@ void __fastcall ACT1Q3_Callback04_ItemPickedUp(D2QuestDataStrc* pQuestData, D2Qu
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
 
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_CUSTOM2))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_CUSTOM2))
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_CUSTOM2);
+		QUESTRECORD_SetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_CUSTOM2);
 		SUNIT_AttachSound(pQuestArg->pPlayer, 36, pQuestArg->pPlayer);
 	}
 
@@ -592,7 +592,7 @@ void __fastcall ACT1Q3_Callback14_PlayerJoinedGame(D2QuestDataStrc* pQuestData, 
 	D2Act1Quest3Strc* pQuestDataEx = (D2Act1Quest3Strc*)pQuestData->pQuestDataEx;
 	++pQuestDataEx->nMalusItemsInGame;
 
-	if (pQuestDataEx->nMalusItemsInGame == 1 && pQuestDataEx->bMalusInitialized && pQuestDataEx->nMalusObjectMode == OBJMODE_OPENED)
+	if (pQuestDataEx->nMalusItemsInGame == 1 && pQuestDataEx->bMalusInitialized && pQuestDataEx->nMalusObjectMode == OBJECT_MODE_OPENED)
 	{
 		pQuestData->fLastState = 2;
 	}
@@ -609,7 +609,7 @@ void __fastcall ACT1Q3_Callback09_PlayerDroppedWithQuestItem(D2QuestDataStrc* pQ
 	D2Act1Quest3Strc* pQuestDataEx = (D2Act1Quest3Strc*)pQuestData->pQuestDataEx;
 	--pQuestDataEx->nMalusItemsInGame;
 
-	if (!pQuestDataEx->nMalusItemsInGame && pQuestDataEx->bMalusInitialized && pQuestDataEx->nMalusObjectMode == OBJMODE_OPENED)
+	if (!pQuestDataEx->nMalusItemsInGame && pQuestDataEx->bMalusInitialized && pQuestDataEx->nMalusObjectMode == OBJECT_MODE_OPENED)
 	{
 		pQuestData->dwFlags &= 0xFFFFFF00;
 		QUESTS_UnitIterate(pQuestData, 3, 0, ACT1Q2_UnitIterate_StatusCyclerEx, 1);
@@ -641,12 +641,12 @@ void __fastcall ACT1Q3_Callback06(D2QuestDataStrc* pQuestData, D2QuestArgStrc* p
 	D2Act1Quest3Strc* pQuestDataEx = (D2Act1Quest3Strc*)pQuestData->pQuestDataEx;
 	--pQuestDataEx->nMalusItemsInGame;
 
-	if (pQuestDataEx->nMalusItemsInGame || pQuestDataEx->nMalusObjectMode != OBJMODE_OPENED || !pQuestData->bNotIntro)
+	if (pQuestDataEx->nMalusItemsInGame || pQuestDataEx->nMalusObjectMode != OBJECT_MODE_OPENED || !pQuestData->bNotIntro)
 	{
 		return;
 	}
 
-	pQuestDataEx->nMalusObjectMode = OBJMODE_NEUTRAL;
+	pQuestDataEx->nMalusObjectMode = OBJECT_MODE_NEUTRAL;
 
 	if (!pQuestDataEx->bMalusInitialized)
 	{
@@ -666,7 +666,7 @@ void __fastcall ACT1Q3_Callback06(D2QuestDataStrc* pQuestData, D2QuestArgStrc* p
 	D2UnitStrc* pMalus = SUNIT_GetServerUnit(pQuestData->pGame, UNIT_OBJECT, pQuestDataEx->nMalusGUID);
 	if (pMalus && pMalus->dwClassId == OBJECT_MALUS)
 	{
-		UNITS_ChangeAnimMode(pMalus, OBJMODE_NEUTRAL);
+		UNITS_ChangeAnimMode(pMalus, OBJECT_MODE_NEUTRAL);
 	}
 	else
 	{
@@ -719,12 +719,12 @@ void __fastcall ACT1Q3_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData,
 		return;
 	}
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_STARTED) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_STARTED) == 1)
 	{
 		pQuestData->fState = 2;
 		pQuestData->fLastState = 1;
 	}
-	else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q3, QFLAG_LEAVETOWN) == 1)
+	else if (QUESTRECORD_GetQuestState(pQuestFlags, TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_LEAVETOWN) == 1)
 	{
 		pQuestData->fState = 3;
 		pQuestData->fLastState = 1;

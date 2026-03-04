@@ -42,7 +42,7 @@ void __fastcall ACT4Q4_InitQuestData(D2QuestDataStrc* pQuestData)
 	pQuestData->fState = 0;
 	pQuestData->fLastState = 0;
 	pQuestData->pQuestDataEx = 0;
-	pQuestData->nQuestFilter = QUESTSTATEFLAG_A4Q4;
+	pQuestData->nQuestFilter = ANGEL_WARNING_COMPLETE;
 	pQuestData->pfStatusFilter = ACT4Q4_StatusFilterCallback;
 	pQuestData->pfActiveFilter = ACT4Q4_ActiveFilterCallback;
 }
@@ -56,7 +56,7 @@ void __fastcall ACT4Q4_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 	}
 
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q3, QFLAG_REWARDGRANTED) || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q3, QFLAG_REWARDPENDING) || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q3, QFLAG_PRIMARYGOALDONE))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, SOUL_STONE_COMPLETE, QFLAG_REWARDGRANTED) || QUESTRECORD_GetQuestState(pQuestFlags, SOUL_STONE_COMPLETE, QFLAG_REWARDPENDING) || QUESTRECORD_GetQuestState(pQuestFlags, SOUL_STONE_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pQuestData->pGame, QUEST_A4Q2_DIABLO);
 		if (!pQuest || !((D2Act4Quest2Strc*)pQuest->pQuestDataEx)->bDiabloKilled)
@@ -79,12 +79,12 @@ bool __fastcall ACT4Q4_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNp
 	}
 
 	D2BitBufferStrc* pFlags = UNITS_GetPlayerData(pPlayer)->pQuestData[pQuest->pGame->nDifficulty];
-	if (!QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A4Q3, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A4Q3, QFLAG_REWARDPENDING) && !QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A4Q3, QFLAG_PRIMARYGOALDONE))
+	if (!QUESTRECORD_GetQuestState(pFlags, SOUL_STONE_COMPLETE, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pFlags, SOUL_STONE_COMPLETE, QFLAG_REWARDPENDING) && !QUESTRECORD_GetQuestState(pFlags, SOUL_STONE_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		return true;
 	}
 
-	if (!QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A4Q2, QFLAG_PRIMARYGOALDONE) && !QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A4Q2, QFLAG_REWARDGRANTED))
+	if (!QUESTRECORD_GetQuestState(pFlags, TERRORS_END_COMPLETE, QFLAG_PRIMARYGOALDONE) && !QUESTRECORD_GetQuestState(pFlags, TERRORS_END_COMPLETE, QFLAG_REWARDGRANTED))
 	{
 		return true;
 	}

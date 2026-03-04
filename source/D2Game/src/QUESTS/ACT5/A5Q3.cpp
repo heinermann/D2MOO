@@ -124,7 +124,7 @@ D2NPCMessageTableStrc gpAct5Q3NpcMessages[] =
 void __fastcall ACT5Q3_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_REWARDPENDING) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_REWARDPENDING) == 1)
 	{
 		return;
 	}
@@ -138,8 +138,8 @@ void __fastcall ACT5Q3_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitS
 	const int32_t nLevelId = DUNGEON_GetLevelIdFromRoom(pRoom);
 	if (nLevelId && DRLG_GetActNoFromLevelId(nLevelId) == ACT_V)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_PRIMARYGOALDONE);
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_REWARDPENDING);
+		QUESTRECORD_SetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_PRIMARYGOALDONE);
+		QUESTRECORD_SetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_REWARDPENDING);
 	}
 }
 
@@ -190,7 +190,7 @@ bool __fastcall ACT5Q3_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNp
 {
 	if (nNpcId == MONSTER_MALAH)
 	{
-		if (QUESTRECORD_GetQuestState(pQuestFlags, pQuest->nQuestFilter, QFLAG_REWARDPENDING) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM4))
+		if (QUESTRECORD_GetQuestState(pQuestFlags, pQuest->nQuestFilter, QFLAG_REWARDPENDING) && !QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_CUSTOM4))
 		{
 			return true;
 		}
@@ -224,7 +224,7 @@ bool __fastcall ACT5Q3_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNp
 			return false;
 		}
 
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM5) == 0)
+		if (QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_CUSTOM5) == 0)
 		{
 			return true;
 		}
@@ -269,17 +269,17 @@ void __fastcall ACT5Q3_ApplyResistanceReward(D2GameStrc* pGame, D2UnitStrc* pUni
 	D2PlayerDataStrc* pPlayerData = UNITS_GetPlayerData(pUnit);
 
 	int32_t nValue = 0;
-	if (QUESTRECORD_GetQuestState(pPlayerData->pQuestData[0], QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM3))
+	if (QUESTRECORD_GetQuestState(pPlayerData->pQuestData[0], FREE_DREHYA_COMPLETE, QFLAG_CUSTOM3))
 	{
 		nValue = 10;
 	}
 
-	if (QUESTRECORD_GetQuestState(pPlayerData->pQuestData[1], QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM3))
+	if (QUESTRECORD_GetQuestState(pPlayerData->pQuestData[1], FREE_DREHYA_COMPLETE, QFLAG_CUSTOM3))
 	{
 		nValue += 10;
 	}
 
-	if (QUESTRECORD_GetQuestState(pPlayerData->pQuestData[2], QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM3))
+	if (QUESTRECORD_GetQuestState(pPlayerData->pQuestData[2], FREE_DREHYA_COMPLETE, QFLAG_CUSTOM3))
 	{
 		nValue += 10;
 	}
@@ -364,9 +364,9 @@ int32_t __fastcall ACT5Q3_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitSt
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_COMPLETEDBEFORE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_PRIMARYGOALDONE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_COMPLETEDNOW))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_COMPLETEDBEFORE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_PRIMARYGOALDONE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_COMPLETEDNOW))
 	{
 		QUESTS_StatusCyclerEx(pGame, pUnit, QUEST_A5Q3_PRISONOFICE);
 	}
@@ -559,7 +559,7 @@ void __fastcall ACT5Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 		{
 			if (!ITEMS_FindQuestItem(pQuestArg->pGame, pQuestArg->pPlayer, ' eci') && !pQuestDataEx->nDefrostPotionsInGame)
 			{
-				if (QUESTS_CreateItem(pQuestArg->pGame, pQuestArg->pPlayer, ' eci', 0, ITEMQUAL_NORMAL, 1))
+				if (QUESTS_CreateItem(pQuestArg->pGame, pQuestArg->pPlayer, ' eci', 0, ITEMMODTYPE_NORMAL, 1))
 				{
 					++pQuestDataEx->nDefrostPotionsInGame;
 
@@ -578,14 +578,14 @@ void __fastcall ACT5Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 
 		if (pQuestArg->nMessageIndex == 20132)
 		{
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_REWARDPENDING) || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_REWARDGRANTED))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_REWARDPENDING) || QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_REWARDGRANTED))
 			{
 				if ((QUESTRECORD_GetQuestState(pQuestFlags, pQuestData->nQuestFilter, QFLAG_REWARDGRANTED) || QUESTRECORD_GetQuestState(pQuestFlags, pQuestData->nQuestFilter, QFLAG_COMPLETEDBEFORE))
 					&& !pQuestDataEx->bRewarded
-					&& QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM4)
+					&& QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_CUSTOM4)
 					&& !QUESTRECORD_GetQuestState(pQuestFlags, pQuestData->nQuestFilter, QFLAG_CUSTOM3)
 					&& !ITEMS_FindQuestItem(pQuestArg->pGame, pQuestArg->pPlayer, ' 2rt')
-					&& QUESTS_CreateItem(pQuestArg->pGame, pQuestArg->pPlayer, ' 2rt', 0, ITEMQUAL_NORMAL, 1))
+					&& QUESTS_CreateItem(pQuestArg->pGame, pQuestArg->pPlayer, ' 2rt', 0, ITEMMODTYPE_NORMAL, 1))
 				{
 					pQuestDataEx->bRewarded = 1;
 				}
@@ -594,7 +594,7 @@ void __fastcall ACT5Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 			{
 				if (QUESTS_CreateItem(pQuestArg->pGame, pQuestArg->pPlayer, ' 2rt', 0, 2u, 1))
 				{
-					QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM4);
+					QUESTRECORD_SetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_CUSTOM4);
 
 					D2GSPacketSrv5D packet5D = {};
 					packet5D.nHeader = 0x5D;
@@ -603,10 +603,10 @@ void __fastcall ACT5Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 					packet5D.field_4 = 0;
 					D2GAME_PACKETS_SendPacket_6FC3C710(SUNIT_GetClientFromPlayer(pQuestArg->pPlayer, __FILE__, __LINE__), &packet5D, sizeof(packet5D));
 
-					if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM5))
+					if (QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_CUSTOM5))
 					{
-						QUESTRECORD_ClearQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_REWARDPENDING);
-						QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, 0);
+						QUESTRECORD_ClearQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_REWARDPENDING);
+						QUESTRECORD_SetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, 0);
 					}
 					else
 					{
@@ -672,7 +672,7 @@ void __fastcall ACT5Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 		return;
 	}
 
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_REWARDPENDING) || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_REWARDGRANTED))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_REWARDPENDING) || QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_REWARDGRANTED))
 	{
 		return;
 	}
@@ -695,7 +695,7 @@ void __fastcall ACT5Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 		}
 	}
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM6))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_CUSTOM6))
 	{
 		return;
 	}
@@ -704,7 +704,7 @@ void __fastcall ACT5Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 
 	const uint32_t dwItemCode = pReward[nPlayerClass].dwItemCodes[ITEMS_RollLimitedRandomNumber(QUESTS_GetGlobalSeed(pQuestArg->pGame), pReward[nPlayerClass].nItemCount)];
 
-	D2UnitStrc* pRewardItem = QUESTS_CreateItem(pQuestArg->pGame, pQuestArg->pPlayer, dwItemCode, ITEMS_GetItemLevelForNewItem(pQuestArg->pPlayer, 0), ITEMQUAL_RARE, 1);
+	D2UnitStrc* pRewardItem = QUESTS_CreateItem(pQuestArg->pGame, pQuestArg->pPlayer, dwItemCode, ITEMS_GetItemLevelForNewItem(pQuestArg->pPlayer, 0), ITEMMODTYPE_RARE, 1);
 	if (!pRewardItem)
 	{
 		return;
@@ -728,22 +728,22 @@ void __fastcall ACT5Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 
 	D2GAME_PACKETS_SendPacket_6FC3C710(SUNIT_GetClientFromPlayer(pQuestArg->pPlayer, __FILE__, __LINE__), &packet5D, sizeof(packet5D));
 
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM5);
+	QUESTRECORD_SetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_CUSTOM5);
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM4))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_CUSTOM4))
 	{
-		QUESTRECORD_ClearQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_REWARDPENDING);
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_REWARDGRANTED);
+		QUESTRECORD_ClearQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_REWARDPENDING);
+		QUESTRECORD_SetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_REWARDGRANTED);
 	}
 
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM6);
+	QUESTRECORD_SetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_CUSTOM6);
 }
 
 //D2Game.0x6FCB4040
 int32_t __fastcall ACT5Q3_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, 0) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_REWARDPENDING) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, 0) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_REWARDPENDING) == 1)
 	{
 		return 0;
 	}
@@ -756,11 +756,11 @@ int32_t __fastcall ACT5Q3_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D
 
 	if (pQuestData->fState == 2)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_STARTED);
+		QUESTRECORD_SetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_STARTED);
 	}
 	else if (pQuestData->fState == 3)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_LEAVETOWN);
+		QUESTRECORD_SetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_LEAVETOWN);
 	}
 
 	return 0;
@@ -1009,7 +1009,7 @@ void __fastcall ACT5Q3_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 
 		if ((QUESTRECORD_GetQuestState(pQuestFlags, pQuestData->nQuestFilter, QFLAG_REWARDGRANTED) || QUESTRECORD_GetQuestState(pQuestFlags, pQuestData->nQuestFilter, QFLAG_COMPLETEDBEFORE))
 			&& !pQuestDataEx->bRewarded
-			&& QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM4)
+			&& QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_CUSTOM4)
 			&& !QUESTRECORD_GetQuestState(pQuestFlags, pQuestData->nQuestFilter, QFLAG_CUSTOM3)
 			&& !ITEMS_FindQuestItem(pQuestArg->pGame, pQuestArg->pPlayer, ' 2rt'))
 		{
@@ -1021,14 +1021,14 @@ void __fastcall ACT5Q3_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 	{
 		if (nNpcId == MONSTER_DREHYA)
 		{
-			if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM5))
+			if (QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_CUSTOM5))
 			{
 				return;
 			}
 		}
 		else if (nNpcId == MONSTER_MALAH)
 		{
-			if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM4))
+			if (QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_CUSTOM4))
 			{
 				return;
 			}
@@ -1161,11 +1161,11 @@ int32_t __fastcall ACT5Q3_UnitIterate_SetCompletionFlag(D2GameStrc* pGame, D2Uni
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_REWARDGRANTED) != 1
-		&& QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_REWARDPENDING) != 1
-		&& QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_PRIMARYGOALDONE) != 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_REWARDGRANTED) != 1
+		&& QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_REWARDPENDING) != 1
+		&& QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_PRIMARYGOALDONE) != 1)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_COMPLETEDNOW);
+		QUESTRECORD_SetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_COMPLETEDNOW);
 		QUESTS_SendLogUpdateEx(pUnit, QUEST_A5Q3_PRISONOFICE, 0);
 	}
 
@@ -1246,11 +1246,11 @@ void __fastcall ACT5Q3_Callback14_PlayerJoinedGame(D2QuestDataStrc* pQuestData, 
 	}
 
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_REWARDPENDING)
-		&& !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM2)
-		&& !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_REWARDGRANTED))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_REWARDPENDING)
+		&& !QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_CUSTOM2)
+		&& !QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_REWARDGRANTED))
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q4, QFLAG_COMPLETEDNOW);
+		QUESTRECORD_SetQuestState(pQuestFlags, NIHLATHAKS_SECRET_COMPLETE, QFLAG_COMPLETEDNOW);
 	}
 }
 
@@ -1258,12 +1258,12 @@ void __fastcall ACT5Q3_Callback14_PlayerJoinedGame(D2QuestDataStrc* pQuestData, 
 bool __fastcall ACT5Q3_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc* pPlayer, D2BitBufferStrc* pGlobalFlags, D2BitBufferStrc* pFlags, uint8_t* pStatus)
 {
 	*pStatus = 0;
-	if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A5Q3, QFLAG_REWARDGRANTED))
+	if (QUESTRECORD_GetQuestState(pFlags, FREE_DREHYA_COMPLETE, QFLAG_REWARDGRANTED))
 	{
 		return true;
 	}
 
-	if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A5Q3, QFLAG_REWARDPENDING) || QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A5Q3, QFLAG_PRIMARYGOALDONE))
+	if (QUESTRECORD_GetQuestState(pFlags, FREE_DREHYA_COMPLETE, QFLAG_REWARDPENDING) || QUESTRECORD_GetQuestState(pFlags, FREE_DREHYA_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		if (QUESTRECORD_GetQuestState(pFlags, pQuest->nQuestFilter, QFLAG_CUSTOM4) && !QUESTRECORD_GetQuestState(pFlags, pQuest->nQuestFilter, QFLAG_CUSTOM5))
 		{
@@ -1305,7 +1305,7 @@ bool __fastcall ACT5Q3_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc*
 		}
 	}
 
-	if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A5Q3, QFLAG_COMPLETEDNOW))
+	if (QUESTRECORD_GetQuestState(pFlags, FREE_DREHYA_COMPLETE, QFLAG_COMPLETEDNOW))
 	{
 		*pStatus = 12;
 	}
@@ -1505,11 +1505,11 @@ void __fastcall ACT5Q3_UpdateDrehyaPortalMode(D2QuestDataStrc* pQuestData, D2Uni
 		return;
 	}
 
-	if (pUnit->dwAnimMode == OBJMODE_OPERATING)
+	if (pUnit->dwAnimMode == OBJECT_MODE_OPERATING)
 	{
-		UNITS_ChangeAnimMode(pUnit, OBJMODE_OPENED);
+		UNITS_ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
 	}
-	else if (pUnit->dwAnimMode == OBJMODE_OPENED)
+	else if (pUnit->dwAnimMode == OBJECT_MODE_OPENED)
 	{
 		D2Act5Quest3Strc* pQuestDataEx = (D2Act5Quest3Strc*)pQuestData->pQuestDataEx;
 		D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
@@ -1524,20 +1524,20 @@ void __fastcall ACT5Q3_UpdateDrehyaPortalMode(D2QuestDataStrc* pQuestData, D2Uni
 
 			if (pQuestDataEx->bChangeToSpecialObjectModeInTown)
 			{
-				UNITS_ChangeAnimMode(pUnit, OBJMODE_SPECIAL1);
+				UNITS_ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL0);
 			}
 		}
 		else
 		{
 			if (pQuestDataEx->bChangeToSpecialObjectModeOutsideTown)
 			{
-				UNITS_ChangeAnimMode(pUnit, OBJMODE_SPECIAL1);
+				UNITS_ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL0);
 			}
 		}
 	}
-	else if (pUnit->dwAnimMode == OBJMODE_SPECIAL1)
+	else if (pUnit->dwAnimMode == OBJECT_MODE_SPECIAL0)
 	{
-		UNITS_ChangeAnimMode(pUnit, OBJMODE_SPECIAL2);
+		UNITS_ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL1);
 	}
 
 	EVENT_SetEvent(pQuestData->pGame, pUnit, EVENTTYPE_QUESTFN, pQuestData->pGame->dwGameFrame + 25, 0, 0);
@@ -1729,8 +1729,8 @@ int32_t __fastcall OBJECTS_OperateFunction67_FrozenAnya(D2ObjOperateFnStrc* pOp,
 			QUESTS_StateDebug(pQuestData, 5, "..\\D2Game/Quests/a5q3.cpp", 1999);
 
 			pQuestDataEx->unk0x84 = 1;
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_PRIMARYGOALDONE);
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_REWARDPENDING);
+			QUESTRECORD_SetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_PRIMARYGOALDONE);
+			QUESTRECORD_SetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_REWARDPENDING);
 
 			pQuestData->dwFlags &= 0xFFFFFF00;
 			QUESTS_UnitIterate(pQuestData, 5, 0, ACT5Q3_UnitIterate_StatusCyclerEx, 1);
@@ -1767,7 +1767,7 @@ int32_t __fastcall OBJECTS_OperateFunction67_FrozenAnya(D2ObjOperateFnStrc* pOp,
 //D2Game.0x6FCB56D0
 int32_t __fastcall ACT5Q3_UnitIterate_SetPrimaryGoalDoneForPartyMembers(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
-	if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A5Q3, QFLAG_PRIMARYGOALDONE))
+	if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], FREE_DREHYA_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		return 0;
 	}
@@ -1796,7 +1796,7 @@ bool __fastcall ACT5Q3_SpawnDrehyaIcedMonsterOutsideTown(D2GameStrc* pGame, D2Qu
 	{
 		if (pFrozenDrehya)
 		{
-			UNITS_ChangeAnimMode(pFrozenDrehya, OBJMODE_OPENED);
+			UNITS_ChangeAnimMode(pFrozenDrehya, OBJECT_MODE_OPENED);
 			UNITS_FreeCollisionPath(pFrozenDrehya);
 		}
 

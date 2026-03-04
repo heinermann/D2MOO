@@ -113,7 +113,7 @@ int __stdcall ITEMS_GetItemQuality(D2UnitStrc* pItem)
 		return pItemData->dwQualityNo;
 	}
 
-	return ITEMQUAL_NORMAL;
+	return ITEMMODTYPE_NORMAL;
 }
 
 //D2Common.0x6FD98580 (#10696)
@@ -1236,7 +1236,7 @@ int __fastcall ITEMS_GetRequiredLevel(D2UnitStrc* pItem, D2UnitStrc* pPlayer)
 	nRequiredLevel = 0;
 	switch (pItemData->dwQualityNo)
 	{
-	case ITEMQUAL_MAGIC:
+	case ITEMMODTYPE_MAGIC:
 		pPrefixTxtRecord = DATATBLS_GetMagicAffixTxtRecord(pItemData->wMagicPrefix[0]);
 		pSuffixTxtRecord = DATATBLS_GetMagicAffixTxtRecord(pItemData->wMagicSuffix[0]);
 		pAutoAffixTxtRecord = DATATBLS_GetMagicAffixTxtRecord(pItemData->wAutoAffix);
@@ -1268,7 +1268,7 @@ int __fastcall ITEMS_GetRequiredLevel(D2UnitStrc* pItem, D2UnitStrc* pPlayer)
 			}
 		}
 		break;
-	case ITEMQUAL_RARE:
+	case ITEMMODTYPE_RARE:
 		for(int i = 0; i < ITEMS_MAX_MODS; ++i)
 		{
 			pPrefixTxtRecord = DATATBLS_GetMagicAffixTxtRecord(pItemData->wMagicPrefix[i]);
@@ -1303,7 +1303,7 @@ int __fastcall ITEMS_GetRequiredLevel(D2UnitStrc* pItem, D2UnitStrc* pPlayer)
 			}
 		}
 		break;
-	case ITEMQUAL_CRAFT:
+	case ITEMMODTYPE_CRAFTED:
 		nCraftBonus = 10;
 		for (int i = 0; i < ITEMS_MAX_MODS; ++i)
 		{
@@ -1338,7 +1338,7 @@ int __fastcall ITEMS_GetRequiredLevel(D2UnitStrc* pItem, D2UnitStrc* pPlayer)
 			nRequiredLevel = DATATBLS_GetMaxLevel(0) - 1;
 		}
 		break;
-	case ITEMQUAL_UNIQUE:
+	case ITEMMODTYPE_UNIQUE:
 		if (pItemData->dwFileIndex >= 0 && pItemData->dwFileIndex < sgptDataTables->nUniqueItemsTxtRecordCount)
 		{
 			pUniqueItemsTxtRecord = &sgptDataTables->pUniqueItemsTxt[pItemData->dwFileIndex];
@@ -1361,7 +1361,7 @@ int __fastcall ITEMS_GetRequiredLevel(D2UnitStrc* pItem, D2UnitStrc* pPlayer)
 			}
 		}
 		break;
-	case ITEMQUAL_SET:
+	case ITEMMODTYPE_SET:
 		pSetItemsTxtRecord = ITEMS_GetSetItemsTxtRecord(ITEMS_GetFileIndex(pItem));
 		if (pSetItemsTxtRecord && pSetItemsTxtRecord->wLvlReq >= 0)
 		{
@@ -2132,7 +2132,7 @@ int __fastcall ITEMS_CalculateTransactionCost(D2UnitStrc* pPlayer, D2UnitStrc* p
 
 		nQuality = pItemData->dwQualityNo;
 
-		if (nQuality < ITEMQUAL_MAGIC || nQuality > ITEMQUAL_TEMPERED)
+		if (nQuality < ITEMMODTYPE_MAGIC || nQuality > ITEMMODTYPE_TEMPERED)
 		{
 			ITEMS_CalculateAdditionalCostsForItemSkill(pItem, &nSellCost, &nBuyCost, &nRepCost, nDivisor);
 		}
@@ -2158,8 +2158,8 @@ int __fastcall ITEMS_CalculateTransactionCost(D2UnitStrc* pPlayer, D2UnitStrc* p
 
 			switch (nQuality)
 			{
-			case ITEMQUAL_RARE:
-			case ITEMQUAL_CRAFT:
+			case ITEMMODTYPE_RARE:
+			case ITEMMODTYPE_CRAFTED:
 				for (int i = 0; i < ITEMS_MAX_MODS; ++i)
 				{
 					pMagicAffixTxtRecord = DATATBLS_GetMagicAffixTxtRecord(pItemData->wMagicPrefix[i]);
@@ -2200,7 +2200,7 @@ int __fastcall ITEMS_CalculateTransactionCost(D2UnitStrc* pPlayer, D2UnitStrc* p
 				ITEMS_CalculateAdditionalCostsForBonusStats(pItem, &nSellCost, &nBuyCost, &nRepCost, nDivisor);
 				break;
 
-			case ITEMQUAL_UNIQUE:
+			case ITEMMODTYPE_UNIQUE:
 				if (pItemData->dwFileIndex >= 0 && pItemData->dwFileIndex < sgptDataTables->nUniqueItemsTxtRecordCount)
 				{
 					pUniqueItemsTxtRecord = &sgptDataTables->pUniqueItemsTxt[pItemData->dwFileIndex];
@@ -2223,7 +2223,7 @@ int __fastcall ITEMS_CalculateTransactionCost(D2UnitStrc* pPlayer, D2UnitStrc* p
 				}
 				//TODO: Not sure if it was intended to have no break here
 
-			case ITEMQUAL_MAGIC:
+			case ITEMMODTYPE_MAGIC:
 				pMagicAffixTxtRecord = DATATBLS_GetMagicAffixTxtRecord(pItemData->wMagicPrefix[0]);
 				if (pMagicAffixTxtRecord)
 				{
@@ -2261,12 +2261,12 @@ int __fastcall ITEMS_CalculateTransactionCost(D2UnitStrc* pPlayer, D2UnitStrc* p
 				ITEMS_CalculateAdditionalCostsForBonusStats(pItem, &nSellCost, &nBuyCost, &nRepCost, nDivisor);
 				break;
 
-			case ITEMQUAL_SUPERIOR:
-			case ITEMQUAL_TEMPERED:
+			case ITEMMODTYPE_HIQUALITY:
+			case ITEMMODTYPE_TEMPERED:
 				ITEMS_CalculateAdditionalCostsForBonusStats(pItem, &nSellCost, &nBuyCost, &nRepCost, nDivisor);
 				break;
 
-			case ITEMQUAL_SET:
+			case ITEMMODTYPE_SET:
 				if (pItemData->dwFileIndex >= 0 && pItemData->dwFileIndex < sgptDataTables->nSetItemsTxtRecordCount)
 				{
 					pSetItemsTxtRecord = &sgptDataTables->pSetItemsTxt[pItemData->dwFileIndex];
@@ -2288,7 +2288,7 @@ int __fastcall ITEMS_CalculateTransactionCost(D2UnitStrc* pPlayer, D2UnitStrc* p
 				}
 				break;
 
-			case ITEMQUAL_INFERIOR:
+			case ITEMMODTYPE_LOWQUALITY:
 				nSell = nSellCost / -2;
 				nBuy = nBuyCost / -2;
 				nRep = nRepCost / -2;
@@ -2302,7 +2302,7 @@ int __fastcall ITEMS_CalculateTransactionCost(D2UnitStrc* pPlayer, D2UnitStrc* p
 			nBuyCost += nBuy / nDivisor;
 			nRepCost += nRep / nDivisor;
 
-			if (nQuality >= ITEMQUAL_MAGIC && nQuality <= ITEMQUAL_TEMPERED)
+			if (nQuality >= ITEMMODTYPE_MAGIC && nQuality <= ITEMMODTYPE_TEMPERED)
 			{
 				ITEMS_CalculateAdditionalCostsForItemSkill(pItem, &nSellCost, &nBuyCost, &nRepCost, nDivisor);
 			}
@@ -3023,13 +3023,13 @@ void __stdcall ITEMS_AddSockets(D2UnitStrc* pItem, int nSockets)
 			}
 			else
 			{
-				nQuality = ITEMQUAL_NORMAL;
+				nQuality = ITEMMODTYPE_NORMAL;
 			}
 
 			switch (nQuality)
 			{
-			case ITEMQUAL_SET:
-			case ITEMQUAL_UNIQUE:
+			case ITEMMODTYPE_SET:
+			case ITEMMODTYPE_UNIQUE:
 				nCurrentSockets = STATLIST_UnitGetStatValue(pItem, STAT_ITEM_NUMSOCKETS, 0);
 				if (nCurrentSockets <= 0)
 				{
@@ -3043,20 +3043,20 @@ void __stdcall ITEMS_AddSockets(D2UnitStrc* pItem, int nSockets)
 					nSockets = nCurrentSockets;
 				}
 				break;
-			case ITEMQUAL_RARE:
+			case ITEMMODTYPE_RARE:
 				if (nMaxSockets >= 2)
 				{
 					nMaxSockets = 2;
 				}
 				break;
-			case ITEMQUAL_MAGIC:
+			case ITEMMODTYPE_MAGIC:
 				if (nMaxSockets >= 4)
 				{
 					nMaxSockets = 4;
 				}
 				break;
-			case ITEMQUAL_CRAFT:
-			case ITEMQUAL_TEMPERED:
+			case ITEMMODTYPE_CRAFTED:
+			case ITEMMODTYPE_TEMPERED:
 				if (nMaxSockets >= 3)
 				{
 					nMaxSockets = 3;
@@ -3255,7 +3255,7 @@ const D2RunesTxt* __stdcall ITEMS_GetRunesTxtRecordFromItem(const D2UnitStrc* pI
 		return nullptr;
 	}
 
-	const bool isItemOfSpecialQuality = (pItem->dwUnitType == UNIT_ITEM && pItem->pItemData && pItem->pItemData->dwQualityNo >= ITEMQUAL_MAGIC && pItem->pItemData->dwQualityNo <= ITEMQUAL_TEMPERED);
+	const bool isItemOfSpecialQuality = (pItem->dwUnitType == UNIT_ITEM && pItem->pItemData && pItem->pItemData->dwQualityNo >= ITEMMODTYPE_MAGIC && pItem->pItemData->dwQualityNo <= ITEMMODTYPE_TEMPERED);
 	// Note: The game specifically checks all the things above, which means we will enter the condition if dwUnitType == UNIT_ITEM
 	// While this is not really correct, this is what the game does, and it works because it expects the unit to be an item.
 	// and is using another function that checked if an item was special, which happened to check that the unit was indeed an item
@@ -3628,7 +3628,7 @@ int __stdcall ITEMS_IsMagSetRarUniCrfOrTmp(D2UnitStrc* pItem)
 {
 	if (D2ItemDataStrc* pItemData = ITEMS_GetItemData(pItem))
 	{
-		return pItemData->dwQualityNo >= ITEMQUAL_MAGIC && pItemData->dwQualityNo <= ITEMQUAL_TEMPERED;
+		return pItemData->dwQualityNo >= ITEMMODTYPE_MAGIC && pItemData->dwQualityNo <= ITEMMODTYPE_TEMPERED;
 	}
 	return false;
 }
@@ -3741,13 +3741,13 @@ uint8_t* __stdcall ITEMS_GetColor(D2UnitStrc* pPlayer, D2UnitStrc* pItem, uint8_
 	}
 	else
 	{
-		nItemQuality = ITEMQUAL_NORMAL;
+		nItemQuality = ITEMMODTYPE_NORMAL;
 	}
 
 	switch (nItemQuality)
 	{
-	case ITEMQUAL_MAGIC:
-	case ITEMQUAL_RARE:
+	case ITEMMODTYPE_MAGIC:
+	case ITEMMODTYPE_RARE:
 		nCounter = 0;
 		do
 		{
@@ -3810,7 +3810,7 @@ uint8_t* __stdcall ITEMS_GetColor(D2UnitStrc* pPlayer, D2UnitStrc* pItem, uint8_
 		
 		break;
 
-	case ITEMQUAL_UNIQUE:
+	case ITEMMODTYPE_UNIQUE:
 		pItemsTxtRecord = DATATBLS_GetItemsTxtRecord(pItem->dwClassId);
 		if (!pItemsTxtRecord)
 		{
@@ -3862,7 +3862,7 @@ uint8_t* __stdcall ITEMS_GetColor(D2UnitStrc* pPlayer, D2UnitStrc* pItem, uint8_
 
 		return NULL;
 
-	case ITEMQUAL_SET:
+	case ITEMMODTYPE_SET:
 		pItemsTxtRecord = DATATBLS_GetItemsTxtRecord(pItem->dwClassId);
 		if (!pItemsTxtRecord)
 		{
@@ -4437,7 +4437,7 @@ int __stdcall D2COMMON_11079_Return0(int a1, int a2)
 //D2Common.0x6FD9FB50 (#10836)
 uint32_t __stdcall ITEMS_GetSetItemsMask(D2UnitStrc* pPlayer, D2UnitStrc* pSetItem, BOOL bDontIgnoreInputItem)
 {
-	if (!pPlayer || !pPlayer->pInventory || ITEMS_GetItemQuality(pSetItem) != ITEMQUAL_SET)
+	if (!pPlayer || !pPlayer->pInventory || ITEMS_GetItemQuality(pSetItem) != ITEMMODTYPE_SET)
 	{
 		return 0;
 	}
@@ -4457,7 +4457,7 @@ uint32_t __stdcall ITEMS_GetSetItemsMask(D2UnitStrc* pPlayer, D2UnitStrc* pSetIt
 			if (INVENTORY_UnitIsItem(pEquippedItem) && (bDontIgnoreInputItem || pEquippedItem != pSetItem))
 			{
 				D2ItemDataStrc* pEquippedItemData = pEquippedItem->pItemData;
-				if (pEquippedItemData && pEquippedItemData->dwQualityNo == ITEMQUAL_SET && !(pEquippedItemData->dwItemFlags & IFLAG_NOEQUIP) && !(pEquippedItemData->dwItemFlags & IFLAG_BROKEN))
+				if (pEquippedItemData && pEquippedItemData->dwQualityNo == ITEMMODTYPE_SET && !(pEquippedItemData->dwItemFlags & IFLAG_NOEQUIP) && !(pEquippedItemData->dwItemFlags & IFLAG_BROKEN))
 				{
 					if (D2SetItemsTxt* pEquippedSetItemsTxtRecord = DATATBLS_GetSetItemsTxtRecord(pEquippedItemData->dwFileIndex))
 					{
@@ -4478,7 +4478,7 @@ D2SetItemsTxt* __stdcall ITEMS_GetSetItemsTxtRecordFromItem(D2UnitStrc* pItem)
 {
 	if (D2ItemDataStrc * pItemData = ITEMS_GetItemData(pItem))
 	{
-		if (pItemData->dwQualityNo == ITEMQUAL_SET
+		if (pItemData->dwQualityNo == ITEMMODTYPE_SET
 			&& pItemData->dwFileIndex >= 0
 			&& pItemData->dwFileIndex < sgptDataTables->nSetItemsTxtRecordCount)
 		{
@@ -4962,7 +4962,7 @@ int __fastcall ITEMS_DecodeItemBitstreamCompact(D2UnitStrc* pItem, D2BitBufferSt
 	SEED_InitLowSeed(&pItem->pSeed, 0);
 
 	pItemData->dwItemLevel = 1;
-	pItemData->dwQualityNo = ITEMQUAL_NORMAL;
+	pItemData->dwQualityNo = ITEMMODTYPE_NORMAL;
 
 	return 1;
 }
@@ -5045,7 +5045,7 @@ int __fastcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitBufferS
 	if (bGamble)
 	{
 		pItemData->dwItemLevel = 1;
-		pItemData->dwQualityNo = ITEMQUAL_INFERIOR;
+		pItemData->dwQualityNo = ITEMMODTYPE_LOWQUALITY;
 
 		return 1;
 	}
@@ -5136,13 +5136,13 @@ int __fastcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitBufferS
 
 	switch (pItemData->dwQualityNo)
 	{
-	case ITEMQUAL_INFERIOR:
-	case ITEMQUAL_SUPERIOR:
+	case ITEMMODTYPE_LOWQUALITY:
+	case ITEMMODTYPE_HIQUALITY:
 	{
 		pItemData->dwFileIndex = BITMANIP_Read(pBuffer, 3);
 		break;
 	}
-	case ITEMQUAL_NORMAL:
+	case ITEMMODTYPE_NORMAL:
 	{
 		if (ITEMS_CheckItemTypeId(pItem, ITEMTYPE_CHARM))
 		{
@@ -5175,8 +5175,8 @@ int __fastcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitBufferS
 
 		break;
 	}
-	case ITEMQUAL_RARE:
-	case ITEMQUAL_CRAFT:
+	case ITEMMODTYPE_RARE:
+	case ITEMMODTYPE_CRAFTED:
 	{
 		if (bCheckForHeader || pItemData->dwItemFlags & IFLAG_IDENTIFIED)
 		{
@@ -5220,7 +5220,7 @@ int __fastcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitBufferS
 
 		break;
 	}
-	case ITEMQUAL_TEMPERED:
+	case ITEMMODTYPE_TEMPERED:
 	{
 		if (bCheckForHeader || pItemData->dwItemFlags & IFLAG_IDENTIFIED)
 		{
@@ -5230,7 +5230,7 @@ int __fastcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitBufferS
 
 		break;
 	}
-	case ITEMQUAL_MAGIC:
+	case ITEMMODTYPE_MAGIC:
 	{
 		if (bCheckForHeader || pItemData->dwItemFlags & IFLAG_IDENTIFIED)
 		{
@@ -5245,7 +5245,7 @@ int __fastcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitBufferS
 
 		break;
 	}
-	case ITEMQUAL_UNIQUE:
+	case ITEMMODTYPE_UNIQUE:
 	{
 		if (bCheckForHeader || pItemData->dwItemFlags & IFLAG_IDENTIFIED)
 		{
@@ -5258,7 +5258,7 @@ int __fastcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitBufferS
 
 		break;
 	}
-	case ITEMQUAL_SET:
+	case ITEMMODTYPE_SET:
 	{
 		if (bCheckForHeader || pItemData->dwItemFlags & IFLAG_IDENTIFIED)
 		{
@@ -5387,7 +5387,7 @@ int __fastcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitBufferS
 	{
 		STATLIST_SetUnitStat(pItem, STAT_ATTACKRATE, -pItemsTxtRecord->dwSpeed, 0);
 
-		if (pItemData->dwQualityNo == ITEMQUAL_INFERIOR)
+		if (pItemData->dwQualityNo == ITEMMODTYPE_LOWQUALITY)
 		{
 			if (pItemsTxtRecord->nMaxDam)
 			{
@@ -5558,7 +5558,7 @@ int __fastcall ITEMS_DecodeItemBitstreamComplete(D2UnitStrc* pItem, D2BitBufferS
 		return 2 * (bError == 0) - 1;
 	}
 
-	if (dwVersion > 84 && pItemData->dwQualityNo == ITEMQUAL_SET)
+	if (dwVersion > 84 && pItemData->dwQualityNo == ITEMMODTYPE_SET)
 	{
 		nStatLists = 5;
 		nSetItemMask = BITMANIP_Read(pBuffer, 5);
@@ -6790,8 +6790,8 @@ void __fastcall ITEMS_SerializeItemComplete(D2UnitStrc* pItem, D2BitBufferStrc* 
 
 	switch (pItemData->dwQualityNo)
 	{
-	case ITEMQUAL_INFERIOR:
-	case ITEMQUAL_SUPERIOR:
+	case ITEMMODTYPE_LOWQUALITY:
+	case ITEMMODTYPE_HIQUALITY:
 	{
 		nFileIndex = pItemData->dwFileIndex;
 		if (nFileIndex > 0)
@@ -6808,8 +6808,8 @@ void __fastcall ITEMS_SerializeItemComplete(D2UnitStrc* pItem, D2BitBufferStrc* 
 		BITMANIP_Write(pBuffer, nFileIndex, 3);
 		break;
 	}
-	case ITEMQUAL_RARE:
-	case ITEMQUAL_CRAFT:
+	case ITEMMODTYPE_RARE:
+	case ITEMMODTYPE_CRAFTED:
 	{
 		if (bServer || pItemData->dwItemFlags & IFLAG_IDENTIFIED)
 		{
@@ -6902,7 +6902,7 @@ void __fastcall ITEMS_SerializeItemComplete(D2UnitStrc* pItem, D2BitBufferStrc* 
 
 		break;
 	}
-	case ITEMQUAL_TEMPERED:
+	case ITEMMODTYPE_TEMPERED:
 	{
 		if (bServer || pItemData->dwItemFlags & IFLAG_IDENTIFIED)
 		{
@@ -6936,7 +6936,7 @@ void __fastcall ITEMS_SerializeItemComplete(D2UnitStrc* pItem, D2BitBufferStrc* 
 		}
 		break;
 	}
-	case ITEMQUAL_MAGIC:
+	case ITEMMODTYPE_MAGIC:
 	{
 		if (bServer || pItemData->dwItemFlags & IFLAG_IDENTIFIED)
 		{
@@ -6976,8 +6976,8 @@ void __fastcall ITEMS_SerializeItemComplete(D2UnitStrc* pItem, D2BitBufferStrc* 
 		}
 		break;
 	}
-	case ITEMQUAL_SET:
-	case ITEMQUAL_UNIQUE:
+	case ITEMMODTYPE_SET:
+	case ITEMMODTYPE_UNIQUE:
 	{
 		if (bServer || pItemData->dwItemFlags & IFLAG_IDENTIFIED)
 		{
@@ -6996,9 +6996,9 @@ void __fastcall ITEMS_SerializeItemComplete(D2UnitStrc* pItem, D2BitBufferStrc* 
 	}
 	default:
 	{
-		if (pItemData->dwQualityNo != ITEMQUAL_NORMAL)
+		if (pItemData->dwQualityNo != ITEMMODTYPE_NORMAL)
 		{
-			pItemData->dwQualityNo = ITEMQUAL_NORMAL;
+			pItemData->dwQualityNo = ITEMMODTYPE_NORMAL;
 			bInvalid = TRUE;
 		}
 
@@ -7216,7 +7216,7 @@ void __fastcall ITEMS_SerializeItemComplete(D2UnitStrc* pItem, D2BitBufferStrc* 
 	if (bServer || pItemData->dwItemFlags & IFLAG_IDENTIFIED)
 	{
 		nStatLists = 0;
-		if (ITEMS_GetItemQuality(pItem) == ITEMQUAL_SET)
+		if (ITEMS_GetItemQuality(pItem) == ITEMMODTYPE_SET)
 		{
 			nSetItemMask = 0;
 			nCounter = 0;
@@ -7429,7 +7429,7 @@ BOOL __fastcall sub_6FDA4380(D2UnitStrc* pItem, unsigned int nSetItemMask)
 	int nIndex = 0;
 	BOOL bSet = FALSE;
 
-	if (!pItem || pItem->dwUnitType != UNIT_ITEM || ITEMS_GetItemQuality(pItem) != ITEMQUAL_SET)
+	if (!pItem || pItem->dwUnitType != UNIT_ITEM || ITEMS_GetItemQuality(pItem) != ITEMMODTYPE_SET)
 	{
 		return FALSE;
 	}
@@ -7499,7 +7499,7 @@ BOOL __fastcall sub_6FDA4490(D2UnitStrc* pUnit, D2UnitStrc* pItem, int a3)
 	int nIndex = 0;
 	int nValue = 0;
 
-	if (a3 <= 1 && pUnit && pItem && pItem->dwUnitType == UNIT_ITEM && ITEMS_GetItemQuality(pItem) == ITEMQUAL_SET && (pUnit->dwUnitType != UNIT_ITEM || !ITEMS_IsMagSetRarUniCrfOrTmp(pUnit)))
+	if (a3 <= 1 && pUnit && pItem && pItem->dwUnitType == UNIT_ITEM && ITEMS_GetItemQuality(pItem) == ITEMMODTYPE_SET && (pUnit->dwUnitType != UNIT_ITEM || !ITEMS_IsMagSetRarUniCrfOrTmp(pUnit)))
 	{
 		nFileIndex = ITEMS_GetFileIndex(pItem);
 		if (nFileIndex >= 0 && nFileIndex < sgptDataTables->nSetItemsTxtRecordCount)

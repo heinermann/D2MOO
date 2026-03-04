@@ -196,7 +196,7 @@ D2UnitStrc* __fastcall OBJECTS_SpawnSpecialChest(D2GameStrc* pGame, D2ActiveRoom
     }
 
     pObject->dwFlags |= UNITFLAG_OBJPREOPERATE;
-    UNITS_ChangeAnimMode(pObject, OBJMODE_NEUTRAL);
+    UNITS_ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
 
     return pObject;
 }
@@ -419,7 +419,7 @@ void __fastcall OBJECTS_InitHandler(D2GameStrc* pGame, D2UnitStrc* pObject, int3
     {
         if (!(ITEMS_RollRandomNumber(&pGame->pObjectControl->pSeed) % 14))
         {
-            UNITS_ChangeAnimMode(pObject, OBJMODE_OPENED);
+            UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPENED);
         }
     }
 
@@ -444,7 +444,7 @@ void __fastcall OBJECTS_InitFunction10_Unused(D2ObjInitFnStrc* pOp)
     }
     else
     {
-        UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+        UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
         EVENT_SetEvent(pOp->pGame, pOp->pObject, EVENTTYPE_MODECHANGE, pOp->pGame->dwGameFrame + 25, 0, 0);
     }
 }
@@ -452,12 +452,12 @@ void __fastcall OBJECTS_InitFunction10_Unused(D2ObjInitFnStrc* pOp)
 //D2Game.0x6FC708B0
 void __fastcall OBJECTS_InitFunction28_GoldPlaceHolder(D2ObjInitFnStrc* pOp)
 {
-    if (pOp->pObject && pOp->pObject->dwAnimMode != OBJMODE_NEUTRAL)
+    if (pOp->pObject && pOp->pObject->dwAnimMode != OBJECT_MODE_NEUTRAL)
     {
         return;
     }
 
-    UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+    UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
     D2CoordStrc pCoord = {};
     pCoord.nX = pOp->nX;
     pCoord.nY = pOp->nY;
@@ -587,7 +587,7 @@ void __fastcall OBJECTS_InitFunction22_Fire(D2ObjInitFnStrc* pOp)
         {
             if (!pOp->pObjectTxt->nMode[0])
             {
-                UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+                UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
             }
         }
     }
@@ -710,12 +710,12 @@ void __fastcall OBJECTS_InitFunction58_Fissure(D2ObjInitFnStrc* pOp)
 //D2Game.0x6FC710B0
 void __fastcall OBJECTS_InitFunction59_VileDogAfterglow(D2ObjInitFnStrc* pOp)
 {
-    if (pOp->pObject && pOp->pObject->dwAnimMode != OBJMODE_NEUTRAL)
+    if (pOp->pObject && pOp->pObject->dwAnimMode != OBJECT_MODE_NEUTRAL)
     {
         return;
     }
 
-    UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPERATING);
+    UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPERATING);
     EVENT_SetEvent(pOp->pGame, pOp->pObject, EVENTTYPE_MONUMOD, pOp->pGame->dwGameFrame + 27, 0, 0);
     EVENT_SetEvent(pOp->pGame, pOp->pObject, EVENTTYPE_ENDANIM, (pOp->pObjectTxt->dwFrameCnt[1] >> 8) + pOp->pGame->dwGameFrame + 1, 0, 0);
 }
@@ -723,9 +723,9 @@ void __fastcall OBJECTS_InitFunction59_VileDogAfterglow(D2ObjInitFnStrc* pOp)
 //D2Game.0x6FC71110
 void __fastcall OBJECTS_InitFunction12_PermanentPortal(D2ObjInitFnStrc* pOp)
 {
-    if (!pOp->pObject || pOp->pObject->dwAnimMode == OBJMODE_NEUTRAL)
+    if (!pOp->pObject || pOp->pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
     {
-        UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPERATING);
         UNITS_BlockCollisionPath(pOp->pObject, pOp->pRoom, pOp->nX, pOp->nY);
         EVENT_SetEvent(pOp->pGame, pOp->pObject, EVENTTYPE_ENDANIM, (pOp->pObjectTxt->dwFrameCnt[1] >> 8) + pOp->pGame->dwGameFrame + 1, 0, 0);
     }
@@ -816,13 +816,13 @@ void __fastcall OBJECTS_InitFunction12_PermanentPortal(D2ObjInitFnStrc* pOp)
 //D2Game.0x6FC71360
 void __fastcall OBJECTS_InitFunction08_Torch(D2ObjInitFnStrc* pOp)
 {
-    UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+    UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
 }
 
 //D2Game.0x6FC71370
 void __fastcall OBJECTS_InitFunction14_Brazier(D2ObjInitFnStrc* pOp)
 {
-    UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPERATING);
+    UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPERATING);
 }
 
 //D2Game.0x6FC71380
@@ -830,7 +830,7 @@ void __fastcall OBJECTS_InitFunction34_HellBrazierFire(D2ObjInitFnStrc* pOp)
 {
     if (ITEMS_RollRandomNumber(&pOp->pObjectregion->pSeed) & 1)
     {
-        UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPERATING);
     }
 }
 
@@ -844,7 +844,7 @@ void __fastcall OBJECTS_InitFunction11_Portal(D2ObjInitFnStrc* pOp)
 
     pOp->pObject->pObjectData->InteractType = nTownLevelId;
 
-    if (pOp->pObject && pOp->pObject->dwAnimMode == OBJMODE_OPERATING)
+    if (pOp->pObject && pOp->pObject->dwAnimMode == OBJECT_MODE_OPERATING)
     {
         UNITS_BlockCollisionPath(pOp->pObject, pOp->pRoom, pOp->nX, pOp->nY);
         EVENT_SetEvent(pOp->pGame, pOp->pObject, EVENTTYPE_ENDANIM, (pOp->pObjectTxt->dwFrameCnt[1] >> 8) + pOp->pGame->dwGameFrame + 1, 0, 0);
@@ -860,7 +860,7 @@ void __fastcall OBJECTS_InitFunction51_TrappedSoul(D2ObjInitFnStrc* pOp)
     }
 
     const int32_t nAnimMode = pOp->pObject->dwAnimMode;
-    if (nAnimMode == OBJMODE_OPENED || nAnimMode == OBJMODE_OPERATING)
+    if (nAnimMode == OBJECT_MODE_OPENED || nAnimMode == OBJECT_MODE_OPERATING)
     {
         EVENT_SetEvent(pOp->pGame, pOp->pObject, EVENTTYPE_PERIODICSTATS, pOp->pGame->dwGameFrame + 35, 0, 0);
     }
@@ -881,7 +881,7 @@ void __fastcall OBJECTS_InitFunction46_TrappedSoulPlaceHolder(D2ObjInitFnStrc* p
 
     int32_t bPositionFound = 0;
 
-    if (pOp->pObject && pOp->pObject->dwAnimMode != OBJMODE_NEUTRAL)
+    if (pOp->pObject && pOp->pObject->dwAnimMode != OBJECT_MODE_NEUTRAL)
     {
         return;
     }
@@ -907,7 +907,7 @@ void __fastcall OBJECTS_InitFunction46_TrappedSoulPlaceHolder(D2ObjInitFnStrc* p
 
             if (D2GAME_SpawnMonster_6FC69F10(pOp->pGame, pOp->pRoom, pOp->nX, pOp->nY, (ITEMS_RollRandomNumber(&pOp->pObjectregion->pSeed) & 1) ? MONSTER_TRAPPEDSOUL2 : MONSTER_TRAPPEDSOUL1, 1, -1, 0))
             {
-                UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+                UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
                 --ii;
             }
 
@@ -957,7 +957,7 @@ void __fastcall OBJECTS_InitFunction46_TrappedSoulPlaceHolder(D2ObjInitFnStrc* p
 
                     if (D2GAME_SpawnMonster_6FC69F10(pOp->pGame, pOp->pRoom, nX, nY, (ITEMS_RollRandomNumber(&pOp->pObjectregion->pSeed) & 1) ? MONSTER_TRAPPEDSOUL2 : MONSTER_TRAPPEDSOUL1, 1, -1, 0))
                     {
-                        UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+                        UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
                         --ii;
                     }
                 }

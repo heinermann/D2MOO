@@ -94,7 +94,7 @@ D2NPCMessageTableStrc gpAct3Q4NpcMessages[] =
 //D2Game.0x6FCA9FF0
 bool __fastcall ACT3Q4_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNpcId, D2UnitStrc* pPlayer, D2BitBufferStrc* pQuestFlags, D2UnitStrc* pNPC)
 {
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDGRANTED) || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDPENDING))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDGRANTED) || QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDPENDING))
 	{
 		return false;
 	}
@@ -107,7 +107,7 @@ bool __fastcall ACT3Q4_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNp
 			return true;
 		}
 
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDPENDING))
+		if (QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDPENDING))
 		{
 			return true;
 		}
@@ -121,12 +121,12 @@ bool __fastcall ACT3Q4_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNp
 		break;
 
 	case MONSTER_CAIN3:
-		if (ITEMS_FindQuestItem(pQuest->pGame, pPlayer, ' 43j') && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_STARTED))
+		if (ITEMS_FindQuestItem(pQuest->pGame, pPlayer, ' 43j') && !QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_STARTED))
 		{
 			return true;
 		}
 
-		if (ITEMS_FindQuestItem(pQuest->pGame, pPlayer, ' 43g') && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_ENTERAREA))
+		if (ITEMS_FindQuestItem(pQuest->pGame, pPlayer, ' 43g') && !QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_ENTERAREA))
 		{
 			return true;
 		}
@@ -141,21 +141,21 @@ bool __fastcall ACT3Q4_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNp
 //D2Game.0x6FCAA0F0
 bool __fastcall ACT3Q4_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc* pPlayer, D2BitBufferStrc* pGlobalFlags, D2BitBufferStrc* pFlags, uint8_t* pStatus)
 {
-	if (!QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A2COMPLETED, QFLAG_REWARDGRANTED))
+	if (!QUESTRECORD_GetQuestState(pFlags, ACT2_TRAVERSED, QFLAG_REWARDGRANTED))
 	{
 		*pStatus = 0;
 		return true;
 	}
 
-	if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDPENDING))
+	if (QUESTRECORD_GetQuestState(pFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDPENDING))
 	{
 		*pStatus = 5;
 		return true;
 	}
 
-	if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDGRANTED))
+	if (QUESTRECORD_GetQuestState(pFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDGRANTED))
 	{
-		*pStatus = 2 * (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A3Q4, QFLAG_PRIMARYGOALDONE) != 0) + 11;
+		*pStatus = 2 * (QUESTRECORD_GetQuestState(pFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_PRIMARYGOALDONE) != 0) + 11;
 		return true;
 	}
 
@@ -163,13 +163,13 @@ bool __fastcall ACT3Q4_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc*
 
 	if (ITEMS_FindQuestItem(pQuest->pGame, pPlayer, ' 43g'))
 	{
-		*pStatus = (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A3Q4, QFLAG_ENTERAREA) != 0) + 3;
+		*pStatus = (QUESTRECORD_GetQuestState(pFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_ENTERAREA) != 0) + 3;
 		return true;
 	}
 
 	if (ITEMS_FindQuestItem(pQuest->pGame, pPlayer, ' 43j'))
 	{
-		*pStatus = (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A3Q4, QFLAG_STARTED) != 0) + 1;
+		*pStatus = (QUESTRECORD_GetQuestState(pFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_STARTED) != 0) + 1;
 		return true;
 	}
 
@@ -200,9 +200,9 @@ void __fastcall ACT3Q4_UnitIterate_UpdateCurrentQuestState(D2GameStrc* pGame, D2
 	}
 
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDPENDING))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDPENDING))
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, ((D2Act3Quest4Strc*)pQuestData->pQuestDataEx)->nCurrentQuestFlag);
+		QUESTRECORD_SetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, ((D2Act3Quest4Strc*)pQuestData->pQuestDataEx)->nCurrentQuestFlag);
 	}
 }
 
@@ -213,7 +213,7 @@ void __fastcall ACT3Q4_InitQuestData(D2QuestDataStrc* pQuestData)
 	pQuestData->pNPCMessages = gpAct3Q4NpcMessages;
 	pQuestData->bActive = 1;
 	pQuestData->fState = 0;
-	pQuestData->nQuestFilter = QUESTSTATEFLAG_A3Q4;
+	pQuestData->nQuestFilter = THE_GOLDEN_BIRD_COMPLETE;
 	pQuestData->pfActiveFilter = ACT3Q4_ActiveFilterCallback;
 	pQuestData->nInitNo = 0;
 	pQuestData->pfStatusFilter = ACT3Q4_StatusFilterCallback;
@@ -247,7 +247,7 @@ void __fastcall ACT3Q4_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 		nNpcId = pQuestArg->pTarget->dwClassId;
 	}
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDGRANTED) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDGRANTED) == 1)
 	{
 		if (QUESTS_CheckPlayerGUID(pQuestData, (pQuestArg->pPlayer ? pQuestArg->pPlayer->dwUnitId : -1)))
 		{
@@ -261,7 +261,7 @@ void __fastcall ACT3Q4_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 		return;
 	}
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDPENDING))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDPENDING))
 	{
 		QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, nNpcId, 5);
 		return;
@@ -274,7 +274,7 @@ void __fastcall ACT3Q4_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 			return;
 		}
 
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_STARTED))
+		if (QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_STARTED))
 		{
 			if (nNpcId == MONSTER_CAIN3 || nNpcId == MONSTER_ASHEARA)
 			{
@@ -296,7 +296,7 @@ void __fastcall ACT3Q4_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 
 	if (nNpcId == MONSTER_CAIN3)
 	{
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_ENTERAREA))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_ENTERAREA))
 		{
 			QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, MONSTER_CAIN3, 3);
 			return;
@@ -311,7 +311,7 @@ void __fastcall ACT3Q4_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 		return;
 	}
 
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDPENDING) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDGRANTED))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDPENDING) && !QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDGRANTED))
 	{
 		QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, MONSTER_ALKOR, 2);
 	}
@@ -330,7 +330,7 @@ void __fastcall ACT3Q4_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2Qu
 void __fastcall ACT3Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDGRANTED) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDGRANTED) == 1)
 	{
 		return;
 	}
@@ -342,7 +342,7 @@ void __fastcall ACT3Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 	{
 		if (pQuestArg->nMessageIndex == 527)
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_STARTED);
+			QUESTRECORD_SetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_STARTED);
 			if (pQuestData->fState == 1)
 			{
 				QUESTS_StateDebug(pQuestData, 2, __FILE__, __LINE__);
@@ -360,7 +360,7 @@ void __fastcall ACT3Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 		}
 		else if (pQuestArg->nMessageIndex == 531)
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_ENTERAREA);
+			QUESTRECORD_SetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_ENTERAREA);
 			pQuestDataEx->bTalkedToCainTwice = 1;
 			QUESTS_NPCActivateSpeeches(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
 			pQuestDataEx->nCurrentQuestFlag = QFLAG_ENTERAREA;
@@ -378,8 +378,8 @@ void __fastcall ACT3Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 		if (pQuestArg->nMessageIndex == 534)
 		{
 			if (ITEMS_FindQuestItem(pQuestArg->pGame, pQuestArg->pPlayer, ' 43g')
-				&& !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDPENDING)
-				&& !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDGRANTED))
+				&& !QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDPENDING)
+				&& !QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDGRANTED))
 			{
 				QUESTS_DeleteItem(pQuestArg->pGame, pQuestArg->pPlayer, ' 43g');
 				--pQuestDataEx->nGoldenBirdsInGame;
@@ -388,7 +388,7 @@ void __fastcall ACT3Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 					QUESTS_StateDebug(pQuestData, 4, __FILE__, __LINE__);
 				}
 
-				QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDPENDING);
+				QUESTRECORD_SetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDPENDING);
 				pQuestDataEx->bTalkedToAlkor = 1;
 				pQuestData->pfCallback[QUESTEVENT_NPCDEACTIVATE] = ACT3Q4_Callback02_NpcDeactivate;
 				pQuestDataEx->nCurrentQuestFlag = QFLAG_REWARDPENDING;
@@ -402,30 +402,30 @@ void __fastcall ACT3Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 		}
 		else if (pQuestArg->nMessageIndex == 538)
 		{
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDGRANTED))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDGRANTED))
 			{
-				if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDPENDING))
+				if (QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDPENDING))
 				{
-					QUESTRECORD_ClearQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDPENDING);
-					QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDGRANTED);
-					QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_PRIMARYGOALDONE);
+					QUESTRECORD_ClearQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDPENDING);
+					QUESTRECORD_SetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDGRANTED);
+					QUESTRECORD_SetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_PRIMARYGOALDONE);
 					QUESTRECORD_ResetIntermediateStateFlags(pQuestFlags, pQuestData->nQuestFilter);
-					QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_CUSTOM1);
+					QUESTRECORD_SetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_CUSTOM1);
 					if (pQuestData->bNotIntro)
 					{
 						QUESTS_StateDebug(pQuestData, 5, __FILE__, __LINE__);
 					}
 
-					QUESTS_CreateItem(pQuestArg->pGame, pQuestArg->pPlayer, ' zyx', 0, ITEMQUAL_NORMAL, 1);
+					QUESTS_CreateItem(pQuestArg->pGame, pQuestArg->pPlayer, ' zyx', 0, ITEMMODTYPE_NORMAL, 1);
 
 					QUESTS_UpdatePlayerFlags(pQuestArg->pGame, pQuestArg->pPlayer);
 
 					QUESTS_AddPlayerGUID(&pQuestData->tPlayerGUIDs, (pQuestArg->pPlayer ? pQuestArg->pPlayer->dwUnitId : -1));
 				}
 
-				if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_PRIMARYGOALDONE))
+				if (QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_PRIMARYGOALDONE))
 				{
-					QUESTS_SetGlobalState(pQuestArg->pGame, QUESTSTATEFLAG_A3Q4, QFLAG_PRIMARYGOALDONE);
+					QUESTS_SetGlobalState(pQuestArg->pGame, THE_GOLDEN_BIRD_COMPLETE, QFLAG_PRIMARYGOALDONE);
 					if (IsBadCodePtr((FARPROC)pQuestData->pfSeqFilter))
 					{
 						FOG_DisplayAssert("pQuestInfo->pSequence", __FILE__, __LINE__);
@@ -446,7 +446,7 @@ void __fastcall ACT3Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 				pQuestData->pfCallback[QUESTEVENT_NPCDEACTIVATE] = ACT3Q4_Callback02_NpcDeactivate;
 				QUESTS_DeleteItem(pQuestArg->pGame, pQuestArg->pPlayer, ' 43j');
 				--pQuestDataEx->nGoldenBirdsInGame;
-				if (QUESTS_CreateItem(pQuestArg->pGame, pQuestArg->pPlayer, ' 43g', 0, ITEMQUAL_NORMAL, 1))
+				if (QUESTS_CreateItem(pQuestArg->pGame, pQuestArg->pPlayer, ' 43g', 0, ITEMMODTYPE_NORMAL, 1))
 				{
 					++pQuestDataEx->nGoldenBirdsInGame;
 					QUESTS_StateDebug(pQuestData, 3, __FILE__, __LINE__);
@@ -515,9 +515,9 @@ int32_t __fastcall ACT3Q4_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitSt
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_COMPLETEDBEFORE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_PRIMARYGOALDONE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_COMPLETEDNOW))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_COMPLETEDBEFORE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_PRIMARYGOALDONE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_COMPLETEDNOW))
 	{
 		QUESTS_StatusCyclerEx(pGame, pUnit, QUEST_A3Q4_GOLDENBIRD);
 	}
@@ -529,7 +529,7 @@ int32_t __fastcall ACT3Q4_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitSt
 void __fastcall ACT3Q4_Callback04_ItemPickedUp(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDGRANTED) || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDPENDING))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDGRANTED) || QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDPENDING))
 	{
 		return;
 	}
@@ -552,9 +552,9 @@ void __fastcall ACT3Q4_Callback04_ItemPickedUp(D2QuestDataStrc* pQuestData, D2Qu
 	{
 		QUESTS_UnitIterate(pQuestData, 1, 0, ACT3Q4_UnitIterate_StatusCyclerEx, 1);
 		QUESTS_StateDebug(pQuestData, 1, __FILE__, __LINE__);
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_CUSTOM2))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_CUSTOM2))
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_CUSTOM2);
+			QUESTRECORD_SetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_CUSTOM2);
 			SUNIT_AttachSound(pQuestArg->pPlayer, 72, pQuestArg->pPlayer);
 		}
 	}
@@ -600,7 +600,7 @@ void __fastcall ACT3Q4_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData,
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
 	D2Act3Quest4Strc* pQuestDataEx = (D2Act3Quest4Strc*)pQuestData->pQuestDataEx;
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDGRANTED) || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_REWARDPENDING))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDGRANTED) || QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDPENDING))
 	{
 		pQuestData->bNotIntro = 0;
 		pQuestDataEx->unk0x01 = 0;
@@ -612,7 +612,7 @@ void __fastcall ACT3Q4_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData,
 	{
 		pQuestDataEx->unk0x01 = 0;
 		pQuestDataEx->unk0x0C = 0;
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_ENTERAREA))
+		if (QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_ENTERAREA))
 		{
 			pQuestData->fState = 3;
 			pQuestData->fLastState = 4;
@@ -627,7 +627,7 @@ void __fastcall ACT3Q4_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData,
 	{
 		pQuestDataEx->unk0x01 = 0;
 		pQuestDataEx->unk0x0C = 0;
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_STARTED))
+		if (QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_STARTED))
 		{
 			pQuestData->fState = 2;
 			pQuestData->fLastState = 2;
@@ -737,7 +737,7 @@ void __fastcall ACT3Q4_Callback08_MonsterKilled(D2QuestDataStrc* pQuestData, D2Q
 
 	pQuestArg->pTarget->dwDropItemCode = ' 43j';
 	int32_t nItemLevel = 0;
-	if (D2GAME_DropItemAtUnit_6FC4FEC0(pQuestData->pGame, pQuestArg->pTarget, ITEMQUAL_NORMAL, &nItemLevel, 0, -1, 0))
+	if (D2GAME_DropItemAtUnit_6FC4FEC0(pQuestData->pGame, pQuestArg->pTarget, ITEMMODTYPE_NORMAL, &nItemLevel, 0, -1, 0))
 	{
 		pQuestData->pfCallback[QUESTEVENT_MONSTERKILLED] = nullptr;
 		pQuestDataEx->unk0x0C = 0;

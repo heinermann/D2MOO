@@ -1888,7 +1888,7 @@ void __fastcall SUNITDMG_KillMonster(D2GameStrc* pGame, D2UnitStrc* pDefender, D
 
 							if (pCoords.nX == pDefenderCoords.nX && pCoords.nY == pDefenderCoords.nY)
 							{
-								UNITS_ChangeAnimMode(pUnit, OBJMODE_OPENED);
+								UNITS_ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
 								UNITS_FreeCollisionPath(pUnit);
 								return;
 							}
@@ -1913,7 +1913,7 @@ void __fastcall SUNITDMG_KillMonster(D2GameStrc* pGame, D2UnitStrc* pDefender, D
 
 							if (pCoords.nX == pDefenderCoords.nX && pCoords.nY == pDefenderCoords.nY)
 							{
-								UNITS_ChangeAnimMode(pUnit, OBJMODE_OPENED);
+								UNITS_ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
 								UNITS_FreeCollisionPath(pUnit);
 								return;
 							}

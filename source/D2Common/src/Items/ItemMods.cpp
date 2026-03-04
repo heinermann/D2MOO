@@ -2596,7 +2596,7 @@ void __fastcall ITEMMODS_UpdateFullSetBoni(D2UnitStrc* pUnit, D2UnitStrc* pItem,
 	int nFileIndex = 0;
 	int nItems = 0;
 
-	if (nState && pItem && pItem->dwUnitType == UNIT_ITEM && ITEMS_GetItemQuality(pItem) == ITEMQUAL_SET)
+	if (nState && pItem && pItem->dwUnitType == UNIT_ITEM && ITEMS_GetItemQuality(pItem) == ITEMMODTYPE_SET)
 	{
 		nFileIndex = ITEMS_GetFileIndex(pItem);
 		if (nFileIndex >= 0 && nFileIndex < sgptDataTables->nSetItemsTxtRecordCount)

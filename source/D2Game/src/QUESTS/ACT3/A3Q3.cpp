@@ -102,15 +102,15 @@ D2NPCMessageTableStrc gpAct3Q3NpcMessages[] =
 //D2Game.0x6FCA8DC0
 bool __fastcall ACT3Q3_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc* pPlayer, D2BitBufferStrc* pGlobalFlags, D2BitBufferStrc* pFlags, uint8_t* pStatus)
 {
-	if (!QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A2COMPLETED, QFLAG_REWARDGRANTED))
+	if (!QUESTRECORD_GetQuestState(pFlags, ACT2_TRAVERSED, QFLAG_REWARDGRANTED))
 	{
 		*pStatus = 0;
 		return true;
 	}
 
-	if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A3Q3, QFLAG_REWARDGRANTED))
+	if (QUESTRECORD_GetQuestState(pFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_REWARDGRANTED))
 	{
-		*pStatus = 2 * (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A3Q3, QFLAG_PRIMARYGOALDONE) != 0) + 11;
+		*pStatus = 2 * (QUESTRECORD_GetQuestState(pFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_PRIMARYGOALDONE) != 0) + 11;
 		return true;
 	}
 
@@ -129,26 +129,26 @@ bool __fastcall ACT3Q3_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc*
 		return true;
 	}
 
-	if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM2))
+	if (QUESTRECORD_GetQuestState(pFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM2))
 	{
-		if (!QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM4))
+		if (!QUESTRECORD_GetQuestState(pFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM4))
 		{
 			*pStatus = 6;
 		}
-		if (!QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM3))
+		if (!QUESTRECORD_GetQuestState(pFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM3))
 		{
 			*pStatus = 5;
 		}
 	}
-	else if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A3Q3, QFLAG_ENTERAREA))
+	else if (QUESTRECORD_GetQuestState(pFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_ENTERAREA))
 	{
 		*pStatus = (pQuestDataEx->bGidbinnDropped == 1) + 2;
 	}
-	else if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A3Q3, QFLAG_LEAVETOWN))
+	else if (QUESTRECORD_GetQuestState(pFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_LEAVETOWN))
 	{
 		*pStatus = 2;
 	}
-	else if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A3Q3, QFLAG_STARTED))
+	else if (QUESTRECORD_GetQuestState(pFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_STARTED))
 	{
 		*pStatus = 1;
 	}
@@ -159,7 +159,7 @@ bool __fastcall ACT3Q3_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc*
 //D2Game.0x6FCA8F10
 bool __fastcall ACT3Q3_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNpcId, D2UnitStrc* pPlayer, D2BitBufferStrc* pQuestFlags, D2UnitStrc* pNPC)
 {
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_REWARDGRANTED))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_REWARDGRANTED))
 	{
 		return false;
 	}
@@ -180,24 +180,24 @@ bool __fastcall ACT3Q3_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNp
 			return true;
 		}
 
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM2))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM2))
 		{
 			return false;
 		}
 
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM4))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM4))
 		{
 			return true;
 		}
 	}
 	else if (nNpcId == MONSTER_ASHEARA)
 	{
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM2))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM2))
 		{
 			return false;
 		}
 
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM3))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM3))
 		{
 			return true;
 		}
@@ -215,10 +215,10 @@ void __fastcall ACT3Q3_UnitIterate_SetGidbinnBroughtBackQuestState(D2GameStrc* p
 	}
 
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_REWARDGRANTED)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM2)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM4)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM3))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_REWARDGRANTED)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM2)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM4)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM3))
 	{
 		return;
 	}
@@ -232,7 +232,7 @@ void __fastcall ACT3Q3_UnitIterate_SetGidbinnBroughtBackQuestState(D2GameStrc* p
 	const int32_t nLevelId = DUNGEON_GetLevelIdFromRoom(pRoom);
 	if (DRLG_GetActNoFromLevelId(nLevelId) == ACT_III)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM2);
+		QUESTRECORD_SetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM2);
 	}
 }
 
@@ -243,7 +243,7 @@ void __fastcall ACT3Q3_InitQuestData(D2QuestDataStrc* pQuestData)
 	pQuestData->fState = 0;
 	pQuestData->pNPCMessages = gpAct3Q3NpcMessages;
 	pQuestData->bActive = 1;
-	pQuestData->nQuestFilter = QUESTSTATEFLAG_A3Q3;
+	pQuestData->nQuestFilter = BLADE_OF_THE_OLD_RELIGION_COMPLETE;
 	pQuestData->pfActiveFilter = ACT3Q3_ActiveFilterCallback;
 	pQuestData->nInitNo = 4;
 	pQuestData->pfStatusFilter = ACT3Q3_StatusFilterCallback;
@@ -298,7 +298,7 @@ void __fastcall ACT3Q3_Callback02_NpcDeactivate(D2QuestDataStrc* pQuestData, D2Q
 int32_t __fastcall ACT3Q3_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM2) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM2) == 1)
 	{
 		return 0;
 	}
@@ -311,24 +311,24 @@ int32_t __fastcall ACT3Q3_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D
 
 	if (ITEMS_FindQuestItem(pGame, pUnit, ' 33g'))
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM1);
+		QUESTRECORD_SetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM1);
 		return 0;
 	}
 
 	if (((D2Act3Quest3Strc*)pQuestData->pQuestDataEx)->bGidbinnDropped)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_ENTERAREA);
+		QUESTRECORD_SetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_ENTERAREA);
 
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_LEAVETOWN))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_LEAVETOWN))
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_STARTED);
+			QUESTRECORD_SetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_STARTED);
 		}
 	}
 	else
 	{
 		if (pQuestData->fState == 2)
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_LEAVETOWN);
+			QUESTRECORD_SetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_LEAVETOWN);
 		}
 	}
 
@@ -340,9 +340,9 @@ int32_t __fastcall ACT3Q3_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitSt
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_COMPLETEDBEFORE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_PRIMARYGOALDONE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_COMPLETEDNOW))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_COMPLETEDBEFORE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_PRIMARYGOALDONE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_COMPLETEDNOW))
 	{
 		QUESTS_StatusCyclerEx(pGame, pUnit, QUEST_A3Q3_GIDBINN);
 	}
@@ -366,7 +366,7 @@ void __fastcall ACT3Q3_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 		nNpcId = pQuestArg->pTarget->dwClassId;
 	}
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_REWARDGRANTED) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_REWARDGRANTED) == 1)
 	{
 		if (QUESTS_CheckPlayerGUID(pQuestData, (pQuestArg->pPlayer ? pQuestArg->pPlayer->dwUnitId : -1)))
 		{
@@ -375,17 +375,17 @@ void __fastcall ACT3Q3_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 		return;
 	}
 
-	if (ITEMS_FindQuestItem(pQuestArg->pGame, pQuestArg->pPlayer, ' 33g') && QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM1) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM4))
+	if (ITEMS_FindQuestItem(pQuestArg->pGame, pQuestArg->pPlayer, ' 33g') && QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM1) && !QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM4))
 	{
 		QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, nNpcId, 3);
 		return;
 	}
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM2))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM2))
 	{
 		if (nNpcId == MONSTER_ASHEARA)
 		{
-			if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM3) == 0)
+			if (QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM3) == 0)
 			{
 				QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, MONSTER_ASHEARA, 5);
 				return;
@@ -393,27 +393,27 @@ void __fastcall ACT3Q3_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 		}
 		else
 		{
-			if (nNpcId == MONSTER_ORMUS && QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM4) == 0)
+			if (nNpcId == MONSTER_ORMUS && QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM4) == 0)
 			{
 				QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, MONSTER_ORMUS, 6);
 				return;
 			}
 
-			if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM3) == 0)
+			if (QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM3) == 0)
 			{
 				QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, nNpcId, 5);
 				return;
 			}
 		}
 
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM4) == 0)
+		if (QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM4) == 0)
 		{
 			QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, nNpcId, 6);
 		}
 	}
 	else
 	{
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM1))
+		if (QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM1))
 		{
 			QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, nNpcId, 4);
 			return;
@@ -464,7 +464,7 @@ void __fastcall ACT3Q3_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2Qu
 void __fastcall ACT3Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_REWARDGRANTED) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_REWARDGRANTED) == 1)
 	{
 		return;
 	}
@@ -473,12 +473,12 @@ void __fastcall ACT3Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 	{
 		if (pQuestArg->nMessageIndex == 587)
 		{
-			if (ITEMS_FindQuestItem(pQuestArg->pGame, pQuestArg->pPlayer, ' 33g') && QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM1) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM4))
+			if (ITEMS_FindQuestItem(pQuestArg->pGame, pQuestArg->pPlayer, ' 33g') && QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM1) && !QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM4))
 			{
 				((D2Act3Quest3Strc*)pQuestData->pQuestDataEx)->bGidbinnBroughtToOrmus = 1;
 				QUESTS_DeleteItem(pQuestArg->pGame, pQuestArg->pPlayer, ' 33g');
 				--((D2Act3Quest3Strc*)pQuestData->pQuestDataEx)->nGidbinnsInGame;
-				QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM2);
+				QUESTRECORD_SetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM2);
 
 				const int16_t nPartyId = SUNIT_GetPartyId(pQuestArg->pPlayer);
 				if (nPartyId != -1)
@@ -491,7 +491,7 @@ void __fastcall ACT3Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 
 			if (pQuestData->bNotIntro)
 			{
-				QUESTS_SetGlobalState(pQuestArg->pGame, QUESTSTATEFLAG_A3Q3, QFLAG_PRIMARYGOALDONE);
+				QUESTS_SetGlobalState(pQuestArg->pGame, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_PRIMARYGOALDONE);
 			}
 
 			pQuestData->dwFlags &= 0xFFFFFF00;
@@ -511,9 +511,9 @@ void __fastcall ACT3Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 			}
 			pQuestData->pfSeqFilter(pQuestData);
 		}
-		else if (pQuestArg->nMessageIndex == 593 && QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM2) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM4))
+		else if (pQuestArg->nMessageIndex == 593 && QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM2) && !QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM4))
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM4);
+			QUESTRECORD_SetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM4);
 
 			int32_t nItemLevel = 21;
 			if (pQuestArg->pGame->nDifficulty == DIFFMODE_NIGHTMARE)
@@ -525,15 +525,15 @@ void __fastcall ACT3Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 				nItemLevel = 75;
 			}
 
-			QUESTS_CreateItem(pQuestArg->pGame, pQuestArg->pPlayer, ' nir', nItemLevel, ITEMQUAL_RARE, 1);
+			QUESTS_CreateItem(pQuestArg->pGame, pQuestArg->pPlayer, ' nir', nItemLevel, ITEMMODTYPE_RARE, 1);
 
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM3))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM3))
 			{
 				return;
 			}
 
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_PRIMARYGOALDONE);
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_REWARDGRANTED);
+			QUESTRECORD_SetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_PRIMARYGOALDONE);
+			QUESTRECORD_SetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_REWARDGRANTED);
 
 			if (pQuestArg->pPlayer)
 			{
@@ -555,21 +555,21 @@ void __fastcall ACT3Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 	}
 	else if (pQuestArg->nNPCNo == MONSTER_ASHEARA)
 	{
-		if (pQuestArg->nMessageIndex != 589 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM3))
+		if (pQuestArg->nMessageIndex != 589 || QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM3))
 		{
 			return;
 		}
 
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM3);
+		QUESTRECORD_SetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM3);
 		D2GAME_NPC_AssignMercenary_6FCCB520(pQuestData->pGame, pQuestArg->pPlayer, MONSTER_ASHEARA);
 
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM4))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM4))
 		{
 			return;
 		}
 
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_PRIMARYGOALDONE);
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_REWARDGRANTED);
+		QUESTRECORD_SetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_PRIMARYGOALDONE);
+		QUESTRECORD_SetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_REWARDGRANTED);
 
 		if (pQuestArg->pPlayer)
 		{
@@ -587,13 +587,13 @@ int32_t __fastcall ACT3Q3_UnitIterate_SetCompletionFlag(D2GameStrc* pGame, D2Uni
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_REWARDGRANTED)
-		&& !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM2)
-		&& !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM4)
-		&& !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM3)
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_REWARDGRANTED)
+		&& !QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM2)
+		&& !QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM4)
+		&& !QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM3)
 		&& !ITEMS_FindQuestItem(pGame, pUnit, ' 33g'))
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_COMPLETEDNOW);
+		QUESTRECORD_SetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_COMPLETEDNOW);
 	}
 
 	return 0;
@@ -617,9 +617,9 @@ void __fastcall ACT3Q3_Callback04_ItemPickedUp(D2QuestDataStrc* pQuestData, D2Qu
 		QUESTS_UnitIterate(pQuestData, 4, 0, ACT3Q3_UnitIterate_StatusCyclerEx, 1);
 
 		D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM5))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM5))
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM5);
+			QUESTRECORD_SetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM5);
 			SUNIT_AttachSound(pQuestArg->pPlayer, 65, pQuestArg->pPlayer);
 		}
 
@@ -701,9 +701,9 @@ void __fastcall ACT3Q3_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData,
 		++pQuestDataEx->nGidbinnsInGame;
 	}
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_REWARDGRANTED))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_REWARDGRANTED))
 	{
-		pQuestDataEx->nAltarObjectMode = OBJMODE_OPENED;
+		pQuestDataEx->nAltarObjectMode = OBJECT_MODE_OPENED;
 	}
 	else if (ITEMS_FindQuestItem(pQuestArg->pGame, pQuestArg->pPlayer, ' 33g'))
 	{
@@ -711,16 +711,16 @@ void __fastcall ACT3Q3_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData,
 		pQuestData->fState = 4;
 		SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, 0, ACT3Q3_UnitIterate_UpdateQuestStateFlags);
 	}
-	else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM2) == 1)
+	else if (QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM2) == 1)
 	{
-		pQuestDataEx->nAltarObjectMode = OBJMODE_OPENED;
+		pQuestDataEx->nAltarObjectMode = OBJECT_MODE_OPENED;
 		pQuestData->fState = 5;
 
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM3))
+		if (QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM3))
 		{
-			if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM4))
+			if (QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM4))
 			{
-				QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_REWARDGRANTED);
+				QUESTRECORD_SetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_REWARDGRANTED);
 				pQuestData->bNotIntro = 0;
 			}
 			else
@@ -735,18 +735,18 @@ void __fastcall ACT3Q3_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData,
 	}
 	else
 	{
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM1) == 1)
+		if (QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM1) == 1)
 		{
 			pQuestData->fState = 3;
 			pQuestData->fLastState = 2;
 		}
 
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_ENTERAREA) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_LEAVETOWN) == 1)
+		if (QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_ENTERAREA) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_LEAVETOWN) == 1)
 		{
 			pQuestData->fState = 2;
 			pQuestData->fLastState = 2;
 		}
-		else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_STARTED) == 1)
+		else if (QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_STARTED) == 1)
 		{
 			pQuestData->fState = 3;
 			pQuestData->fLastState = 1;
@@ -760,13 +760,13 @@ void __fastcall OBJECTS_InitFunction25_Gidbinn(D2ObjInitFnStrc* pOp)
 	D2QuestDataStrc* pQuestData = QUESTS_GetQuestData(pOp->pGame, QUEST_A3Q3_GIDBINN);
 	if (!pQuestData)
 	{
-		UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+		UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
 		return;
 	}
 
 	if (!pQuestData->bNotIntro)
 	{
-		UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+		UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
 		return;
 	}
 
@@ -801,16 +801,16 @@ int32_t __fastcall OBJECTS_OperateFunction31_GidbinnDecoy(D2ObjOperateFnStrc* pO
 
 	D2UnitStrc* pObject = pOp->pObject;
 
-	if (pObject->dwAnimMode != OBJMODE_NEUTRAL)
+	if (pObject->dwAnimMode != OBJECT_MODE_NEUTRAL)
 	{
 		return 0;
 	}
 
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pOp->pPlayer)->pQuestData[pOp->pGame->nDifficulty];
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_REWARDGRANTED)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM3)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM4))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_REWARDGRANTED)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM3)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM4))
 	{
 		SUNIT_AttachSound(pOp->pPlayer, 19, pOp->pPlayer);
 		return 0;
@@ -829,7 +829,7 @@ int32_t __fastcall OBJECTS_OperateFunction31_GidbinnDecoy(D2ObjOperateFnStrc* pO
 
 	D2Act3Quest3Strc* pQuestDataEx = (D2Act3Quest3Strc*)pQuestData->pQuestDataEx;
 
-	UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+	UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
 
 	D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pOp->nObjectIdx);
 	EVENT_SetEvent(pOp->pGame, pObject, EVENTTYPE_ENDANIM, pOp->pGame->dwGameFrame + (pObjectsTxtRecord->dwFrameCnt[1] >> 8), 0, 0);
@@ -919,7 +919,7 @@ void __fastcall ACT3Q3_Callback08_MonsterKilled(D2QuestDataStrc* pQuestData, D2Q
 
 	pQuestArg->pTarget->dwDropItemCode = ' 33g';
 	int32_t nItemLevel = 0;
-	if (D2GAME_DropItemAtUnit_6FC4FEC0(pQuestData->pGame, pQuestArg->pTarget, ITEMQUAL_NORMAL, &nItemLevel, 0, -1, 0))
+	if (D2GAME_DropItemAtUnit_6FC4FEC0(pQuestData->pGame, pQuestArg->pTarget, ITEMMODTYPE_NORMAL, &nItemLevel, 0, -1, 0))
 	{
 		pQuestDataEx->bGidbinnDropped = 1;
 		SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, 0, ACT3Q3_UnitIterate_UpdateQuestStateFlags);
@@ -969,10 +969,10 @@ void __fastcall ACT3Q3_SetAltarMode(D2GameStrc* pGame)
 		return;
 	}
 
-	UNITS_ChangeAnimMode(pAltar, OBJMODE_OPERATING);
+	UNITS_ChangeAnimMode(pAltar, OBJECT_MODE_OPERATING);
 	D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pAltar->dwClassId);
 	EVENT_SetEvent(pGame, pAltar, EVENTTYPE_ENDANIM, (pObjectsTxtRecord->dwFrameCnt[1] >> 8) + pGame->dwGameFrame + 1, 0, 0);
-	pQuestDataEx->nAltarObjectMode = OBJMODE_OPENED;
+	pQuestDataEx->nAltarObjectMode = OBJECT_MODE_OPENED;
 }
 
 //D2Game.0x6FCA9FA0

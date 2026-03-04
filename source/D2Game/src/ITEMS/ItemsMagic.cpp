@@ -313,9 +313,9 @@ int16_t __fastcall ITEMS_RollMagicAffixesNew(D2UnitStrc* pItem, int32_t bRequire
         {
             switch (ITEMS_GetItemQuality(pItem))
             {
-            case ITEMQUAL_RARE:
-            case ITEMQUAL_CRAFT:
-            case ITEMQUAL_TEMPERED:
+            case ITEMMODTYPE_RARE:
+            case ITEMMODTYPE_CRAFTED:
+            case ITEMMODTYPE_TEMPERED:
                 // Ignore magic-only affixes for rare/crafted objects.
                 continue;
 			default:

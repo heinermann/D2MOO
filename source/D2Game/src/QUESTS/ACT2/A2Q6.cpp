@@ -122,7 +122,7 @@ void __fastcall ACT2Q6_AttachCompletionSoundToPlayers(D2GameStrc* pGame)
 //D2Game.0x6FCA4660
 int32_t __fastcall ACT2Q6_UnitIterate_AttachCompletionSound(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
-	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A2Q6, QFLAG_PRIMARYGOALDONE))
+	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], SEVEN_TOMBS_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		SUNIT_AttachSound(pUnit, 54, pUnit);
 	}
@@ -139,9 +139,9 @@ void __fastcall ACT2Q6_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitS
 	}
 
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDGRANTED) == 1
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_LEAVETOWN) == 1
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_ENTERAREA) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDGRANTED) == 1
+		|| QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_LEAVETOWN) == 1
+		|| QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_ENTERAREA) == 1)
 	{
 		return;
 	}
@@ -158,15 +158,15 @@ void __fastcall ACT2Q6_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitS
 		return;
 	}
 
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_PRIMARYGOALDONE);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_LEAVETOWN);
+	QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_PRIMARYGOALDONE);
+	QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_LEAVETOWN);
 	CLIENTS_UpdateCharacterProgression(SUNIT_GetClientFromPlayer(pUnit, __FILE__, __LINE__), 2, pGame->nDifficulty);
 }
 
 //D2Game.0x6FCA4750
 bool __fastcall ACT2Q6_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc* pPlayer, D2BitBufferStrc* pGlobalFlags, D2BitBufferStrc* pFlags, uint8_t* pStatus)
 {
-	if (!QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A1COMPLETED, QFLAG_REWARDGRANTED))
+	if (!QUESTRECORD_GetQuestState(pFlags, ACT1_TRAVERSED, QFLAG_REWARDGRANTED))
 	{
 		*pStatus = 0;
 		return true;
@@ -181,18 +181,18 @@ bool __fastcall ACT2Q6_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc*
 
 	*pStatus = 0;
 
-	if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDGRANTED))
+	if (QUESTRECORD_GetQuestState(pFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDGRANTED))
 	{
 		return true;
 	}
 
-	if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A2Q6, QFLAG_LEAVETOWN) == 1)
+	if (QUESTRECORD_GetQuestState(pFlags, SEVEN_TOMBS_COMPLETE, QFLAG_LEAVETOWN) == 1)
 	{
 		*pStatus = 5;
 		return true;
 	}
 
-	if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A2Q6, QFLAG_ENTERAREA) == 1)
+	if (QUESTRECORD_GetQuestState(pFlags, SEVEN_TOMBS_COMPLETE, QFLAG_ENTERAREA) == 1)
 	{
 		*pStatus = 6;
 		return true;
@@ -203,7 +203,7 @@ bool __fastcall ACT2Q6_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc*
 		return true;
 	}
 
-	if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM1) == 1)
+	if (QUESTRECORD_GetQuestState(pFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM1) == 1)
 	{
 		*pStatus = pQuest->fLastState;
 		return true;
@@ -228,10 +228,10 @@ void __fastcall ACT2Q6_UnitIterate_SetCustom1Flag(D2GameStrc* pGame, D2UnitStrc*
 	}
 
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDGRANTED) == 1
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_LEAVETOWN) == 1
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_ENTERAREA) == 1
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM1) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDGRANTED) == 1
+		|| QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_LEAVETOWN) == 1
+		|| QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_ENTERAREA) == 1
+		|| QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM1) == 1)
 	{
 		return;
 	}
@@ -245,7 +245,7 @@ void __fastcall ACT2Q6_UnitIterate_SetCustom1Flag(D2GameStrc* pGame, D2UnitStrc*
 	const int32_t nLevelId = DUNGEON_GetLevelIdFromRoom(pRoom);
 	if (DRLG_GetActNoFromLevelId(nLevelId) == ACT_II)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM1);
+		QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM1);
 	}
 }
 
@@ -256,17 +256,17 @@ bool __fastcall ACT2Q6_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNp
 	{
 	case MONSTER_JERHYN:
 	{
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDGRANTED) == 1)
+		if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDGRANTED) == 1)
 		{
 			return false;
 		}
 
-		if (pQuest->fState == 1 && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_LEAVETOWN) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_ENTERAREA))
+		if (pQuest->fState == 1 && !QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_LEAVETOWN) && !QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_ENTERAREA))
 		{
 			return true;
 		}
 
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_LEAVETOWN) == 1)
+		if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_LEAVETOWN) == 1)
 		{
 			return true;
 		}
@@ -274,7 +274,7 @@ bool __fastcall ACT2Q6_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNp
 	}
 	case MONSTER_MESHIF1:
 	{
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_ENTERAREA) == 1)
+		if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_ENTERAREA) == 1)
 		{
 			return true;
 		}
@@ -296,7 +296,7 @@ bool __fastcall ACT2Q6_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNp
 	}
 	default:
 	{
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_PRIMARYGOALDONE))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_PRIMARYGOALDONE))
 		{
 			return false;
 		}
@@ -304,42 +304,42 @@ bool __fastcall ACT2Q6_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNp
 		switch (nNpcId)
 		{
 		case MONSTER_ATMA:
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM2))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM2))
 			{
 				return true;
 			}
 			break;
 
 		case MONSTER_WARRIV2:
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM3))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM3))
 			{
 				return true;
 			}
 			break;
 
 		case MONSTER_DROGNAN:
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM4))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM4))
 			{
 				return true;
 			}
 			break;
 
 		case MONSTER_LYSANDER:
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM5))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM5))
 			{
 				return true;
 			}
 			break;
 
 		case MONSTER_CAIN2:
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM6))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM6))
 			{
 				return true;
 			}
 			break;
 
 		case MONSTER_FARA:
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM7))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM7))
 			{
 				return true;
 			}
@@ -373,7 +373,7 @@ void __fastcall ACT2Q6_InitQuestData(D2QuestDataStrc* pQuestData)
 	
 	D2Act2Quest6Strc* pQuestDataEx = D2_ALLOC_STRC_POOL(pQuestData->pGame->pMemoryPool, D2Act2Quest6Strc);
 	pQuestData->pQuestDataEx = pQuestDataEx;
-	pQuestData->nQuestFilter = QUESTSTATEFLAG_A2Q6;
+	pQuestData->nQuestFilter = SEVEN_TOMBS_COMPLETE;
 	pQuestData->pfStatusFilter = ACT2Q6_StatusFilterCallback;
 	pQuestData->nInitNo = 4;
 	pQuestData->pfActiveFilter = ACT2Q6_ActiveFilterCallback;
@@ -403,7 +403,7 @@ void __fastcall ACT2Q6_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 		nNpcId = pQuestArg->pTarget->dwClassId;
 		if (nNpcId == MONSTER_TYRAEL1)
 		{
-			if (((D2Act2Quest6Strc*)pQuestData->pQuestDataEx)->nTyraelsDoorObjectMode == OBJMODE_OPENED)
+			if (((D2Act2Quest6Strc*)pQuestData->pQuestDataEx)->nTyraelsDoorObjectMode == OBJECT_MODE_OPENED)
 			{
 				QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, MONSTER_TYRAEL1, 2);
 			}
@@ -411,12 +411,12 @@ void __fastcall ACT2Q6_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 		}
 	}
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_PRIMARYGOALDONE))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		switch (nNpcId)
 		{
 		case MONSTER_ATMA:
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM2))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM2))
 			{
 				QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, MONSTER_ATMA, 6);
 				return;
@@ -424,7 +424,7 @@ void __fastcall ACT2Q6_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 			break;
 
 		case MONSTER_WARRIV2:
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM3))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM3))
 			{
 				QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, MONSTER_WARRIV2, 6);
 				return;
@@ -432,7 +432,7 @@ void __fastcall ACT2Q6_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 			break;
 
 		case MONSTER_DROGNAN:
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM4))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM4))
 			{
 				QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, MONSTER_DROGNAN, 6);
 				return;
@@ -440,7 +440,7 @@ void __fastcall ACT2Q6_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 			break;
 
 		case MONSTER_LYSANDER:
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM5))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM5))
 			{
 				QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, MONSTER_LYSANDER, 6);
 				return;
@@ -448,7 +448,7 @@ void __fastcall ACT2Q6_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 			break;
 
 		case MONSTER_CAIN2:
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM6))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM6))
 			{
 				QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, MONSTER_CAIN2, 6);
 				return;
@@ -456,7 +456,7 @@ void __fastcall ACT2Q6_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 			break;
 
 		case MONSTER_FARA:
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM7))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM7))
 			{
 				QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, MONSTER_FARA, 6);
 				return;
@@ -468,11 +468,11 @@ void __fastcall ACT2Q6_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 		}
 	}
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_LEAVETOWN))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_LEAVETOWN))
 	{
 		QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, nNpcId, 3);
 	}
-	else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_ENTERAREA))
+	else if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_ENTERAREA))
 	{
 		if (nNpcId == MONSTER_MESHIF1)
 		{
@@ -489,12 +489,12 @@ void __fastcall ACT2Q6_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 	}
 	else if (pQuestData->fState)
 	{
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDGRANTED) == 1 && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_PRIMARYGOALDONE))
+		if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDGRANTED) == 1 && !QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_PRIMARYGOALDONE))
 		{
 			return;
 		}
 
-		if (pQuestData->fState >= 4 && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_PRIMARYGOALDONE))
+		if (pQuestData->fState >= 4 && !QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_PRIMARYGOALDONE))
 		{
 			return;
 		}
@@ -502,7 +502,7 @@ void __fastcall ACT2Q6_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 		const int32_t nIndex = nIndices[pQuestData->fState];
 		if (nIndex == 1 && nNpcId == MONSTER_DROGNAN)
 		{
-			if (QUESTS_GetGlobalState(pQuestData->pGame, QUESTSTATEFLAG_A2Q4, QFLAG_PRIMARYGOALDONE) != 1)
+			if (QUESTS_GetGlobalState(pQuestData->pGame, ARCANE_SANCTUARY_COMPLETE, QFLAG_PRIMARYGOALDONE) != 1)
 			{
 				QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, nNpcId, nIndex);
 			}
@@ -569,9 +569,9 @@ int32_t __fastcall ACT2Q6_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitSt
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_COMPLETEDBEFORE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_PRIMARYGOALDONE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_COMPLETEDNOW))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_COMPLETEDBEFORE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_PRIMARYGOALDONE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_COMPLETEDNOW))
 	{
 		QUESTS_StatusCyclerEx(pGame, pUnit, QUEST_A2Q6_DURIEL);
 	}
@@ -583,7 +583,7 @@ int32_t __fastcall ACT2Q6_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitSt
 int32_t __fastcall ACT2Q6_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDGRANTED) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDGRANTED) == 1)
 	{
 		return 0;
 	}
@@ -591,7 +591,7 @@ int32_t __fastcall ACT2Q6_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D
 	D2QuestDataStrc* pQuestData = QUESTS_GetQuestData(pGame, QUEST_A2Q6_DURIEL);
 	if (pQuestData && pQuestData->fState >= 2)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_STARTED);
+		QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_STARTED);
 	}
 
 	return 0;
@@ -645,16 +645,16 @@ void __fastcall ACT2Q6_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 		}
 		else
 		{
-			if (pQuestArg->nMessageIndex == 442 && QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_LEAVETOWN))
+			if (pQuestArg->nMessageIndex == 442 && QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_LEAVETOWN))
 			{
-				if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_PRIMARYGOALDONE))
+				if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_PRIMARYGOALDONE))
 				{
 					QUESTS_StateDebug(pQuestData, 5, __FILE__, __LINE__);
 				}
 				pQuestDataEx->bEndJerhynActivated = 1;
 				pQuestData->pfCallback[QUESTEVENT_NPCDEACTIVATE] = ACT2Q6_Callback02_NpcDeactivate;
-				QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_ENTERAREA);
-				QUESTRECORD_ClearQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_LEAVETOWN);
+				QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_ENTERAREA);
+				QUESTRECORD_ClearQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_LEAVETOWN);
 				QUESTS_NPCActivateSpeeches(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
 			}
 		}
@@ -662,26 +662,26 @@ void __fastcall ACT2Q6_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 	}
 	else if (pQuestArg->nNPCNo == MONSTER_MESHIF1)
 	{
-		if (pQuestArg->nMessageIndex == 450 && QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_ENTERAREA))
+		if (pQuestArg->nMessageIndex == 450 && QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_ENTERAREA))
 		{
-			if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q2, QFLAG_REWARDGRANTED))
+			if (QUESTRECORD_GetQuestState(pQuestFlags, STAFF_OF_MANY_PARTS_COMPLETE, QFLAG_REWARDGRANTED))
 			{
 				QUESTS_DeleteItem(pQuestArg->pGame, pQuestArg->pPlayer, ' tsh');
 				QUESTS_DeleteItem(pQuestArg->pGame, pQuestArg->pPlayer, ' piv');
 				QUESTS_DeleteItem(pQuestArg->pGame, pQuestArg->pPlayer, ' fsm');
 			}
 
-			if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_PRIMARYGOALDONE))
+			if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_PRIMARYGOALDONE))
 			{
-				QUESTS_SetGlobalState(pQuestData->pGame, QUESTSTATEFLAG_A2Q6, QFLAG_PRIMARYGOALDONE);
+				QUESTS_SetGlobalState(pQuestData->pGame, SEVEN_TOMBS_COMPLETE, QFLAG_PRIMARYGOALDONE);
 				QUESTS_StateDebug(pQuestData, 5, __FILE__, __LINE__);
 				pQuestData->dwFlags &= 0xFFFFFF00;
 				QUESTS_UnitIterate(pQuestData, 13, 0, ACT2Q6_UnitIterate_StatusCyclerEx, 1);
 			}
 
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDGRANTED);
+			QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDGRANTED);
 			QUESTS_UpdatePlayerFlags(pQuestData->pGame, pQuestArg->pPlayer);
-			QUESTRECORD_ClearQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_ENTERAREA);
+			QUESTRECORD_ClearQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_ENTERAREA);
 
 			if (pQuestArg->pPlayer)
 			{
@@ -699,27 +699,27 @@ void __fastcall ACT2Q6_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 	switch (pQuestArg->nMessageIndex)
 	{
 	case 445:
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM2);
+		QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM2);
 		break;
 
 	case 446:
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM3);
+		QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM3);
 		break;
 
 	case 449:
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM4);
+		QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM4);
 		break;
 
 	case 444:
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM5);
+		QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM5);
 		break;
 
 	case 452:
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM6);
+		QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM6);
 		break;
 
 	case 447:
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM7);
+		QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM7);
 		break;
 
 	default:
@@ -744,13 +744,13 @@ int32_t __fastcall ACT2Q6_UnitIterate_SetLeaveTownFlag(D2GameStrc* pGame, D2Unit
 	}
 	const int32_t nLevelId = DUNGEON_GetLevelIdFromRoom(pRoom);
 
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_PRIMARYGOALDONE)
-		&& !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_LEAVETOWN)
-		&& !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_ENTERAREA)
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_PRIMARYGOALDONE)
+		&& !QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_LEAVETOWN)
+		&& !QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_ENTERAREA)
 		&& nLevelId == LEVEL_DURIELSLAIR)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_PRIMARYGOALDONE);
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_LEAVETOWN);
+		QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_PRIMARYGOALDONE);
+		QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_LEAVETOWN);
 		CLIENTS_UpdateCharacterProgression(SUNIT_GetClientFromPlayer(pUnit, __FILE__, __LINE__), 2, pGame->nDifficulty);
 	}
 
@@ -760,7 +760,7 @@ int32_t __fastcall ACT2Q6_UnitIterate_SetLeaveTownFlag(D2GameStrc* pGame, D2Unit
 //D2Game.0x6FCA53B0
 int32_t __fastcall ACT2Q6_UnitIterate_SetPrimaryGoalDoneForPartyMembers(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
-	if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A2Q6, QFLAG_PRIMARYGOALDONE))
+	if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], SEVEN_TOMBS_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		return 0;
 	}
@@ -779,11 +779,11 @@ int32_t __fastcall ACT2Q6_UnitIterate_SetCompletionFlag(D2GameStrc* pGame, D2Uni
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDGRANTED) != 1
-		&& QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_LEAVETOWN) != 1
-		&& QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_ENTERAREA) != 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDGRANTED) != 1
+		&& QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_LEAVETOWN) != 1
+		&& QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_ENTERAREA) != 1)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_COMPLETEDNOW);
+		QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_COMPLETEDNOW);
 		QUESTS_SendLogUpdateEx(pUnit, QUEST_A2Q6_DURIEL, 0);
 	}
 
@@ -802,13 +802,13 @@ void __fastcall ACT2Q6_Callback08_MonsterKilled(D2QuestDataStrc* pQuestData, D2Q
 		if (pQuestArg->pPlayer)
 		{
 			D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDGRANTED))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDGRANTED))
 			{
-				if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_LEAVETOWN)
-					&& !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_ENTERAREA)
-					&& !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM1))
+				if (!QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_LEAVETOWN)
+					&& !QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_ENTERAREA)
+					&& !QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM1))
 				{
-					QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM1);
+					QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM1);
 					
 					const int16_t nPartyId = SUNIT_GetPartyId(pQuestArg->pPlayer);
 					if (nPartyId != -1)
@@ -834,12 +834,12 @@ void __fastcall ACT2Q6_Callback08_MonsterKilled(D2QuestDataStrc* pQuestData, D2Q
 		D2UnitStrc* pTyraelsDoor = SUNIT_GetServerUnit(pQuestData->pGame, UNIT_OBJECT, pQuestDataEx->nTyraelsDoorGUID);
 		if (pTyraelsDoor)
 		{
-			UNITS_ChangeAnimMode(pTyraelsDoor, OBJMODE_OPERATING);
+			UNITS_ChangeAnimMode(pTyraelsDoor, OBJECT_MODE_OPERATING);
 			D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pTyraelsDoor->dwClassId);
 			EVENT_SetEvent(pQuestData->pGame, pTyraelsDoor, EVENTTYPE_ENDANIM, pQuestData->pGame->dwGameFrame + (pObjectsTxtRecord->dwFrameCnt[1] >> 8), 0, 0);
 		}
 	}
-	pQuestDataEx->nTyraelsDoorObjectMode = OBJMODE_OPENED;
+	pQuestDataEx->nTyraelsDoorObjectMode = OBJECT_MODE_OPENED;
 }
 
 //D2Game.0x6FCA55E0
@@ -868,15 +868,15 @@ int32_t __fastcall ACT2Q6_UnitIterate_SetCustom1FlagForPartyMembers(D2GameStrc* 
 		return 0;
 	}
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDGRANTED)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_LEAVETOWN)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_ENTERAREA)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM1))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDGRANTED)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_LEAVETOWN)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_ENTERAREA)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM1))
 	{
 		return 0;
 	}
 
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_CUSTOM1);
+	QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_CUSTOM1);
 	const int16_t nPartyId = SUNIT_GetPartyId(pUnit);
 	if (nPartyId != -1)
 	{
@@ -923,7 +923,7 @@ void __fastcall ACT2Q6_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2Qu
 		QUESTS_UnitIterate(pQuestData, 2, 0, ACT2Q6_UnitIterate_StatusCyclerEx, 0);
 
 		D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDGRANTED) == 1)
+		if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDGRANTED) == 1)
 		{
 			return;
 		}
@@ -931,7 +931,7 @@ void __fastcall ACT2Q6_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2Qu
 		D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pQuestArg->pGame, QUEST_A2Q6_DURIEL);
 		if (pQuest && pQuest->fState >= 2)
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_STARTED);
+			QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_STARTED);
 		}
 		return;
 	}
@@ -962,7 +962,7 @@ void __fastcall ACT2Q6_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2Qu
 		}
 
 		D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDGRANTED) == 1)
+		if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDGRANTED) == 1)
 		{
 			return;
 		}
@@ -970,7 +970,7 @@ void __fastcall ACT2Q6_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2Qu
 		D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pQuestArg->pGame, QUEST_A2Q6_DURIEL);
 		if (pQuest && pQuest->fState >= 2)
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_STARTED);
+			QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_STARTED);
 		}
 		return;
 	}
@@ -981,12 +981,12 @@ void __fastcall ACT2Q6_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2Qu
 			QUESTS_StateDebug(pQuestData, 2, __FILE__, __LINE__);
 
 			D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
-			if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDGRANTED) != 1)
+			if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDGRANTED) != 1)
 			{
 				D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pQuestArg->pGame, QUEST_A2Q6_DURIEL);
 				if (pQuest && pQuest->fState >= 2)
 				{
-					QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_STARTED);
+					QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_STARTED);
 				}
 			}
 		}
@@ -1016,7 +1016,7 @@ void __fastcall ACT2Q6_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2Qu
 	QUESTS_UnitIterate(pQuestData, 2, 0, ACT2Q6_UnitIterate_StatusCyclerEx, 0);
 
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_REWARDGRANTED) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_REWARDGRANTED) == 1)
 	{
 		return;
 	}
@@ -1024,7 +1024,7 @@ void __fastcall ACT2Q6_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2Qu
 	D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pQuestArg->pGame, QUEST_A2Q6_DURIEL);
 	if (pQuest && pQuest->fState >= 2)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_STARTED);
+		QUESTRECORD_SetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_STARTED);
 	}
 }
 
@@ -1053,7 +1053,7 @@ bool __fastcall ACT2Q6_SeqCallback(D2QuestDataStrc* pQuestData)
 //D2Game.0x6FCA5900
 void __fastcall ACT2Q6_Callback14_PlayerJoinedGame(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
-	QUESTRECORD_ClearQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], QUESTSTATEFLAG_A2Q2, QFLAG_CUSTOM5);
+	QUESTRECORD_ClearQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], STAFF_OF_MANY_PARTS_COMPLETE, QFLAG_CUSTOM5);
 }
 
 //D2Game.0x6FCA5930
@@ -1061,9 +1061,9 @@ void __fastcall ACT2Q6_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData,
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
 
-	QUESTRECORD_ClearQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q2, QFLAG_CUSTOM5);
+	QUESTRECORD_ClearQuestState(pQuestFlags, STAFF_OF_MANY_PARTS_COMPLETE, QFLAG_CUSTOM5);
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q2, QFLAG_REWARDGRANTED))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, STAFF_OF_MANY_PARTS_COMPLETE, QFLAG_REWARDGRANTED))
 	{
 		((D2Act2Quest6Strc*)pQuestData->pQuestDataEx)->bDurielLairPortalNeedsToOpen = 1;
 		((D2Act2Quest6Strc*)pQuestData->pQuestDataEx)->bObjectsNeedUpdate = 1;
@@ -1073,17 +1073,17 @@ void __fastcall ACT2Q6_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData,
 	{
 		((D2Act2Quest6Strc*)pQuestData->pQuestDataEx)->bRewardedOrCompletedBefore = 1;
 	}
-	else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_STARTED) == 1)
+	else if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_STARTED) == 1)
 	{
 		pQuestData->fLastState = 1;
 		pQuestData->fState = 2;
 	}
-	else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_LEAVETOWN) == 1)
+	else if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_LEAVETOWN) == 1)
 	{
 		pQuestData->fLastState = 5;
 		pQuestData->fState = 5;
 	}
-	else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q6, QFLAG_ENTERAREA) == 1)
+	else if (QUESTRECORD_GetQuestState(pQuestFlags, SEVEN_TOMBS_COMPLETE, QFLAG_ENTERAREA) == 1)
 	{
 		pQuestData->fLastState = 6;
 		pQuestData->fState = 5;
@@ -1176,7 +1176,7 @@ void __fastcall OBJECTS_InitFunction37_Unused(D2ObjInitFnStrc* pOp)
 	D2QuestDataStrc* pQuestData = QUESTS_GetQuestData(pOp->pGame, QUEST_A2Q6_DURIEL);
 	if (!pQuestData)
 	{
-		UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+		UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
 		return;
 	}
 
@@ -1192,7 +1192,7 @@ void __fastcall OBJECTS_InitFunction37_Unused(D2ObjInitFnStrc* pOp)
 
 	if (!pQuestData->bNotIntro)
 	{
-		UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+		UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
 		return;
 	}
 
@@ -1200,16 +1200,16 @@ void __fastcall OBJECTS_InitFunction37_Unused(D2ObjInitFnStrc* pOp)
 	{
 		if (pQuestDataEx->bDurielLairPortalNeedsToOpen == 1)
 		{
-			UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+			UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
 		}
 		else
 		{
-			UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_NEUTRAL);
+			UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_NEUTRAL);
 		}
 	}
 	else
 	{
-		UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+		UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
 	}
 }
 
@@ -1238,7 +1238,7 @@ void __fastcall OBJECTS_InitFunction38_TyraelsDoor(D2ObjInitFnStrc* pOp)
 	}
 	else
 	{
-		UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+		UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
 	}
 }
 
@@ -1278,14 +1278,14 @@ void __fastcall OBJECTS_InitFunction21_HoradricOrifice(D2ObjInitFnStrc* pOp)
 	{
 		if (pQuestDataEx->bDurielLairTombOpen)
 		{
-			UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+			UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
 		}
 	}
 	else
 	{
 		QUESTS_CreateTimer(pQuestData, ACT2Q6_Timer_UpdateObjects, 1);
 		pQuestDataEx->bTimerActive = 1;
-		UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+		UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
 	}
 }
 
@@ -1310,11 +1310,11 @@ bool __fastcall ACT2Q6_Timer_UpdateObjects(D2GameStrc* pGame, D2QuestDataStrc* p
 			{
 				if (pQuestDataEx->bDurielLairPortalNeedsToOpen)
 				{
-					UNITS_ChangeAnimMode(pUnusedObject, OBJMODE_OPENED);
+					UNITS_ChangeAnimMode(pUnusedObject, OBJECT_MODE_OPENED);
 				}
 				else
 				{
-					UNITS_ChangeAnimMode(pUnusedObject, OBJMODE_OPERATING);
+					UNITS_ChangeAnimMode(pUnusedObject, OBJECT_MODE_OPERATING);
 					D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pUnusedObject->dwClassId);
 					EVENT_SetEvent(pQuestData->pGame, pUnusedObject, EVENTTYPE_ENDANIM, pQuestData->pGame->dwGameFrame + (pObjectsTxtRecord->dwFrameCnt[1] >> 8), 0, 0);
 				}
@@ -1339,11 +1339,11 @@ bool __fastcall ACT2Q6_Timer_UpdateObjects(D2GameStrc* pGame, D2QuestDataStrc* p
 					++nObjects;
 					if (pQuestDataEx->bDurielLairPortalNeedsToOpen)
 					{
-						UNITS_ChangeAnimMode(pDurielLairPortal, OBJMODE_OPENED);
+						UNITS_ChangeAnimMode(pDurielLairPortal, OBJECT_MODE_OPENED);
 					}
 					else
 					{
-						UNITS_ChangeAnimMode(pDurielLairPortal, OBJMODE_OPERATING);
+						UNITS_ChangeAnimMode(pDurielLairPortal, OBJECT_MODE_OPERATING);
 						DUNGEON_ToggleHasPortalFlag(UNITS_GetRoom(pHoradricOrifice), 1);
 						DUNGEON_ToggleHasPortalFlag(pRoom, 1);
 					}
@@ -1367,7 +1367,7 @@ bool __fastcall ACT2Q6_Timer_UpdateObjects(D2GameStrc* pGame, D2QuestDataStrc* p
 void __fastcall ACT2Q6_UnitIterate_DeleteHoradricItems(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q2, QFLAG_REWARDGRANTED) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, STAFF_OF_MANY_PARTS_COMPLETE, QFLAG_REWARDGRANTED) == 1)
 	{
 		return;
 	}
@@ -1384,8 +1384,8 @@ void __fastcall ACT2Q6_UnitIterate_DeleteHoradricItems(D2GameStrc* pGame, D2Unit
 		return;
 	}
 
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q2, QFLAG_REWARDGRANTED);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q2, QFLAG_PRIMARYGOALDONE);
+	QUESTRECORD_SetQuestState(pQuestFlags, STAFF_OF_MANY_PARTS_COMPLETE, QFLAG_REWARDGRANTED);
+	QUESTRECORD_SetQuestState(pQuestFlags, STAFF_OF_MANY_PARTS_COMPLETE, QFLAG_PRIMARYGOALDONE);
 	if (D2GAME_PLRTRADE_IsInteractingWithPlayer(pGame, pUnit))
 	{
 		return;
@@ -1411,12 +1411,12 @@ int32_t __fastcall OBJECTS_OperateFunction25_StaffOrifice(D2ObjOperateFnStrc* pO
 		return 1;
 	}
 
-	if (pObject->dwAnimMode != OBJMODE_NEUTRAL)
+	if (pObject->dwAnimMode != OBJECT_MODE_NEUTRAL)
 	{
-		if (pObject->dwAnimMode == OBJMODE_OPERATING && SUNIT_GetInteractUnit(pOp->pGame, pOp->pPlayer) == pObject)
+		if (pObject->dwAnimMode == OBJECT_MODE_OPERATING && SUNIT_GetInteractUnit(pOp->pGame, pOp->pPlayer) == pObject)
 		{
 			SUNIT_ResetInteractInfo(pOp->pPlayer);
-			UNITS_ChangeAnimMode(pObject, OBJMODE_OPENED);
+			UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPENED);
 			return 0;
 		}
 	}
@@ -1434,7 +1434,7 @@ int32_t __fastcall OBJECTS_OperateFunction25_StaffOrifice(D2ObjOperateFnStrc* pO
 		}
 
 		SUNIT_SetInteractInfo(pOp->pPlayer, UNIT_OBJECT, pObject->dwUnitId);
-		UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+		UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
 
 		D2ClientStrc* pClient = SUNIT_GetClientFromPlayer(pOp->pPlayer, "..\\D2Game/Quests/a2q6.cpp", 1589);
 
@@ -1451,8 +1451,8 @@ int32_t __fastcall OBJECTS_OperateFunction25_StaffOrifice(D2ObjOperateFnStrc* pO
 void __fastcall ACT2Q6_DeleteAllHoradricItemsAndOpenTomb(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pObject)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q2, QFLAG_REWARDGRANTED);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q2, QFLAG_PRIMARYGOALDONE);
+	QUESTRECORD_SetQuestState(pQuestFlags, STAFF_OF_MANY_PARTS_COMPLETE, QFLAG_REWARDGRANTED);
+	QUESTRECORD_SetQuestState(pQuestFlags, STAFF_OF_MANY_PARTS_COMPLETE, QFLAG_PRIMARYGOALDONE);
 
 	QUESTS_DeleteItem(pGame, pUnit, ' tsh');
 	QUESTS_DeleteItem(pGame, pUnit, ' piv');
@@ -1481,7 +1481,7 @@ void __fastcall ACT2Q6_DeleteAllHoradricItemsAndOpenTomb(D2GameStrc* pGame, D2Un
 		pQuestDataEx->bTimerActive = 1;
 	}
 
-	UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+	UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
 
 	D2ActiveRoomStrc* pObjectRoom = UNITS_GetRoom(pObject);
 	D2_ASSERT(pObjectRoom);

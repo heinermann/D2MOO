@@ -394,7 +394,7 @@ void __fastcall SUNITINACTIVE_RestoreInactiveUnits(D2GameStrc* pGame, D2ActiveRo
 							pUnit->dwAnimMode = (BYTE)2 - v71 / (int32_t)pObjectsTxtRecord->dwParm[2];
 							if (pUnit->dwAnimMode > 2)
 							{
-								pUnit->dwAnimMode = OBJMODE_NEUTRAL;
+								pUnit->dwAnimMode = OBJECT_MODE_NEUTRAL;
 								pUnit->pObjectData->InteractType = v45;
 							}
 							else
@@ -732,7 +732,7 @@ void __fastcall SUNITINACTIVE_CompressUnitIfNeeded(D2GameStrc* pGame, D2UnitStrc
 				bCompress = 0;
 			}
 
-			if (pObjectsTxtRecord->nRestoreVirgins && pUnit->dwAnimMode != OBJMODE_NEUTRAL)
+			if (pObjectsTxtRecord->nRestoreVirgins && pUnit->dwAnimMode != OBJECT_MODE_NEUTRAL)
 			{
 				bCompress = 0;
 			}
@@ -956,9 +956,9 @@ void __fastcall SUNITINACTIVE_CompressInactiveUnit(D2GameStrc* pGame, D2UnitStrc
 			else if (pUnit->dwUnitType == UNIT_OBJECT)
 			{
 				D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pUnit->dwClassId);
-				if (pUnit->dwAnimMode == OBJMODE_OPERATING && !pObjectsTxtRecord->nCycleAnim[1] && pObjectsTxtRecord->nMode[2])
+				if (pUnit->dwAnimMode == OBJECT_MODE_OPERATING && !pObjectsTxtRecord->nCycleAnim[1] && pObjectsTxtRecord->nMode[2])
 				{
-					pUnit->dwAnimMode = OBJMODE_OPENED;
+					pUnit->dwAnimMode = OBJECT_MODE_OPENED;
 				}
 
 				pInactiveUnitNode->nAnimMode = pUnit->dwAnimMode;

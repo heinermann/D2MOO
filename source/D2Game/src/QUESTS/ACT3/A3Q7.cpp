@@ -140,9 +140,9 @@ void __fastcall ACT3Q7_InitQuestData(D2QuestDataStrc* pQuestData)
 //D2Game.0x6FCAD4F0
 void __fastcall ACT3Q7_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
-	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], QUESTSTATEFLAG_A3Q7, QFLAG_REWARDGRANTED) == 1)
+	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], DARK_WANDERER_SEEN, QFLAG_REWARDGRANTED) == 1)
 	{
-		QUESTS_SetGlobalState(pQuestData->pGame, QUESTSTATEFLAG_A3Q7, QFLAG_PRIMARYGOALDONE);
+		QUESTS_SetGlobalState(pQuestData->pGame, DARK_WANDERER_SEEN, QFLAG_PRIMARYGOALDONE);
 		((D2Act3Quest7Strc*)pQuestData->pQuestDataEx)->bPrimaryGoalOpen = 0;
 	}
 }
@@ -234,7 +234,7 @@ bool __fastcall ACT3Q7_SpawnVileDogs(D2GameStrc* pGame, D2QuestDataStrc* pQuestD
 int32_t __fastcall ACT3Q7_UnitIterate_SetRewardGranted(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q7, QFLAG_REWARDGRANTED) || !UNITS_GetRoom(pUnit))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, DARK_WANDERER_SEEN, QFLAG_REWARDGRANTED) || !UNITS_GetRoom(pUnit))
 	{
 		return 0;
 	}
@@ -243,7 +243,7 @@ int32_t __fastcall ACT3Q7_UnitIterate_SetRewardGranted(D2GameStrc* pGame, D2Unit
 	const int32_t nLevelId = DUNGEON_GetLevelIdFromRoom(pRoom);
 	if (nLevelId && DRLG_GetActNoFromLevelId(nLevelId) == ACT_III)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q7, QFLAG_REWARDGRANTED);
+		QUESTRECORD_SetQuestState(pQuestFlags, DARK_WANDERER_SEEN, QFLAG_REWARDGRANTED);
 	}
 
 	return 0;

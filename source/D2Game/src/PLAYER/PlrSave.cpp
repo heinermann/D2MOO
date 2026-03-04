@@ -55,7 +55,7 @@ int32_t __fastcall sub_6FC895E0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2SavedI
     D2UnitStrc* pItem = sub_6FC897F0(pGame, pSavedItem);
     if (!pItem)
     {
-        return 12;
+        return SYSERROR_BADITEM;
     }
 
     switch (pItem->dwAnimMode)
@@ -68,7 +68,7 @@ int32_t __fastcall sub_6FC895E0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2SavedI
 
         if (!D2GAME_PlaceItem_6FC44410(__FILE__, __LINE__, pGame, pPlayer, pItem->dwUnitId, CLIENTS_GetUnitX(pItem), CLIENTS_GetUnitY(pItem), 0, 1, 0))
         {
-            return 12;
+            return SYSERROR_BADITEM;
         }
 
         break;
@@ -79,7 +79,7 @@ int32_t __fastcall sub_6FC895E0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2SavedI
         int32_t nUnused = 0;
         if (!sub_6FC45060(pGame, pPlayer, pItem->dwUnitId, pSavedItem->nBodyLoc, 1, &nUnused))
         {
-            return 12;
+            return SYSERROR_BADITEM;
         }
 
         break;
@@ -92,7 +92,7 @@ int32_t __fastcall sub_6FC895E0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2SavedI
         int32_t nUnused = 0;
         if (!sub_6FC48940(pGame, pPlayer, pItem->dwUnitId, pSavedItem->nX, 0, &nUnused))
         {
-            return 12;
+            return SYSERROR_BADITEM;
         }
 
         break;
@@ -103,7 +103,7 @@ int32_t __fastcall sub_6FC895E0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2SavedI
         INVENTORY_SetCursorItem(pPlayer->pInventory, pItem);
         if (!sub_6FC4B9D0(pGame, pPlayer, pItem))
         {
-            return 12;
+            return SYSERROR_BADITEM;
         }
 
         break;
@@ -114,12 +114,12 @@ int32_t __fastcall sub_6FC895E0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2SavedI
         int32_t nUnused = 0;
         if (!*ppItem || !D2GAME_ITEMSOCKET_PlaceItem_6FC497E0(pGame, pPlayer, pItem->dwUnitId, (*ppItem)->dwUnitId, &nUnused, 0, 1u, 0))
         {
-            return 12;
+            return SYSERROR_BADITEM;
         }
         break;
     }
     default:
-        return 12;
+        return SYSERROR_BADITEM;
     }
 
     if (pSavedItem->unk0x01)
@@ -178,7 +178,7 @@ int32_t __fastcall sub_6FC898F0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitSt
 {
     if (!pItem)
     {
-        return 12;
+        return SYSERROR_BADITEM;
     }
 
     switch (pItem->dwAnimMode)
@@ -188,7 +188,7 @@ int32_t __fastcall sub_6FC898F0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitSt
         UNITS_ChangeAnimMode(pItem, IMODE_ONCURSOR);
         if (!D2GAME_PlaceItem_6FC44410(__FILE__, __LINE__, pGame, pPlayer, pItem->dwUnitId, CLIENTS_GetUnitX(pItem), CLIENTS_GetUnitY(pItem), 0, 1, 0))
         {
-            return 12;
+            return SYSERROR_BADITEM;
         }
         return 0;
     }
@@ -204,7 +204,7 @@ int32_t __fastcall sub_6FC898F0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitSt
         int32_t nUnused = 0;
         if (!sub_6FC45060(pGame, pPlayer, nItemGUID, ITEMS_GetBodyLocation(pItem), 1, &nUnused))
         {
-            return 12;
+            return SYSERROR_BADITEM;
         }
         return 0;
     }
@@ -214,7 +214,7 @@ int32_t __fastcall sub_6FC898F0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitSt
         int32_t nUnused = 0;
         if (!sub_6FC48940(pGame, pPlayer, pItem->dwUnitId, CLIENTS_GetUnitX(pItem), 0, &nUnused))
         {
-            return 12;
+            return SYSERROR_BADITEM;
         }
         return 0;
     }
@@ -224,7 +224,7 @@ int32_t __fastcall sub_6FC898F0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitSt
         INVENTORY_SetCursorItem(pPlayer->pInventory, pItem);
         if (!sub_6FC4B9D0(pGame, pPlayer, pItem))
         {
-            return 12;
+            return SYSERROR_BADITEM;
         }
         return 0;
     }
@@ -235,13 +235,13 @@ int32_t __fastcall sub_6FC898F0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitSt
         int32_t nUnused = 0;
         if (!a4 || !D2GAME_ITEMSOCKET_PlaceItem_6FC497E0(pGame, pPlayer, pItem ? pItem->dwUnitId : -1, a4->dwUnitId, &nUnused, 0, 0, 0))
         {
-            return 12;
+            return SYSERROR_BADITEM;
         }
 
         return 0;
     }
     default:
-        return 12;
+        return SYSERROR_BADITEM;
     }
 }
 
@@ -740,7 +740,7 @@ int32_t __fastcall sub_6FC8A780(D2GameStrc* pGame, D2ClientStrc* pClient, uint8_
             return 0;
         }
 
-        return SYSERROR_BAD_INPUT;
+        return SYSERROR_BADCHARVERSION;
     }
 
     if (*(uint16_t*)&saveHeader[32] != 0x82)
@@ -751,7 +751,7 @@ int32_t __fastcall sub_6FC8A780(D2GameStrc* pGame, D2ClientStrc* pClient, uint8_
             return 0;
         }
 
-        return SYSERROR_UNK_14;
+        return SYSERROR_BADFILE;
     }
 
     const uint32_t nVersion = *(uint32_t*)&saveHeader[4];
@@ -762,10 +762,10 @@ int32_t __fastcall sub_6FC8A780(D2GameStrc* pGame, D2ClientStrc* pClient, uint8_
         if (gpD2EventCallbackTable_6FD45830)
         {
             *pValid = 1;
-            return 9;
+            return SYSERROR_BADHEADER;
         }
 
-        return SYSERROR_BAD_INPUT;
+        return SYSERROR_BADCHARVERSION;
     }
 
     saveHeader[23] = 0;
@@ -776,7 +776,7 @@ int32_t __fastcall sub_6FC8A780(D2GameStrc* pGame, D2ClientStrc* pClient, uint8_
     if (_strcmpi(szClientName, (const char*)&saveHeader[8]))
     {
         *pValid = 0;
-        return SYSERROR_BAD_INPUT;
+        return SYSERROR_BADCHARVERSION;
     }
 
     const uint32_t nFlags = *(uint32_t*)&saveHeader[24];
@@ -840,17 +840,17 @@ int32_t __fastcall sub_6FC8A780(D2GameStrc* pGame, D2ClientStrc* pClient, uint8_
     const uint8_t nCharacterProgression = (nFlags & CLIENTSAVEFLAG_CHARACTER_PROGRESSION_MASK) >> CLIENTSAVEFLAG_CHARACTER_PROGRESSION_BIT;
     if (nCharacterProgression < 8 && pGame->nDifficulty >= DIFFMODE_HELL)
     {
-        return SYSERROR_HELL_NOT_UNLOCKED;
+        return SYSERROR_INVALIDDIFFICULTY2;
     }
 
     if ((nFlags & CLIENTSAVEFLAG_EXPANSION) && nCharacterProgression < NUM_ACTS && pGame->nDifficulty != DIFFMODE_NORMAL)
     {
-        return SYSERROR_NIGHTMARE_NOT_UNLOCKED;
+        return SYSERROR_INVALIDDIFFICULTY1;
     }
 
     if (nCharacterProgression < 4 && pGame->nDifficulty != DIFFMODE_NORMAL)
     {
-        return SYSERROR_NIGHTMARE_NOT_UNLOCKED;
+        return SYSERROR_INVALIDDIFFICULTY1;
     }
 
     CLIENTS_SetGuildFlags(pClient, *(int32_t*)&saveHeader[89]);
@@ -886,7 +886,7 @@ int32_t __fastcall sub_6FC8A780(D2GameStrc* pGame, D2ClientStrc* pClient, uint8_
     const uint8_t nDifficulty = saveHeader[88] >> 4;
     if (nAct >= 5 || nDifficulty >= 3u)
     {
-        return SYSERROR_UNK_9;
+        return SYSERROR_BADHEADER;
     }
 
     if (pGame->nGameType == 3 && !pGame->InitSeed)
@@ -939,7 +939,7 @@ int32_t __fastcall sub_6FC8A780(D2GameStrc* pGame, D2ClientStrc* pClient, uint8_
             return 0;
         }
 
-        return SYSERROR_BAD_INPUT;
+        return SYSERROR_BADCHARVERSION;
     }
 
     if (v37 != 16)
@@ -1016,7 +1016,7 @@ int32_t __fastcall D2GAME_SAVE_ReadWaypointData_6FC8AD50(D2UnitStrc* pUnit, uint
     D2PlayerDataStrc* pPlayerData = UNITS_GetPlayerData(pUnit);
     if (*(uint16_t*)pSource != 'SW')
     {
-        return SYSERROR_BAD_WAYPOINT;
+        return SYSERROR_BADCHARWAYPOINTS;
     }
 
     uint8_t* pData = &pSource[8];
@@ -1025,7 +1025,7 @@ int32_t __fastcall D2GAME_SAVE_ReadWaypointData_6FC8AD50(D2UnitStrc* pUnit, uint
         D2WaypointDataStrc* pWaypointData = (D2WaypointDataStrc*)pData;
         if (pWaypointData->nFlags[0] != 0x102 && pWaypointData->nFlags[0] != 0x101 && pWaypointData->nFlags[0] != 0)
         {
-            return SYSERROR_BAD_WAYPOINT;
+            return SYSERROR_BADCHARWAYPOINTS;
         }
 
         WAYPOINTS_CopyAndValidateWaypointData(pPlayerData->pWaypointData[i], pWaypointData);
@@ -1070,7 +1070,7 @@ int32_t __fastcall sub_6FC8ADE0(D2GameStrc* pGame, D2UnitStrc* pUnit, uint8_t* p
         return 0;
     }
 
-    return SYSERROR_BAD_STATS;
+    return SYSERROR_BADCHARSTATS;
 }
 
 //D2Game.0x6FC8AEC0
@@ -1099,7 +1099,7 @@ int32_t __fastcall sub_6FC8AEC0(D2GameStrc* pGame, D2ClientStrc* pClient, D2Unit
         return 0;
     }
 
-    return SYSERROR_BAD_SKILLS;
+    return SYSERROR_BADCHARSKILLS;
 }
 
 //D2Game.0x6FC8AF70
@@ -1243,7 +1243,7 @@ int32_t __fastcall sub_6FC8B3D0(D2GameStrc* pGame, D2UnitStrc* pPlayer, uint8_t*
 
     if (*(uint16_t*)pSection != 'MJ')
     {
-        return 14;
+        return SYSERROR_BADFILE;
     }
 
     int32_t nTotalSize = 4;
@@ -1255,7 +1255,7 @@ int32_t __fastcall sub_6FC8B3D0(D2GameStrc* pGame, D2UnitStrc* pPlayer, uint8_t*
 
         if (*(uint16_t*)pData != 'MJ')
         {
-            return SYSERROR_UNK_14;
+            return SYSERROR_BADFILE;
         }
 
         pData += 2;
@@ -1287,7 +1287,7 @@ int32_t __fastcall sub_6FC8B3D0(D2GameStrc* pGame, D2UnitStrc* pPlayer, uint8_t*
 
             if (*(uint16_t*)pData != 'MJ')
             {
-                return SYSERROR_UNK_14;
+                return SYSERROR_BADFILE;
             }
 
             pData += 2;
@@ -1324,7 +1324,7 @@ int32_t __fastcall sub_6FC8B680(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SavedIte
     D2UnitStrc* pItem = sub_6FC897F0(pGame, pSavedItem);
     if (!pItem)
     {
-        return SYSERROR_INVENTORY;
+        return SYSERROR_BADDEADBODYITEM;
     }
 
     switch (pItem->dwAnimMode)
@@ -1337,7 +1337,7 @@ int32_t __fastcall sub_6FC8B680(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SavedIte
 
         if (!D2GAME_PlaceItem_6FC44410(__FILE__, __LINE__, pGame, pUnit, pItem->dwUnitId, CLIENTS_GetUnitX(pItem), CLIENTS_GetUnitY(pItem), 0, 0, 0))
         {
-            return SYSERROR_INVENTORY;
+            return SYSERROR_BADDEADBODYITEM;
         }
         break;
     }
@@ -1346,7 +1346,7 @@ int32_t __fastcall sub_6FC8B680(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SavedIte
         const int32_t nBodyLoc = ITEMS_GetBodyLocation(pItem);
         if (!nBodyLoc || !INVENTORY_PlaceItemInBodyLoc(pUnit->pInventory, pItem, nBodyLoc))
         {
-            return SYSERROR_INVENTORY;
+            return SYSERROR_BADDEADBODYITEM;
         }
 
         int32_t nUnused = 3;
@@ -1357,7 +1357,7 @@ int32_t __fastcall sub_6FC8B680(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SavedIte
 
         if (!INVENTORY_PlaceItemInSocket(pUnit->pInventory, pItem, nUnused))
         {
-            return SYSERROR_INVENTORY;
+            return SYSERROR_BADDEADBODYITEM;
         }
 
         ITEMS_SetBodyLocation(pItem, nBodyLoc);
@@ -1375,7 +1375,7 @@ int32_t __fastcall sub_6FC8B680(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SavedIte
     {
         if (!*ppItem)
         {
-            return 13;
+            return SYSERROR_BADDEADBODYITEM;
         }
 
         UNITS_ChangeAnimMode(pItem, 4);
@@ -1383,13 +1383,13 @@ int32_t __fastcall sub_6FC8B680(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SavedIte
         int32_t nUnused = 0;
         if (!D2GAME_ITEMSOCKET_PlaceItem_6FC497E0(pGame, pUnit, pItem->dwUnitId, (*ppItem) ? (*ppItem)->dwUnitId : -1, &nUnused, 0, 1u, 0))
         {
-            return SYSERROR_INVENTORY;
+            return SYSERROR_BADDEADBODYITEM;
         }
 
         break;
     }
     default:
-        return SYSERROR_INVENTORY;
+        return SYSERROR_BADDEADBODYITEM;
     }
 
     if (pSavedItem->unk0x01)
@@ -1406,7 +1406,7 @@ int32_t __fastcall PLRSAVE_ReadItems_6FC8B8A0(D2GameStrc* pGame, D2UnitStrc* pPl
 {
     if (*(uint16_t*)pSection != 'MJ')
     {
-        return 14;
+        return SYSERROR_BADFILE;
     }
 
     const uint16_t nItemCount = *((uint16_t*)pSection + 1);
@@ -1419,14 +1419,14 @@ int32_t __fastcall PLRSAVE_ReadItems_6FC8B8A0(D2GameStrc* pGame, D2UnitStrc* pPl
         ITEMS_GetCompactItemDataFromBitstream(pItemBitstream, nBitstreamSize, 1, &itemSave);
         if (itemSave.nClassId == -1)
         {
-            return SYSERROR_UNK_14;
+            return SYSERROR_BADFILE;
         }
 
         uint32_t nRemainingSize = 0;
         D2UnitStrc* pItem = sub_6FC4EC10(pGame, 0, pItemBitstream, nBitstreamSize, 1, &itemSave, &nRemainingSize, dwVersion);
         if (!pItem && nRemainingSize <= 0)
         {
-            return SYSERROR_UNK_14;
+            return SYSERROR_BADFILE;
         }
 
         pItemBitstream += nRemainingSize;
@@ -1463,7 +1463,7 @@ int32_t __fastcall PLRSAVE_ReadItems_6FC8B8A0(D2GameStrc* pGame, D2UnitStrc* pPl
             D2UnitStrc* pSocketable = sub_6FC4EC10(pGame, 0, pItemBitstream, nSocketableBitstreamSize, 1, &itemSave, &nRemainingSize, dwVersion);
             if (!pSocketable && nRemainingSize <= 0)
             {
-                return SYSERROR_UNK_14;
+                return SYSERROR_BADFILE;
             }
 
             pItemBitstream += nRemainingSize;
@@ -1510,7 +1510,7 @@ int32_t __fastcall sub_6FC8BAA0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitSt
 {
     if (!pItem)
     {
-        return SYSERROR_INVENTORY;
+        return SYSERROR_BADDEADBODYITEM;
     }
 
     switch (pItem->dwAnimMode)
@@ -1524,14 +1524,14 @@ int32_t __fastcall sub_6FC8BAA0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitSt
             return 0;
         }
 
-        return SYSERROR_INVENTORY;
+        return SYSERROR_BADDEADBODYITEM;
     }
     case IMODE_EQUIP:
     {
         const int32_t nBodyLoc = ITEMS_GetBodyLocation(pItem);
         if (!nBodyLoc || !INVENTORY_PlaceItemInBodyLoc(pPlayer->pInventory, pItem, nBodyLoc))
         {
-            return 13;
+            return SYSERROR_BADDEADBODYITEM;
         }
 
         int32_t nUnused = 3;
@@ -1542,7 +1542,7 @@ int32_t __fastcall sub_6FC8BAA0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitSt
 
         if (!INVENTORY_PlaceItemInSocket(pPlayer->pInventory, pItem, nUnused))
         {
-            return SYSERROR_INVENTORY;
+            return SYSERROR_BADDEADBODYITEM;
         }
 
         ITEMS_SetBodyLocation(pItem, nBodyLoc);
@@ -1570,7 +1570,7 @@ int32_t __fastcall sub_6FC8BAA0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitSt
     {
         if (!a4)
         {
-            return SYSERROR_INVENTORY;
+            return SYSERROR_BADDEADBODYITEM;
         }
 
         UNITS_ChangeAnimMode(pItem, 4);
@@ -1578,13 +1578,13 @@ int32_t __fastcall sub_6FC8BAA0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitSt
         int32_t bPlaced = 0;
         if (!D2GAME_ITEMSOCKET_PlaceItem_6FC497E0(pGame, pPlayer, pItem ? pItem->dwUnitId : -1, a4->dwUnitId, &bPlaced, 0, 1u, 0))
         {
-            return SYSERROR_INVENTORY;
+            return SYSERROR_BADDEADBODYITEM;
         }
 
         return 0;
     }
     default:
-        return SYSERROR_INVENTORY;
+        return SYSERROR_BADDEADBODYITEM;
     }
 }
 
@@ -1612,12 +1612,12 @@ int32_t __fastcall sub_6FC8BCC0(D2GameStrc* pGame, D2UnitStrc* pPlayer, uint8_t*
 
     if (dwVersion < 71 || dwVersion > 96)
     {
-        return 1;
+        return SYSERROR_BADCHARVERSION;
     }
 
     if (*(uint16_t*)pSection != 'MJ')
     {
-        return SYSERROR_UNK_14;
+        return SYSERROR_BADFILE;
     }
 
     uint8_t* pData = pSection + 4;
@@ -1629,7 +1629,7 @@ int32_t __fastcall sub_6FC8BCC0(D2GameStrc* pGame, D2UnitStrc* pPlayer, uint8_t*
         D2UnitStrc* pPlayerBody = SUNIT_AllocUnitData(UNIT_PLAYER, pPlayer ? pPlayer->dwClassId : -1, 0, 0, pGame, nullptr, 1, PLRMODE_DEAD, 0);
         if (!pPlayerBody)
         {
-            return SYSERROR_CORPSES;
+            return SYSERROR_BADDEADBODY;
         }
 
         pPlayerBody->dwFlags &= 0xFFFFFFFB;
@@ -2240,7 +2240,7 @@ int32_t __fastcall D2GAME_SAVE_ReadFile_6FC8C9D0(D2GameStrc* pGame, D2ClientStrc
     FILE* pSaveFile = fopen(szFileName, "rb"); // NOLINT(clang-diagnostic-deprecated-declarations)
     if (!pSaveFile)
     {
-        return SYSERROR_UNK_14;
+        return SYSERROR_BADFILE;
     }
 
     uint8_t saveFile[0x2000] = {};
@@ -2249,12 +2249,12 @@ int32_t __fastcall D2GAME_SAVE_ReadFile_6FC8C9D0(D2GameStrc* pGame, D2ClientStrc
     
     if (!nFileSize)
     {
-        return SYSERROR_UNK_14;
+        return SYSERROR_BADFILE;
     }
 
     if (nFileSize < 8 || *(uint32_t*)saveFile != D2SMAGIC_HEADER)
     {
-        return SYSERROR_UNK_9;
+        return SYSERROR_BADHEADER;
     }
 
     D2UnitStrc* pPlayer = nullptr;
@@ -2273,7 +2273,7 @@ int32_t __fastcall D2GAME_SAVE_ReadFile_6FC8C9D0(D2GameStrc* pGame, D2ClientStrc
         *ppPlayer = pPlayer;
         if (!pPlayer)
         {
-            nResult = SYSERROR_UNK_14;
+            nResult = SYSERROR_BADFILE;
         }
     }
 
@@ -2326,19 +2326,19 @@ int32_t __fastcall D2GAME_SAVE_GetUnitDataFromFile_6FC8CB40(D2GameStrc* pGame, D
             const uint32_t nSaveHeaderSize = CLIENTS_GetSaveHeaderSize(pClient);
             if (!nSaveHeaderSize)
             {
-                return SYSERROR_UNK_14;
+                return SYSERROR_BADFILE;
             }
 
             if (nSaveHeaderSize < 8)
             {
                 *ppPlayer = nullptr;
-                return SYSERROR_UNK_9;
+                return SYSERROR_BADHEADER;
             }
 
             if (pSaveHeader->dwHeaderMagic != D2SMAGIC_HEADER)
             {
                 *ppPlayer = nullptr;
-                return SYSERROR_UNK_9;
+                return SYSERROR_BADHEADER;
             }
 
             int32_t nErrorCode = 0;
@@ -2359,7 +2359,7 @@ int32_t __fastcall D2GAME_SAVE_GetUnitDataFromFile_6FC8CB40(D2GameStrc* pGame, D
 
             if (!*ppPlayer)
             {
-                return SYSERROR_UNK_14;
+                return SYSERROR_BADFILE;
             }
 
             if (pGame->nGameType == 1 || pGame->nGameType == 2)
@@ -2373,7 +2373,7 @@ int32_t __fastcall D2GAME_SAVE_GetUnitDataFromFile_6FC8CB40(D2GameStrc* pGame, D
 
     if (!*ppPlayer)
     {
-        return SYSERROR_UNK_14;
+        return SYSERROR_BADFILE;
     }
 
     sub_6FD14C30(*ppPlayer);

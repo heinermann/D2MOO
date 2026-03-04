@@ -200,6 +200,7 @@ enum D2C_States
 #ifdef D2_VERSION_HAS_UBERS
 	STATE_UBERMINION,
 #endif
+	UNIT_STATE_SHAREDSTASH = 186,
 };
 
 enum D2C_StateMasks

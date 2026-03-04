@@ -36,7 +36,7 @@ void __fastcall ACT4Q0_InitQuestData(D2QuestDataStrc* pQuestData)
 	pQuestData->fState = 0;
 	pQuestData->fLastState = 0;
 	pQuestData->pQuestDataEx = nullptr;
-	pQuestData->nQuestFilter = QUESTSTATEFLAG_A4Q0;
+	pQuestData->nQuestFilter = ACT4_PROLOGUE_SEEN;
 	pQuestData->pfStatusFilter = ACT4Q0_StatusFilterCallback;
 	pQuestData->pfActiveFilter = ACT4Q0_ActiveFilterCallback;
 }
@@ -46,7 +46,7 @@ void __fastcall ACT4Q0_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 {
 	if (pQuestArg->nNPCNo == MONSTER_TYRAEL2 && pQuestArg->nMessageIndex == 664)
 	{
-		QUESTRECORD_SetQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], QUESTSTATEFLAG_A4Q0, QFLAG_REWARDGRANTED);
+		QUESTRECORD_SetQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], ACT4_PROLOGUE_SEEN, QFLAG_REWARDGRANTED);
 	}
 }
 
@@ -60,7 +60,7 @@ void __fastcall ACT4Q0_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 		return;
 	}
 
-	if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], QUESTSTATEFLAG_A4Q0, QFLAG_REWARDGRANTED))
+	if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], ACT4_PROLOGUE_SEEN, QFLAG_REWARDGRANTED))
 	{
 		QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, pTarget->dwClassId, 0);
 	}
@@ -69,7 +69,7 @@ void __fastcall ACT4Q0_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 //D2Game.0x6FCAD800
 bool __fastcall ACT4Q0_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNpcId, D2UnitStrc* pPlayer, D2BitBufferStrc* pQuestFlags, D2UnitStrc* pNPC)
 {
-	return nNpcId == MONSTER_TYRAEL2 && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4Q0, QFLAG_REWARDGRANTED);
+	return nNpcId == MONSTER_TYRAEL2 && !QUESTRECORD_GetQuestState(pQuestFlags, ACT4_PROLOGUE_SEEN, QFLAG_REWARDGRANTED);
 }
 
 //

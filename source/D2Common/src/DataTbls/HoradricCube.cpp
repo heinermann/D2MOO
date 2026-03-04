@@ -104,7 +104,7 @@ BOOL __fastcall DATATBLS_CubeMainInputParser(D2CubeInputItem* pCubeInput, char* 
 				{
 					DATATBLS_GetItemRecordFromItemCode(sgptDataTables->pUniqueItemsTxt[nLinkId].dwBaseItemCode, &nBaseItemId);
 					pCubeInput->wInputFlags |= CUBEFLAG_IN_SPECIAL | CUBEFLAG_IN_USEANY;
-					pCubeInput->nQuality = ITEMQUAL_UNIQUE;
+					pCubeInput->nQuality = ITEMMODTYPE_UNIQUE;
 					pCubeInput->wItemID = nLinkId + 1;
 					pCubeInput->wItem = nBaseItemId;
 				}
@@ -121,7 +121,7 @@ BOOL __fastcall DATATBLS_CubeMainInputParser(D2CubeInputItem* pCubeInput, char* 
 					{
 						DATATBLS_GetItemRecordFromItemCode(sgptDataTables->pSetItemsTxt[nLinkId].szItemCode, &nBaseItemId);
 						pCubeInput->wInputFlags |= CUBEFLAG_IN_SPECIAL | CUBEFLAG_IN_USEANY;
-						pCubeInput->nQuality = ITEMQUAL_SET;
+						pCubeInput->nQuality = ITEMMODTYPE_SET;
 						pCubeInput->wItemID = nLinkId + 1;
 						pCubeInput->wItem = nBaseItemId;
 					}
@@ -170,39 +170,39 @@ BOOL __fastcall DATATBLS_CubeMainInputParser(D2CubeInputItem* pCubeInput, char* 
 			}
 			else if (DATATBLS_AreStringsEqual(szInputModifier, "low"))
 			{
-				pCubeInput->nQuality = ITEMQUAL_INFERIOR;
+				pCubeInput->nQuality = ITEMMODTYPE_LOWQUALITY;
 			}
 			else if (DATATBLS_AreStringsEqual(szInputModifier, "nor"))
 			{
-				pCubeInput->nQuality = ITEMQUAL_NORMAL;
+				pCubeInput->nQuality = ITEMMODTYPE_NORMAL;
 			}
 			else if (DATATBLS_AreStringsEqual(szInputModifier, "hiq"))
 			{
-				pCubeInput->nQuality = ITEMQUAL_SUPERIOR;
+				pCubeInput->nQuality = ITEMMODTYPE_HIQUALITY;
 			}
 			else if (DATATBLS_AreStringsEqual(szInputModifier, "mag"))
 			{
-				pCubeInput->nQuality = ITEMQUAL_MAGIC;
+				pCubeInput->nQuality = ITEMMODTYPE_MAGIC;
 			}
 			else if (DATATBLS_AreStringsEqual(szInputModifier, "set"))
 			{
-				pCubeInput->nQuality = ITEMQUAL_SET;
+				pCubeInput->nQuality = ITEMMODTYPE_SET;
 			}
 			else if (DATATBLS_AreStringsEqual(szInputModifier, "rar"))
 			{
-				pCubeInput->nQuality = ITEMQUAL_RARE;
+				pCubeInput->nQuality = ITEMMODTYPE_RARE;
 			}
 			else if (DATATBLS_AreStringsEqual(szInputModifier, "uni"))
 			{
-				pCubeInput->nQuality = ITEMQUAL_UNIQUE;
+				pCubeInput->nQuality = ITEMMODTYPE_UNIQUE;
 			}
 			else if (DATATBLS_AreStringsEqual(szInputModifier, "crf"))
 			{
-				pCubeInput->nQuality = ITEMQUAL_CRAFT;
+				pCubeInput->nQuality = ITEMMODTYPE_CRAFTED;
 			}
 			else if (DATATBLS_AreStringsEqual(szInputModifier, "tmp"))
 			{
-				pCubeInput->nQuality = ITEMQUAL_TEMPERED;
+				pCubeInput->nQuality = ITEMMODTYPE_TEMPERED;
 			}
 			else if (DATATBLS_AreStringsEqual(szInputModifier, "nos"))
 			{
@@ -353,7 +353,7 @@ BOOL __fastcall DATATBLS_CubeMainOutputParser(D2CubeOutputItem* pCubeOutputParam
 				DATATBLS_GetItemRecordFromItemCode(sgptDataTables->pUniqueItemsTxt[nLinkId].dwBaseItemCode, &nBaseItemId);
 				pCubeOutputParam->wItemFlags |= CUBEFLAG_OUT_SPECIAL;
 				pCubeOutputParam->nType = CUBEOP_ITEMCODE;
-				pCubeOutputParam->nQuality = ITEMQUAL_UNIQUE;
+				pCubeOutputParam->nQuality = ITEMMODTYPE_UNIQUE;
 				pCubeOutputParam->wItemID = nLinkId + 1;
 				pCubeOutputParam->wBaseItemId = nBaseItemId;
 				pCubeOutputParam->nILvl = (uint8_t)sgptDataTables->pUniqueItemsTxt[nLinkId].wLvl;
@@ -372,7 +372,7 @@ BOOL __fastcall DATATBLS_CubeMainOutputParser(D2CubeOutputItem* pCubeOutputParam
 					DATATBLS_GetItemRecordFromItemCode(sgptDataTables->pSetItemsTxt[nLinkId].szItemCode, &nBaseItemId);
 					pCubeOutputParam->wItemFlags |= CUBEFLAG_OUT_SPECIAL;
 					pCubeOutputParam->nType = CUBEOP_ITEMCODE;
-					pCubeOutputParam->nQuality = ITEMQUAL_SET;
+					pCubeOutputParam->nQuality = ITEMMODTYPE_SET;
 					pCubeOutputParam->wItemID = nLinkId + 1;
 					pCubeOutputParam->wBaseItemId = nBaseItemId;
 					pCubeOutputParam->nILvl = (uint8_t)sgptDataTables->pSetItemsTxt[nLinkId].wLvl;
@@ -462,39 +462,39 @@ BOOL __fastcall DATATBLS_CubeMainOutputParser(D2CubeOutputItem* pCubeOutputParam
 		}
 		else if (DATATBLS_AreStringsEqual(szOutputModifier, "low"))
 		{
-			pCubeOutputParam->nQuality = ITEMQUAL_INFERIOR;
+			pCubeOutputParam->nQuality = ITEMMODTYPE_LOWQUALITY;
 		}
 		else if (DATATBLS_AreStringsEqual(szOutputModifier, "nor"))
 		{
-			pCubeOutputParam->nQuality = ITEMQUAL_NORMAL;
+			pCubeOutputParam->nQuality = ITEMMODTYPE_NORMAL;
 		}
 		else if (DATATBLS_AreStringsEqual(szOutputModifier, "hiq"))
 		{
-			pCubeOutputParam->nQuality = ITEMQUAL_SUPERIOR;
+			pCubeOutputParam->nQuality = ITEMMODTYPE_HIQUALITY;
 		}
 		else if (DATATBLS_AreStringsEqual(szOutputModifier, "mag"))
 		{
-			pCubeOutputParam->nQuality = ITEMQUAL_MAGIC;
+			pCubeOutputParam->nQuality = ITEMMODTYPE_MAGIC;
 		}
 		else if (DATATBLS_AreStringsEqual(szOutputModifier, "set"))
 		{
-			pCubeOutputParam->nQuality = ITEMQUAL_SET;
+			pCubeOutputParam->nQuality = ITEMMODTYPE_SET;
 		}
 		else if (DATATBLS_AreStringsEqual(szOutputModifier, "rar"))
 		{
-			pCubeOutputParam->nQuality = ITEMQUAL_RARE;
+			pCubeOutputParam->nQuality = ITEMMODTYPE_RARE;
 		}
 		else if (DATATBLS_AreStringsEqual(szOutputModifier, "uni"))
 		{
-			pCubeOutputParam->nQuality = ITEMQUAL_UNIQUE;
+			pCubeOutputParam->nQuality = ITEMMODTYPE_UNIQUE;
 		}
 		else if (DATATBLS_AreStringsEqual(szOutputModifier, "crf"))
 		{
-			pCubeOutputParam->nQuality = ITEMQUAL_CRAFT;
+			pCubeOutputParam->nQuality = ITEMMODTYPE_CRAFTED;
 		}
 		else if (DATATBLS_AreStringsEqual(szOutputModifier, "tmp"))
 		{
-			pCubeOutputParam->nQuality = ITEMQUAL_TEMPERED;
+			pCubeOutputParam->nQuality = ITEMMODTYPE_TEMPERED;
 		}
 		else if (DATATBLS_AreStringsEqual(szOutputModifier, "eth"))
 		{

@@ -2307,7 +2307,7 @@ int __stdcall INVENTORY_GetSetItemEquipCountByFileIndex(D2InventoryStrc* pInvent
 		int nCounter = 0;
 		for (D2UnitStrc* pItem = pInventoryGrid->pItem; ITEMS_GetItemData(pItem) != nullptr; pItem = pItem->pItemData->pExtraData.pNextGridItem)
 		{
-			if (ITEMS_GetItemQuality(pItem) == ITEMQUAL_SET && ITEMS_GetFileIndex(pItem) == nItemFileIndex)
+			if (ITEMS_GetItemQuality(pItem) == ITEMMODTYPE_SET && ITEMS_GetFileIndex(pItem) == nItemFileIndex)
 			{
 				if (pItem->pStaticPath->tGameCoords.nX < 11)
 				{

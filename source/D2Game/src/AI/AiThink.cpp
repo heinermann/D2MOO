@@ -4070,7 +4070,7 @@ void __fastcall AITHINK_Fn048_ZakarumZealot(D2GameStrc* pGame, D2UnitStrc* pUnit
 			}
 		}
 
-		if (pTarget && pTarget->dwUnitType == UNIT_PLAYER && DRLG_GetActNoFromLevelId(DUNGEON_GetLevelIdFromRoom(UNITS_GetRoom(pUnit))) == ACT_III && QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pTarget)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A3Q5, 0))
+		if (pTarget && pTarget->dwUnitType == UNIT_PLAYER && DRLG_GetActNoFromLevelId(DUNGEON_GetLevelIdFromRoom(UNITS_GetRoom(pUnit))) == ACT_III && QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pTarget)->pQuestData[pGame->nDifficulty], THE_BLACKENED_TEMPLE_COMPLETE, 0))
 		{
 			AITACTICS_SetVelocity(pUnit, 0, nVel, 0);
 

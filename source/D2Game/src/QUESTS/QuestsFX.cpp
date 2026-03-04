@@ -123,9 +123,9 @@ void __fastcall QUESTSFX_SpawnCompellingOrbMissile(D2GameStrc* pGame, D2UnitStrc
         MISSILE_SetTargetX(pMissile, pStairs->dwUnitId);
         DUNGEON_ToggleHasPortalFlag(UNITS_GetRoom(pStairs), 0);
     }
-    else if (pStairs->dwAnimMode == OBJMODE_NEUTRAL)
+    else if (pStairs->dwAnimMode == OBJECT_MODE_NEUTRAL)
     {
-        UNITS_ChangeAnimMode(pStairs, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pStairs, OBJECT_MODE_OPERATING);
         D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(386u);
         EVENT_SetEvent(pGame, pStairs, EVENTTYPE_ENDANIM, pGame->dwGameFrame + (pObjectsTxtRecord->dwFrameCnt[1] >> 8), 0, 0);
     }
@@ -178,12 +178,12 @@ void __fastcall QUESTSFX_UberPrimeEvil(D2GameStrc* pGame, D2UnitStrc* pUnit)
     {
         int32_t nItemLevel;
         pUnit->dwDropItemCode = ' 2mc';
-        D2UnitStrc* pItem = D2GAME_DropItemAtUnit_6FC4FEC0(pGame, pUnit, ITEMQUAL_UNIQUE, &nItemLevel, 0, -1, 0);
+        D2UnitStrc* pItem = D2GAME_DropItemAtUnit_6FC4FEC0(pGame, pUnit, ITEMMODTYPE_UNIQUE, &nItemLevel, 0, -1, 0);
         D2GAME_RechargeItem_6FC4BD50(pGame, nullptr, pItem);
         pUnit->dwDropItemCode = ' dts';
         for (int32_t i = 0; i < pGame->nClients; i++)
         {
-            D2GAME_DropItemAtUnit_6FC4FEC0(pGame, pUnit, ITEMQUAL_NORMAL, &nItemLevel, 0, -1, 0);
+            D2GAME_DropItemAtUnit_6FC4FEC0(pGame, pUnit, ITEMMODTYPE_NORMAL, &nItemLevel, 0, -1, 0);
         }
     }
 }

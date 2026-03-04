@@ -121,7 +121,7 @@ D2NPCMessageTableStrc gpAct5Q2NpcMessages[] =
 void __fastcall ACT5Q2_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_REWARDPENDING) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_REWARDPENDING) == 1)
 	{
 		return;
 	}
@@ -138,21 +138,21 @@ void __fastcall ACT5Q2_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitS
 		return;
 	}
 
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_PRIMARYGOALDONE);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_REWARDPENDING);
+	QUESTRECORD_SetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_PRIMARYGOALDONE);
+	QUESTRECORD_SetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_REWARDPENDING);
 
 	const int32_t nFreedWussies = ((D2Act5Quest2Strc*)QUESTS_GetQuestData(pGame, QUEST_A5Q2_RESCUESOLDIERS)->pQuestDataEx)->nFreedWussies;
 	if (nFreedWussies == 15)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_CUSTOM1);
+		QUESTRECORD_SetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_CUSTOM1);
 	}
 	else if (nFreedWussies == 14)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_CUSTOM2);
+		QUESTRECORD_SetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_CUSTOM2);
 	}
 	else
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_CUSTOM3);
+		QUESTRECORD_SetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_CUSTOM3);
 	}
 }
 
@@ -178,7 +178,7 @@ bool __fastcall ACT5Q2_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNp
 	}
 	else if (nNpcId == MONSTER_ACT5POW)
 	{
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_REWARDPENDING))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_REWARDPENDING))
 		{
 			return true;
 		}
@@ -205,7 +205,7 @@ void __fastcall ACT5Q2_InitQuestData(D2QuestDataStrc* pQuestData)
 
 	D2Act5Quest2Strc* pQuestDataEx = D2_ALLOC_STRC_POOL(pQuestData->pGame->pMemoryPool, D2Act5Quest2Strc);
 	pQuestData->pQuestDataEx = pQuestDataEx;
-	pQuestData->nQuestFilter = QUESTSTATEFLAG_A5Q2;
+	pQuestData->nQuestFilter = RESCUE_WUSSIES_COMPLETE;
 	pQuestData->pfStatusFilter = 0;
 	pQuestData->nInitNo = 4;
 	pQuestData->pfActiveFilter = ACT5Q2_ActiveFilterCallback;
@@ -240,9 +240,9 @@ int32_t __fastcall ACT5Q2_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitSt
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_COMPLETEDBEFORE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_PRIMARYGOALDONE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_COMPLETEDNOW))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_COMPLETEDBEFORE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_PRIMARYGOALDONE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_COMPLETEDNOW))
 	{
 		QUESTS_StatusCyclerEx(pGame, pUnit, QUEST_A5Q2_RESCUESOLDIERS);
 	}
@@ -296,11 +296,11 @@ void __fastcall ACT5Q2_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 			}
 
 			int32_t nRewards = 0;
-			if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_CUSTOM2))
+			if (QUESTRECORD_GetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_CUSTOM2))
 			{
 				nRewards = 2;
 			}
-			else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_CUSTOM3))
+			else if (QUESTRECORD_GetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_CUSTOM3))
 			{
 				nRewards = 1;
 			}
@@ -314,7 +314,7 @@ void __fastcall ACT5Q2_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 				bool bRewardGranted = false;
 				for (int32_t i = 0; i < nRewards; ++i)
 				{
-					if (QUESTS_CreateItem(pQuestArg->pGame, pQuestArg->pPlayer, gdwAct5Q2RuneCodes[i], 0, ITEMQUAL_NORMAL, 1))
+					if (QUESTS_CreateItem(pQuestArg->pGame, pQuestArg->pPlayer, gdwAct5Q2RuneCodes[i], 0, ITEMMODTYPE_NORMAL, 1))
 					{
 						bRewardGranted = true;
 					}
@@ -347,7 +347,7 @@ void __fastcall ACT5Q2_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 int32_t __fastcall ACT5Q2_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_REWARDPENDING) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_REWARDPENDING) == 1)
 	{
 		return 0;
 	}
@@ -360,11 +360,11 @@ int32_t __fastcall ACT5Q2_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D
 
 	if (pQuestData->fState == 2)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_STARTED);
+		QUESTRECORD_SetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_STARTED);
 	}
 	else if (pQuestData->fState == 3)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_LEAVETOWN);
+		QUESTRECORD_SetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_LEAVETOWN);
 	}
 
 	return 0;
@@ -408,7 +408,7 @@ void __fastcall ACT5Q2_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 	const int32_t nIndex = nIndices[pQuestData->fState];
 	if (nIndex == 2 && nNpcId == MONSTER_QUAL_KEHK)
 	{
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_ENTERAREA))
+		if (QUESTRECORD_GetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_ENTERAREA))
 		{
 			QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, MONSTER_QUAL_KEHK, 5);
 		}
@@ -548,11 +548,11 @@ int32_t __fastcall ACT5Q2_UnitIterate_SetCompletionFlag(D2GameStrc* pGame, D2Uni
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_REWARDGRANTED) != 1
-		&& QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_REWARDPENDING) != 1
-		&& QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_PRIMARYGOALDONE) != 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_REWARDGRANTED) != 1
+		&& QUESTRECORD_GetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_REWARDPENDING) != 1
+		&& QUESTRECORD_GetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_PRIMARYGOALDONE) != 1)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_COMPLETEDNOW);
+		QUESTRECORD_SetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_COMPLETEDNOW);
 		QUESTS_SendLogUpdateEx(pUnit, QUEST_A5Q2_RESCUESOLDIERS, 0);
 	}
 
@@ -641,7 +641,7 @@ bool __fastcall ACT5Q2_SeqCallback(D2QuestDataStrc* pQuestData)
 //D2Game.0x6FCB2A90
 void __fastcall ACT5Q2_Callback14_PlayerJoinedGame(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
-	QUESTRECORD_ClearQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], QUESTSTATEFLAG_A5Q2, QFLAG_ENTERAREA);
+	QUESTRECORD_ClearQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], RESCUE_WUSSIES_COMPLETE, QFLAG_ENTERAREA);
 }
 
 //D2Game.0x6FCB2AC0
@@ -948,23 +948,23 @@ void __fastcall ACT5Q2_UpdateQuestState(D2GameStrc* pGame, D2UnitStrc* pPlayer, 
 						pQuestData->dwFlags &= 0xFFFFFF00;
 						QUESTS_UnitIterate(pQuestData, 3, 0, ACT5Q2_UnitIterate_StatusCyclerEx, 1);
 
-						if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, 0) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_REWARDPENDING))
+						if (!QUESTRECORD_GetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, 0) && !QUESTRECORD_GetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_REWARDPENDING))
 						{
-							QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_PRIMARYGOALDONE);
-							QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_REWARDPENDING);
+							QUESTRECORD_SetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_PRIMARYGOALDONE);
+							QUESTRECORD_SetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_REWARDPENDING);
 
 							switch (pQuestDataEx->nFreedWussies)
 							{
 							case 15:
-								QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_CUSTOM1);
+								QUESTRECORD_SetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_CUSTOM1);
 								break;
 
 							case 14:
-								QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_CUSTOM2);
+								QUESTRECORD_SetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_CUSTOM2);
 								break;
 
 							default:
-								QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_CUSTOM3);
+								QUESTRECORD_SetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_CUSTOM3);
 								break;
 							}
 						}
@@ -976,7 +976,7 @@ void __fastcall ACT5Q2_UpdateQuestState(D2GameStrc* pGame, D2UnitStrc* pPlayer, 
 				}
 				else
 				{
-					QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q2, QFLAG_ENTERAREA);
+					QUESTRECORD_SetQuestState(pQuestFlags, RESCUE_WUSSIES_COMPLETE, QFLAG_ENTERAREA);
 					if (pQuestDataEx->nKilledWussies < 5)
 					{
 						pQuestData->dwFlags |= 0x00000020;
@@ -993,7 +993,7 @@ void __fastcall ACT5Q2_UpdateQuestState(D2GameStrc* pGame, D2UnitStrc* pPlayer, 
 //D2Game.0x6FCB3240
 int32_t __fastcall ACT5Q2_UnitIterate_SetPrimaryGoalDoneForPartyMembers(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
-	if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A5Q2, QFLAG_PRIMARYGOALDONE))
+	if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], RESCUE_WUSSIES_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		return 0;
 	}
@@ -1010,7 +1010,7 @@ int32_t __fastcall ACT5Q2_UnitIterate_SetPrimaryGoalDoneForPartyMembers(D2GameSt
 //D2Game.0x6FCB3290
 int32_t __fastcall ACT5Q2_UnitIterate_AttachCompletionSound(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
-	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A5Q2, QFLAG_PRIMARYGOALDONE))
+	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], RESCUE_WUSSIES_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		SUNIT_AttachSound(pUnit, 81, pUnit);
 	}
@@ -1044,7 +1044,7 @@ int32_t __fastcall ACT5Q2_GetBarbsToBeRescued(D2QuestDataStrc* pQuestData)
 void __fastcall ACT5Q2_UpdatePortalMode(D2QuestDataStrc* pQuestData, D2UnitStrc* pPortal)
 {
 	int32_t nUnitGUID = -1;
-	int32_t nAnimMode = OBJMODE_NEUTRAL;
+	int32_t nAnimMode = OBJECT_MODE_NEUTRAL;
 	if (pPortal)
 	{
 		nUnitGUID = pPortal->dwUnitId;
@@ -1065,11 +1065,11 @@ void __fastcall ACT5Q2_UpdatePortalMode(D2QuestDataStrc* pQuestData, D2UnitStrc*
 
 	switch (nAnimMode)
 	{
-	case OBJMODE_OPERATING:
-		UNITS_ChangeAnimMode(pPortal, OBJMODE_OPENED);
+	case OBJECT_MODE_OPERATING:
+		UNITS_ChangeAnimMode(pPortal, OBJECT_MODE_OPENED);
 		break;
 
-	case OBJMODE_OPENED:
+	case OBJECT_MODE_OPENED:
 		if (pQuestDataEx->unk0x108[nCounter] == 1)
 		{
 			++pQuestDataEx->nPortalUpdateInvocations[nCounter];
@@ -1082,12 +1082,12 @@ void __fastcall ACT5Q2_UpdatePortalMode(D2QuestDataStrc* pQuestData, D2UnitStrc*
 
 		if (pQuestDataEx->bChangeToSpecialObjectMode[nCounter])
 		{
-			UNITS_ChangeAnimMode(pPortal, OBJMODE_SPECIAL1);
+			UNITS_ChangeAnimMode(pPortal, OBJECT_MODE_SPECIAL0);
 		}
 		break;
 
-	case OBJMODE_SPECIAL1:
-		UNITS_ChangeAnimMode(pPortal, OBJMODE_SPECIAL2);
+	case OBJECT_MODE_SPECIAL0:
+		UNITS_ChangeAnimMode(pPortal, OBJECT_MODE_SPECIAL1);
 		break;
 	default:
 		break;

@@ -96,9 +96,9 @@ D2NPCMessageTableStrc gpAct5Q1NpcMessages[] =
 void __fastcall ACT5Q1_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_REWARDGRANTED) == 1
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_REWARDPENDING) == 1
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_PRIMARYGOALDONE) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_REWARDGRANTED) == 1
+		|| QUESTRECORD_GetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_REWARDPENDING) == 1
+		|| QUESTRECORD_GetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_PRIMARYGOALDONE) == 1)
 	{
 		return;
 	}
@@ -115,8 +115,8 @@ void __fastcall ACT5Q1_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitS
 		return;
 	}
 
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_REWARDPENDING);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_PRIMARYGOALDONE);
+	QUESTRECORD_SetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_REWARDPENDING);
+	QUESTRECORD_SetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_PRIMARYGOALDONE);
 }
 
 //D2Game.0x6FCB1280
@@ -157,7 +157,7 @@ void __fastcall ACT5Q1_InitQuestData(D2QuestDataStrc* pQuestData)
 
 	D2Act5Quest1Strc* pQuestDataEx = D2_ALLOC_STRC_POOL(pQuestData->pGame->pMemoryPool, D2Act5Quest1Strc);
 	pQuestData->pQuestDataEx = pQuestDataEx;
-	pQuestData->nQuestFilter = QUESTSTATEFLAG_A5Q1;
+	pQuestData->nQuestFilter = STOP_THE_SIEGE_COMPLETE;
 	pQuestData->pfStatusFilter = ACT5Q1_StatusFilterCallback;
 	pQuestData->nInitNo = 4;
 	pQuestData->pfActiveFilter = ACT5Q1_ActiveFilterCallback;
@@ -171,7 +171,7 @@ bool __fastcall ACT5Q1_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc*
 {
 	*pStatus = 0;
 
-	if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A5Q1, QFLAG_REWARDPENDING) || QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A5Q1, QFLAG_PRIMARYGOALDONE))
+	if (QUESTRECORD_GetQuestState(pFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_REWARDPENDING) || QUESTRECORD_GetQuestState(pFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		if (QUESTRECORD_GetQuestState(pFlags, pQuest->nQuestFilter, QFLAG_CUSTOM1))
 		{
@@ -182,9 +182,9 @@ bool __fastcall ACT5Q1_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc*
 			*pStatus = 3;
 		}
 	}
-	else if (pQuest->bNotIntro && !QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A5Q1, QFLAG_REWARDGRANTED))
+	else if (pQuest->bNotIntro && !QUESTRECORD_GetQuestState(pFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_REWARDGRANTED))
 	{
-		if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A5Q1, QFLAG_COMPLETEDNOW))
+		if (QUESTRECORD_GetQuestState(pFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_COMPLETEDNOW))
 		{
 			*pStatus = 12;
 		}
@@ -226,9 +226,9 @@ int32_t __fastcall ACT5Q1_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitSt
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_COMPLETEDBEFORE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_PRIMARYGOALDONE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_COMPLETEDNOW))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_COMPLETEDBEFORE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_PRIMARYGOALDONE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_COMPLETEDNOW))
 	{
 		QUESTS_StatusCyclerEx(pGame, pUnit, QUEST_A5Q1_SHENK);
 	}
@@ -294,7 +294,7 @@ int32_t __fastcall ACT5Q1_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_REWARDPENDING) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_REWARDPENDING) == 1)
 	{
 		return 0;
 	}
@@ -307,17 +307,17 @@ int32_t __fastcall ACT5Q1_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D
 
 	if (pQuestData->fState == 2)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_STARTED);
+		QUESTRECORD_SetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_STARTED);
 	}
 	else if (pQuestData->fState == 3)
 	{
 		if (pQuestData->fLastState == 2)
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_ENTERAREA);
+			QUESTRECORD_SetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_ENTERAREA);
 		}
 		else
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_LEAVETOWN);
+			QUESTRECORD_SetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_LEAVETOWN);
 		}
 	}
 
@@ -383,7 +383,7 @@ void __fastcall ACT5Q1_Callback08_MonsterKilled(D2QuestDataStrc* pQuestData, D2Q
 	SUNIT_IterateUnitsOfType(pQuestArg->pGame, 0, pQuestArg->pTarget, ACT5Q1_UnitIterate_SetCompletionFlag);
 	SUNIT_IterateUnitsOfType(pQuestArg->pGame, 0, pQuestArg->pTarget, ACT5Q1_UnitIterate_AttachCompletionSound);
 
-	QUESTS_SetGlobalState(pQuestData->pGame, QUESTSTATEFLAG_A5Q1, QFLAG_PRIMARYGOALDONE);
+	QUESTS_SetGlobalState(pQuestData->pGame, STOP_THE_SIEGE_COMPLETE, QFLAG_PRIMARYGOALDONE);
 	QUESTS_TriggerFX(pQuestData->pGame, 15);
 
 	if (pQuestData->fLastState < 3)
@@ -399,7 +399,7 @@ int32_t __fastcall ACT5Q1_UnitIterate_SetRewardPending(D2GameStrc* pGame, D2Unit
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 	D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
 
-	if (!pRoom || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_REWARDGRANTED))
+	if (!pRoom || QUESTRECORD_GetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_REWARDGRANTED))
 	{
 		return 0;
 	}
@@ -429,15 +429,15 @@ int32_t __fastcall ACT5Q1_UnitIterate_SetRewardPending(D2GameStrc* pGame, D2Unit
 		}
 	}
 
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_REWARDPENDING);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_PRIMARYGOALDONE);
+	QUESTRECORD_SetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_REWARDPENDING);
+	QUESTRECORD_SetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_PRIMARYGOALDONE);
 	return 0;
 }
 
 //D2Game.0x6FCB19A0
 int32_t __fastcall ACT5Q1_UnitIterate_SetPrimaryGoalDoneForPartyMembers(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
-	if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A5Q1, QFLAG_PRIMARYGOALDONE))
+	if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], STOP_THE_SIEGE_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		return 0;
 	}
@@ -456,11 +456,11 @@ int32_t __fastcall ACT5Q1_UnitIterate_SetCompletionFlag(D2GameStrc* pGame, D2Uni
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_REWARDGRANTED) != 1
-		&& QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_REWARDPENDING) != 1
-		&& QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_PRIMARYGOALDONE) != 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_REWARDGRANTED) != 1
+		&& QUESTRECORD_GetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_REWARDPENDING) != 1
+		&& QUESTRECORD_GetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_PRIMARYGOALDONE) != 1)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_COMPLETEDNOW);
+		QUESTRECORD_SetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_COMPLETEDNOW);
 		QUESTS_SendLogUpdateEx(pUnit, QUEST_A5Q1_SHENK, 0);
 	}
 
@@ -470,7 +470,7 @@ int32_t __fastcall ACT5Q1_UnitIterate_SetCompletionFlag(D2GameStrc* pGame, D2Uni
 //D2Game.0x6FCB1A60
 int32_t __fastcall ACT5Q1_UnitIterate_AttachCompletionSound(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
-	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A5Q1, QFLAG_PRIMARYGOALDONE))
+	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], STOP_THE_SIEGE_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		SUNIT_AttachSound(pUnit, 80, pUnit);
 	}
@@ -582,10 +582,10 @@ void __fastcall ACT5Q1_SetRewardGranted(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_REWARDGRANTED);
-	QUESTRECORD_ClearQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_REWARDPENDING);
+	QUESTRECORD_SetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_REWARDGRANTED);
+	QUESTRECORD_ClearQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_REWARDPENDING);
 
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q1, QFLAG_COMPLETEDBEFORE) && !QUESTS_GetQuestData(pGame, QUEST_A5Q1_SHENK))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, STOP_THE_SIEGE_COMPLETE, QFLAG_COMPLETEDBEFORE) && !QUESTS_GetQuestData(pGame, QUEST_A5Q1_SHENK))
 	{
 		FOG_DisplayAssert("pQuestInfo != nullptr", __FILE__, __LINE__);
 		exit(-1);

@@ -11,15 +11,15 @@ struct D2StatListStrc;
 
 enum D2C_ItemQualities
 {
-	ITEMQUAL_INFERIOR = 0x01, 	//0x01 Inferior
-	ITEMQUAL_NORMAL = 0x02, 	//0x02 Normal
-	ITEMQUAL_SUPERIOR = 0x03, 	//0x03 Superior
-	ITEMQUAL_MAGIC = 0x04, 		//0x04 Magic
-	ITEMQUAL_SET = 0x05, 		//0x05 Set
-	ITEMQUAL_RARE = 0x06, 		//0x06 Rare
-	ITEMQUAL_UNIQUE = 0x07, 	//0x07 Unique
-	ITEMQUAL_CRAFT = 0x08, 		//0x08 Crafted
-	ITEMQUAL_TEMPERED = 0x09	//0x09 Tempered
+	ITEMMODTYPE_LOWQUALITY = 0x01, 	//0x01 Inferior
+	ITEMMODTYPE_NORMAL = 0x02, 	//0x02 Normal
+	ITEMMODTYPE_HIQUALITY = 0x03, 	//0x03 Superior
+	ITEMMODTYPE_MAGIC = 0x04, 		//0x04 Magic
+	ITEMMODTYPE_SET = 0x05, 		//0x05 Set
+	ITEMMODTYPE_RARE = 0x06, 		//0x06 Rare
+	ITEMMODTYPE_UNIQUE = 0x07, 	//0x07 Unique
+	ITEMMODTYPE_CRAFTED = 0x08, 		//0x08 Crafted
+	ITEMMODTYPE_TEMPERED = 0x09	//0x09 Tempered
 };
 
 enum D2C_ItemTypes

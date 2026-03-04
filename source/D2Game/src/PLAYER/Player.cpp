@@ -177,7 +177,7 @@ void __fastcall PLAYER_CreateStartItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, D
         D2UnitStrc* pItem = nullptr;
         if (pPlayer)
         {
-            pItem = D2GAME_CreateItemUnit_6FC501A0(pPlayer, nItemId, pGame, 4u, ITEMQUAL_NORMAL, 1u, 1u, ITEMS_GetItemLevelForNewItem(pPlayer, 0), 0, 0, 0);
+            pItem = D2GAME_CreateItemUnit_6FC501A0(pPlayer, nItemId, pGame, 4u, ITEMMODTYPE_NORMAL, 1u, 1u, ITEMS_GetItemLevelForNewItem(pPlayer, 0), 0, 0, 0);
             D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitStateAndFlag(pItem, 0, 0x40u);
             if (pStatList)
             {

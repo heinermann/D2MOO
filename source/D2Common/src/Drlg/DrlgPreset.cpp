@@ -286,13 +286,13 @@ void __fastcall DRLGPRESET_ParseDS1File(D2DrlgFileStrc* pDrlgFile, HD2ARCHIVE hA
 						case MONSTER_NATALYA:
 							nUnitId = OBJECT_NATALYA_START;
 							nUnitType = UNIT_OBJECT;
-							nMode = OBJMODE_NEUTRAL;
+							nMode = OBJECT_MODE_NEUTRAL;
 							break;
 						
 						case MONSTER_COMPELLINGORB:
 							nUnitId = OBJECT_COMPELLING_ORB;
 							nUnitType = UNIT_OBJECT;
-							nMode = OBJMODE_NEUTRAL;
+							nMode = OBJECT_MODE_NEUTRAL;
 							break;
 
 						default:
@@ -306,25 +306,25 @@ void __fastcall DRLGPRESET_ParseDS1File(D2DrlgFileStrc* pDrlgFile, HD2ARCHIVE hA
 						case MONSTER_NIHLATHAK:
 							nUnitId = OBJECT_NIHLATHAK_START_IN_TOWN;
 							nUnitType = UNIT_OBJECT;
-							nMode = OBJMODE_NEUTRAL;
+							nMode = OBJECT_MODE_NEUTRAL;
 							break;
 
 						case MONSTER_ANCIENTSTATUE1:
 							nUnitId = OBJECT_ANCIENTSTATUE2;
 							nUnitType = UNIT_OBJECT;
-							nMode = OBJMODE_NEUTRAL;
+							nMode = OBJECT_MODE_NEUTRAL;
 							break;
 
 						case MONSTER_ANCIENTSTATUE2:
 							nUnitId = OBJECT_ANCIENTSTATUE1;
 							nUnitType = UNIT_OBJECT;
-							nMode = OBJMODE_NEUTRAL;
+							nMode = OBJECT_MODE_NEUTRAL;
 							break;
 
 						case MONSTER_ANCIENTSTATUE3:
 							nUnitId = OBJECT_ANCIENTSTATUE3;
 							nUnitType = UNIT_OBJECT;
-							nMode = OBJMODE_NEUTRAL;
+							nMode = OBJECT_MODE_NEUTRAL;
 							break;
 
 						default:
@@ -772,7 +772,7 @@ void DRLGPRESET_SpawnRiver(D2DrlgMapStrc* pMazeMap, const D2DrlgCoordStrc& tDrlg
 
 	while (nSubtileY < nEndSubtileY)
 	{
-		DRLGPRESET_AllocateAndAddPresetUnitToMap(nullptr, pDrlgMemPool, UNIT_OBJECT, OBJECT_INVISIBLE_RIVER_SOUND1, OBJMODE_NEUTRAL, nSubtileX, nSubtileY, pMazeMap, true);
+		DRLGPRESET_AllocateAndAddPresetUnitToMap(nullptr, pDrlgMemPool, UNIT_OBJECT, OBJECT_INVISIBLE_RIVER_SOUND1, OBJECT_MODE_NEUTRAL, nSubtileX, nSubtileY, pMazeMap, true);
 
 		nSubtileY += DRLGROOMTILE_SUBTILES_SIZE;
 	}
@@ -863,11 +863,11 @@ void __fastcall DRLGPRESET_AddPresetRiverObjects(D2DrlgMapStrc* pDrlgMap, void* 
 		DUNGEON_GameTileToSubtileCoords(&nObjectX, &nObjectY);
 		nObjectX -= nRiverBlockSizeInTilesX;
 
-		DRLGPRESET_AllocateAndAddPresetUnitToMap(nullptr, pMemPool, UNIT_OBJECT, OBJECT_RIVER1, OBJMODE_NEUTRAL, nObjectX     , nObjectY, pDrlgMap, true);
-		DRLGPRESET_AllocateAndAddPresetUnitToMap(nullptr, pMemPool, UNIT_OBJECT, OBJECT_RIVER2, OBJMODE_NEUTRAL, nObjectX +  5, nObjectY, pDrlgMap, true);
-		DRLGPRESET_AllocateAndAddPresetUnitToMap(nullptr, pMemPool, UNIT_OBJECT, OBJECT_RIVER2, OBJMODE_NEUTRAL, nObjectX + 10, nObjectY, pDrlgMap, true);		
-		DRLGPRESET_AllocateAndAddPresetUnitToMap(nullptr, pMemPool, UNIT_OBJECT, OBJECT_RIVER2, OBJMODE_NEUTRAL, nObjectX + 15, nObjectY, pDrlgMap, true);
-		DRLGPRESET_AllocateAndAddPresetUnitToMap(nullptr, pMemPool, UNIT_OBJECT, OBJECT_RIVER3, OBJMODE_NEUTRAL, nObjectX + 20, nObjectY, pDrlgMap, true);
+		DRLGPRESET_AllocateAndAddPresetUnitToMap(nullptr, pMemPool, UNIT_OBJECT, OBJECT_RIVER1, OBJECT_MODE_NEUTRAL, nObjectX     , nObjectY, pDrlgMap, true);
+		DRLGPRESET_AllocateAndAddPresetUnitToMap(nullptr, pMemPool, UNIT_OBJECT, OBJECT_RIVER2, OBJECT_MODE_NEUTRAL, nObjectX +  5, nObjectY, pDrlgMap, true);
+		DRLGPRESET_AllocateAndAddPresetUnitToMap(nullptr, pMemPool, UNIT_OBJECT, OBJECT_RIVER2, OBJECT_MODE_NEUTRAL, nObjectX + 10, nObjectY, pDrlgMap, true);		
+		DRLGPRESET_AllocateAndAddPresetUnitToMap(nullptr, pMemPool, UNIT_OBJECT, OBJECT_RIVER2, OBJECT_MODE_NEUTRAL, nObjectX + 15, nObjectY, pDrlgMap, true);
+		DRLGPRESET_AllocateAndAddPresetUnitToMap(nullptr, pMemPool, UNIT_OBJECT, OBJECT_RIVER3, OBJECT_MODE_NEUTRAL, nObjectX + 20, nObjectY, pDrlgMap, true);
 
 		const uint32_t nGridEntry = DRLGGRID_GetGridEntry(pDrlgGrid, nX, nY);
 		const D2C_PackedTileInformation nTileInfo{ nGridEntry };

@@ -114,7 +114,7 @@ D2NPCMessageTableStrc gpAct2Q3NpcMessages[] =
 void __fastcall ACT2Q3_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_REWARDPENDING) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_REWARDPENDING) == 1)
 	{
 		return;
 	}
@@ -131,8 +131,8 @@ void __fastcall ACT2Q3_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitS
 		return;
 	}
 
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_PRIMARYGOALDONE);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_REWARDPENDING);
+	QUESTRECORD_SetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_PRIMARYGOALDONE);
+	QUESTRECORD_SetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_REWARDPENDING);
 }
 
 //D2Game.0x6FCA14B0
@@ -176,9 +176,9 @@ int32_t __fastcall ACT2Q3_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitSt
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_COMPLETEDBEFORE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_PRIMARYGOALDONE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_COMPLETEDNOW))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_COMPLETEDBEFORE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_PRIMARYGOALDONE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_COMPLETEDNOW))
 	{
 		QUESTS_StatusCyclerEx(pGame, pUnit, QUEST_A2Q3_TAINTEDSUN);
 	}
@@ -225,7 +225,7 @@ void __fastcall ACT2Q3_InitQuestData(D2QuestDataStrc* pQuestData)
 	pQuestData->bActive = 1;
 
 	D2Act2Quest3Strc* pQuestDataEx = D2_ALLOC_STRC_POOL(pQuestData->pGame->pMemoryPool, D2Act2Quest3Strc);
-	pQuestData->nQuestFilter = QUESTSTATEFLAG_A2Q3;
+	pQuestData->nQuestFilter = TAINTED_SUN_COMPLETE;
 	pQuestData->nSeqId = 11;
 	pQuestData->pQuestDataEx = pQuestDataEx;
 	pQuestData->pfStatusFilter = 0;
@@ -281,13 +281,13 @@ void __fastcall ACT2Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 			return;
 		}
 
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_REWARDGRANTED);
-		QUESTRECORD_ClearQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_REWARDPENDING);
+		QUESTRECORD_SetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_REWARDGRANTED);
+		QUESTRECORD_ClearQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_REWARDPENDING);
 
 		QUESTS_AddPlayerGUID(&pQuestData->tPlayerGUIDs, (pQuestArg->pPlayer ? pQuestArg->pPlayer->dwUnitId : -1));
 		if (!pQuestData->bNotIntro)
 		{
-			QUESTS_SetGlobalState(pQuestData->pGame, QUESTSTATEFLAG_A2Q3, QFLAG_PRIMARYGOALDONE);
+			QUESTS_SetGlobalState(pQuestData->pGame, TAINTED_SUN_COMPLETE, QFLAG_PRIMARYGOALDONE);
 		}
 	}
 }
@@ -324,11 +324,11 @@ void __fastcall ACT2Q3_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 		nNpcId = pQuestArg->pTarget->dwClassId;
 	}
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, 1))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, 1))
 	{
 		QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, nNpcId, 3);
 	}
-	else if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, 14))
+	else if (!QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, 14))
 	{
 		if (QUESTS_CheckPlayerGUID(pQuestData, (pQuestArg->pPlayer ? pQuestArg->pPlayer->dwUnitId : -1)) == 1)
 		{
@@ -446,7 +446,7 @@ bool __fastcall ACT2Q3_SeqCallback(D2QuestDataStrc* pQuestData)
 int32_t __fastcall ACT2Q3_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_REWARDPENDING) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_REWARDPENDING) == 1)
 	{
 		return 0;
 	}
@@ -459,16 +459,16 @@ int32_t __fastcall ACT2Q3_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D
 
 	if (pQuestData->fState >= 1)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_STARTED);
+		QUESTRECORD_SetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_STARTED);
 	}
 
 	if (pQuestData->fState == 2)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_LEAVETOWN);
+		QUESTRECORD_SetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_LEAVETOWN);
 	}
 	else if (pQuestData->fState == 3)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_ENTERAREA);
+		QUESTRECORD_SetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_ENTERAREA);
 	}
 
 	return 0;
@@ -478,11 +478,11 @@ int32_t __fastcall ACT2Q3_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D
 void __fastcall ACT2Q3_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_REWARDPENDING) == 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_REWARDGRANTED) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_REWARDPENDING) == 1)
 	{
-		QUESTS_SetGlobalState(pQuestData->pGame, QUESTSTATEFLAG_A2Q3, QFLAG_PRIMARYGOALDONE);
+		QUESTS_SetGlobalState(pQuestData->pGame, TAINTED_SUN_COMPLETE, QFLAG_PRIMARYGOALDONE);
 	}
-	else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_STARTED) == 1)
+	else if (QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_STARTED) == 1)
 	{
 		D2Act2Quest3Strc* pQuestDataEx = (D2Act2Quest3Strc*)pQuestData->pQuestDataEx;
 
@@ -511,12 +511,12 @@ void __fastcall ACT2Q3_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData,
 			D2GAME_PACKETS_SendPacket_6FC3C710(SUNIT_GetClientFromPlayer(pQuestArg->pPlayer, __FILE__, __LINE__), &packet5D, sizeof(packet5D));
 		}
 
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_ENTERAREA))
+		if (QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_ENTERAREA))
 		{
 			pQuestData->fLastState = 2;
 			pQuestData->fState = 3;
 		}
-		else if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_LEAVETOWN))
+		else if (QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_LEAVETOWN))
 		{
 			pQuestData->fLastState = 2;
 			pQuestData->fState = 2;
@@ -546,14 +546,14 @@ int32_t __fastcall OBJECTS_OperateFunction24_TaintedSunAltar(D2ObjOperateFnStrc*
 	}
 
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pOp->pPlayer)->pQuestData[pOp->pGame->nDifficulty];
-	if ((QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_REWARDPENDING) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_REWARDGRANTED) == 1)
-		&& (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q2, QFLAG_REWARDGRANTED) == 1 || ITEMS_FindQuestItem(pOp->pGame, pOp->pPlayer, ' piv') || ITEMS_FindQuestItem(pOp->pGame, pOp->pPlayer, ' tsh')))
+	if ((QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_REWARDPENDING) == 1 || QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_REWARDGRANTED) == 1)
+		&& (QUESTRECORD_GetQuestState(pQuestFlags, STAFF_OF_MANY_PARTS_COMPLETE, QFLAG_REWARDGRANTED) == 1 || ITEMS_FindQuestItem(pOp->pGame, pOp->pPlayer, ' piv') || ITEMS_FindQuestItem(pOp->pGame, pOp->pPlayer, ' tsh')))
 	{
 		SUNIT_AttachSound(pOp->pPlayer, 19, pOp->pPlayer);
 		return 0;
 	}
 
-	if (pObject->dwAnimMode != OBJMODE_NEUTRAL)
+	if (pObject->dwAnimMode != OBJECT_MODE_NEUTRAL)
 	{
 		return 0;
 	}
@@ -562,8 +562,8 @@ int32_t __fastcall OBJECTS_OperateFunction24_TaintedSunAltar(D2ObjOperateFnStrc*
 
 	if (!pQuestData->bNotIntro)
 	{
-		UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
-		pQuestDataEx->nAltarMode = OBJMODE_OPENED;
+		UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
+		pQuestDataEx->nAltarMode = OBJECT_MODE_OPENED;
 		pQuestDataEx->nViperAmuletDropCount = 0;
 		pQuestDataEx->bAltarDestroyed = 1;
 		SUNIT_IterateUnitsOfType(pOp->pGame, 0, pOp->pPlayer, ACT2Q3_UnitIterate_DetermineViperAmuletDropCount);
@@ -575,14 +575,14 @@ int32_t __fastcall OBJECTS_OperateFunction24_TaintedSunAltar(D2ObjOperateFnStrc*
 		pObject->dwDropItemCode = ' piv';
 		for (int32_t i = 0; i < pQuestDataEx->nViperAmuletDropCount; ++i)
 		{
-			D2UnitStrc* pItem = D2GAME_DropItemAtUnit_6FC4FEC0(pOp->pGame, pObject, ITEMQUAL_UNIQUE, &nItemLevel, 0, -1, 0);
+			D2UnitStrc* pItem = D2GAME_DropItemAtUnit_6FC4FEC0(pOp->pGame, pObject, ITEMMODTYPE_UNIQUE, &nItemLevel, 0, -1, 0);
 			if (pItem)
 			{
 				ITEMS_SetItemFlag(pItem, IFLAG_IDENTIFIED, 1);
 				++nAmuletsDropped;
 			}
 		}
-		OBJMODE_DropFromChestTCWithQuality(pOp, ITEMQUAL_MAGIC);
+		OBJMODE_DropFromChestTCWithQuality(pOp, ITEMMODTYPE_MAGIC);
 
 		D2SeedStrc* pSeed = QUESTS_GetGlobalSeed(pOp->pGame);
 
@@ -602,9 +602,9 @@ int32_t __fastcall OBJECTS_OperateFunction24_TaintedSunAltar(D2ObjOperateFnStrc*
 	D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pOp->pObject);
 	pQuestDataEx->pRoom = pRoom;
 	pQuestDataEx->nAltarLevelId = DUNGEON_GetLevelIdFromRoom(pRoom);
-	UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPERATING);
+	UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPERATING);
 
-	pQuestDataEx->nAltarMode = OBJMODE_OPENED;
+	pQuestDataEx->nAltarMode = OBJECT_MODE_OPENED;
 	pQuestDataEx->bAltarInitialized = 1;
 	pQuestDataEx->nAltarGUID = pObject->dwUnitId;
 	pQuestDataEx->bAltarDestroyed = 1;
@@ -628,11 +628,11 @@ int32_t __fastcall OBJECTS_OperateFunction24_TaintedSunAltar(D2ObjOperateFnStrc*
 
 	if (pQuestData->bNotIntro)
 	{
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_REWARDGRANTED))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_REWARDGRANTED))
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_REWARDPENDING);
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_PRIMARYGOALDONE);
-			QUESTRECORD_ClearQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_COMPLETEDNOW);
+			QUESTRECORD_SetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_REWARDPENDING);
+			QUESTRECORD_SetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_PRIMARYGOALDONE);
+			QUESTRECORD_ClearQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_COMPLETEDNOW);
 		}
 
 		SUNIT_IterateUnitsOfType(pOp->pGame, 0, pOp->pObject, ACT2Q3_UnitIterate_SetRewardPending);
@@ -647,7 +647,7 @@ int32_t __fastcall OBJECTS_OperateFunction24_TaintedSunAltar(D2ObjOperateFnStrc*
 	pObject->dwDropItemCode = ' piv';
 	for (int32_t i = 0; i < pQuestDataEx->nViperAmuletDropCount; ++i)
 	{
-		D2UnitStrc* pItem = D2GAME_DropItemAtUnit_6FC4FEC0(pOp->pGame, pObject, ITEMQUAL_UNIQUE, &nItemLevel, 0, -1, 0);
+		D2UnitStrc* pItem = D2GAME_DropItemAtUnit_6FC4FEC0(pOp->pGame, pObject, ITEMMODTYPE_UNIQUE, &nItemLevel, 0, -1, 0);
 		if (pItem)
 		{
 			ITEMS_SetItemFlag(pItem, IFLAG_IDENTIFIED, 1);
@@ -661,7 +661,7 @@ int32_t __fastcall OBJECTS_OperateFunction24_TaintedSunAltar(D2ObjOperateFnStrc*
 		((D2Act2Quest2Strc*)pQuestDataStaff->pQuestDataEx)->nAmulets += nAmuletsDropped;
 	}
 
-	OBJMODE_DropFromChestTCWithQuality(pOp, ITEMQUAL_MAGIC);
+	OBJMODE_DropFromChestTCWithQuality(pOp, ITEMMODTYPE_MAGIC);
 
 	D2SeedStrc* pSeed = QUESTS_GetGlobalSeed(pOp->pGame);
 
@@ -681,9 +681,9 @@ int32_t __fastcall ACT2Q3_UnitIterate_SetCompletionFlag(D2GameStrc* pGame, D2Uni
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_REWARDGRANTED) != 1 && QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_REWARDPENDING) != 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_REWARDGRANTED) != 1 && QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_REWARDPENDING) != 1)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_COMPLETEDNOW);
+		QUESTRECORD_SetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_COMPLETEDNOW);
 		QUESTS_SendLogUpdateEx(pUnit, QUEST_A2Q3_TAINTEDSUN, 0);
 	}
 
@@ -693,7 +693,7 @@ int32_t __fastcall ACT2Q3_UnitIterate_SetCompletionFlag(D2GameStrc* pGame, D2Uni
 //D2Game.0x6FCA2380
 int32_t __fastcall ACT2Q3_UnitIterate_SetPrimaryGoalDoneForPartyMembers(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
-	if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A2Q3, QFLAG_PRIMARYGOALDONE))
+	if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], TAINTED_SUN_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		return 0;
 	}
@@ -734,11 +734,11 @@ int32_t __fastcall ACT2Q3_UnitIterate_SetRewardPending(D2GameStrc* pGame, D2Unit
 
 	if (pRoom && pQuestData
 		&& ((D2Act2Quest3Strc*)pQuestData->pQuestDataEx)->nAltarLevelId == DUNGEON_GetLevelIdFromRoom(pRoom)
-		&& QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_REWARDGRANTED) != 1
-		&& QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_COMPLETEDBEFORE) != 1)
+		&& QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_REWARDGRANTED) != 1
+		&& QUESTRECORD_GetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_COMPLETEDBEFORE) != 1)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_PRIMARYGOALDONE);
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q3, QFLAG_REWARDPENDING);
+		QUESTRECORD_SetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_PRIMARYGOALDONE);
+		QUESTRECORD_SetQuestState(pQuestFlags, TAINTED_SUN_COMPLETE, QFLAG_REWARDPENDING);
 	}
 
 	return 0;
@@ -762,7 +762,7 @@ bool __fastcall ACT2Q3_Timer_StatusCycler(D2GameStrc* pGame, D2QuestDataStrc* pQ
 //D2Game.0x6FCA24D0
 int32_t __fastcall ACT2Q3_UnitIterate_AttachCompletionSound(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
-	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A2Q3, QFLAG_PRIMARYGOALDONE))
+	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], TAINTED_SUN_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		SUNIT_AttachSound(pUnit, 52, pUnit);
 	}
@@ -778,7 +778,7 @@ int32_t __fastcall ACT2Q3_UnitIterate_DetermineViperAmuletDropCount(D2GameStrc* 
 		return 0;
 	}
 
-	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A2Q2, QFLAG_REWARDGRANTED))
+	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], STAFF_OF_MANY_PARTS_COMPLETE, QFLAG_REWARDGRANTED))
 	{
 		return 0;
 	}

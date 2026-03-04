@@ -65,7 +65,7 @@ void __fastcall ACT2Q7_InitQuestData(D2QuestDataStrc* pQuestData)
 	pQuestData->pQuestDataEx = pQuestDataEx;
 	pQuestDataEx->unk0x00 = 0;
 
-	pQuestData->nQuestFilter = QUESTSTATEFLAG_A2Q7;
+	pQuestData->nQuestFilter = GUARD_IN_TOWN_WARNING_COMPLETE;
 	pQuestData->pfStatusFilter = ACT2Q7_StatusFilterCallback;
 	pQuestData->pfActiveFilter = ACT2Q7_ActiveFilterCallback;
 }
@@ -81,12 +81,12 @@ void __fastcall ACT2Q7_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
 	if (pQuestArg->nMessageIndex == 59 || pQuestArg->nMessageIndex == 60)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q7, QFLAG_PRIMARYGOALDONE);
+		QUESTRECORD_SetQuestState(pQuestFlags, GUARD_IN_TOWN_WARNING_COMPLETE, QFLAG_PRIMARYGOALDONE);
 		pQuestData->pfCallback[QUESTEVENT_NPCDEACTIVATE] = ACT2Q7_Callback02_NpcDeactivate;
 	}
 	else
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q7, QFLAG_REWARDGRANTED);
+		QUESTRECORD_SetQuestState(pQuestFlags, GUARD_IN_TOWN_WARNING_COMPLETE, QFLAG_REWARDGRANTED);
 	}
 }
 
@@ -115,11 +115,11 @@ void __fastcall ACT2Q7_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 	}
 
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q7, QFLAG_REWARDGRANTED)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_REWARDGRANTED)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_PRIMARYGOALDONE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_REWARDPENDING)
-		|| QUESTS_GetGlobalState(pQuestArg->pGame, QUESTSTATEFLAG_A2Q1, QFLAG_PRIMARYGOALDONE))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, GUARD_IN_TOWN_WARNING_COMPLETE, QFLAG_REWARDGRANTED)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_REWARDGRANTED)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_PRIMARYGOALDONE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_REWARDPENDING)
+		|| QUESTS_GetGlobalState(pQuestArg->pGame, RADAMENTS_LAIR_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, MONSTER_ACT2GUARD4, (uint32_t)SEED_RollRandomNumber(&pQuestArg->pPlayer->pSeed) % 3 + 2);
 		return;
@@ -127,7 +127,7 @@ void __fastcall ACT2Q7_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 
 	D2QuestDataStrc* pQuestData8 = QUESTS_GetQuestData(pQuestData->pGame, 8);
 	
-	if (pQuestData8 && !pQuestData8->bNotIntro || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q7, QFLAG_PRIMARYGOALDONE))
+	if (pQuestData8 && !pQuestData8->bNotIntro || QUESTRECORD_GetQuestState(pQuestFlags, GUARD_IN_TOWN_WARNING_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, MONSTER_ACT2GUARD4, (uint32_t)SEED_RollRandomNumber(&pQuestArg->pPlayer->pSeed) % 3 + 2);
 	}
@@ -151,12 +151,12 @@ bool __fastcall ACT2Q7_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNp
 	}
 
 	D2BitBufferStrc* pFlags = UNITS_GetPlayerData(pPlayer)->pQuestData[pQuest->pGame->nDifficulty];
-	if (!QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A2Q7, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A2Q7, QFLAG_PRIMARYGOALDONE))
+	if (!QUESTRECORD_GetQuestState(pFlags, GUARD_IN_TOWN_WARNING_COMPLETE, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pFlags, GUARD_IN_TOWN_WARNING_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		return true;
 	}
 
-	if (QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A2Q1, QFLAG_PRIMARYGOALDONE) == 1 && !QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A2Q7, QFLAG_REWARDGRANTED))
+	if (QUESTRECORD_GetQuestState(pFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_PRIMARYGOALDONE) == 1 && !QUESTRECORD_GetQuestState(pFlags, GUARD_IN_TOWN_WARNING_COMPLETE, QFLAG_REWARDGRANTED))
 	{
 		return true;
 	}

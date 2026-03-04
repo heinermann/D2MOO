@@ -93,50 +93,50 @@ uint8_t byte_6FD31270;
 
 constexpr D2QuestInitTableStrc gpQuestInitTable[] =
 {
-	{ ACT1Q0_InitQuestData, ACT_I,{ 0,0,0 }, 100, 1,{ 0,0,0 }, QUEST_A1Q0_WARRIVGOSSIP, QUESTSTATEFLAG_A1Q0 },
-	{ ACT1Q1_InitQuestData, ACT_I,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A1Q1_DENOFEVIL, QUESTSTATEFLAG_A1Q1 },
-	{ ACT1Q2_InitQuestData, ACT_I,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A1Q2_BLOODRAVEN, QUESTSTATEFLAG_A1Q2 },
-	{ ACT1Q3_InitQuestData, ACT_I,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A1Q3_MALUS, QUESTSTATEFLAG_A1Q3 },
-	{ ACT1Q4_InitQuestData, ACT_I,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A1Q4_CAIN, QUESTSTATEFLAG_A1Q4 },
-	{ ACT1Q5_InitQuestData, ACT_I,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A1Q5_COUNTESS, QUESTSTATEFLAG_A1Q5 },
-	{ ACT1Q6_InitQuestData, ACT_I,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A1Q6_ANDARIEL, QUESTSTATEFLAG_A1Q6 },
+	{ ACT1Q0_InitQuestData, ACT_I,{ 0,0,0 }, 100, 1,{ 0,0,0 }, QUEST_A1Q0_WARRIVGOSSIP, ACT1_PROLOGUE_SEEN },
+	{ ACT1Q1_InitQuestData, ACT_I,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A1Q1_DENOFEVIL, DEN_OF_EVIL_COMPLETE },
+	{ ACT1Q2_InitQuestData, ACT_I,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A1Q2_BLOODRAVEN, SISTERS_BURIAL_GROUNDS_COMPLETE },
+	{ ACT1Q3_InitQuestData, ACT_I,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A1Q3_MALUS, TOOLS_OF_THE_TRADE_COMPLETE },
+	{ ACT1Q4_InitQuestData, ACT_I,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A1Q4_CAIN, CAIRN_STONES_COMPLETE },
+	{ ACT1Q5_InitQuestData, ACT_I,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A1Q5_COUNTESS, FORGOTTEN_TOWER_COMPLETE },
+	{ ACT1Q6_InitQuestData, ACT_I,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A1Q6_ANDARIEL, SISTERS_TO_THE_SLAUGHTER_COMPLETE },
 
-	{ ACT2Q0_InitQuestData, ACT_II,{ 0,0,0 }, 100, 1,{ 0,0,0 }, QUEST_A2Q0_JERHYNGOSSIP, QUESTSTATEFLAG_A2Q0 },
-	{ ACT2Q1_InitQuestData, ACT_II,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A2Q1_RADAMENT, QUESTSTATEFLAG_A2Q1 },
-	{ ACT2Q2_InitQuestData, ACT_II,{ 0,0,0 }, 100, 1,{ 0,0,0 }, QUEST_A2Q2_HORADRICSTAFF, QUESTSTATEFLAG_A2Q2 },
-	{ ACT2Q3_InitQuestData, ACT_II,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A2Q3_TAINTEDSUN, QUESTSTATEFLAG_A2Q3 },
-	{ ACT2Q4_InitQuestData, ACT_II,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A2Q4_HORAZONTOME, QUESTSTATEFLAG_A2Q4 },
-	{ ACT2Q5_InitQuestData, ACT_II,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A2Q5_SUMMONER, QUESTSTATEFLAG_A2Q5 },
-	{ ACT2Q6_InitQuestData, ACT_II,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A2Q6_DURIEL, QUESTSTATEFLAG_A2Q6 },
+	{ ACT2Q0_InitQuestData, ACT_II,{ 0,0,0 }, 100, 1,{ 0,0,0 }, QUEST_A2Q0_JERHYNGOSSIP, ACT2_PROLOGUE_SEEN },
+	{ ACT2Q1_InitQuestData, ACT_II,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A2Q1_RADAMENT, RADAMENTS_LAIR_COMPLETE },
+	{ ACT2Q2_InitQuestData, ACT_II,{ 0,0,0 }, 100, 1,{ 0,0,0 }, QUEST_A2Q2_HORADRICSTAFF, STAFF_OF_MANY_PARTS_COMPLETE },
+	{ ACT2Q3_InitQuestData, ACT_II,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A2Q3_TAINTEDSUN, TAINTED_SUN_COMPLETE },
+	{ ACT2Q4_InitQuestData, ACT_II,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A2Q4_HORAZONTOME, ARCANE_SANCTUARY_COMPLETE },
+	{ ACT2Q5_InitQuestData, ACT_II,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A2Q5_SUMMONER, SUMMONER_COMPLETE },
+	{ ACT2Q6_InitQuestData, ACT_II,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A2Q6_DURIEL, SEVEN_TOMBS_COMPLETE },
 
-	{ ACT2Q7_InitQuestData, ACT_II,{ 0,0,0 }, 100, 1,{ 0,0,0 }, QUEST_A2Q7_UNUSED_GUARDGOSSIP, QUESTSTATEFLAG_A2Q7 },
-	{ ACT2Q8_InitQuestData, ACT_II,{ 0,0,0 }, 100, 1,{ 0,0,0 }, QUEST_A2Q8_UNUSED_GUARDGOSSIP, QUESTSTATEFLAG_A2Q8 },
+	{ ACT2Q7_InitQuestData, ACT_II,{ 0,0,0 }, 100, 1,{ 0,0,0 }, QUEST_A2Q7_UNUSED_GUARDGOSSIP, GUARD_IN_TOWN_WARNING_COMPLETE },
+	{ ACT2Q8_InitQuestData, ACT_II,{ 0,0,0 }, 100, 1,{ 0,0,0 }, QUEST_A2Q8_UNUSED_GUARDGOSSIP, GUARD_IN_DESERT_WARNING_COMPLETE },
 
-	{ ACT3Q0_InitQuestData, ACT_III,{ 0,0,0 }, 100, 1,{ 0,0,0 }, QUEST_A3Q0_HRATLIGOSSIP, QUESTSTATEFLAG_A3Q0 },
-	{ ACT3Q1_InitQuestData, ACT_III,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A3Q1_LAMESENTOME, QUESTSTATEFLAG_A3Q1 },
-	{ ACT3Q2_InitQuestData, ACT_III,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A3Q2_KHALIMFLAIL, QUESTSTATEFLAG_A3Q2 },
-	{ ACT3Q3_InitQuestData, ACT_III,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A3Q3_GIDBINN, QUESTSTATEFLAG_A3Q3 },
-	{ ACT3Q4_InitQuestData, ACT_III,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A3Q4_GOLDENBIRD, QUESTSTATEFLAG_A3Q4 },
-	{ ACT3Q5_InitQuestData, ACT_III,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A3Q5_TRAVINCAL, QUESTSTATEFLAG_A3Q5 },
-	{ ACT3Q6_InitQuestData, ACT_III,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A3Q6_MEPHISTO, QUESTSTATEFLAG_A3Q6 },
+	{ ACT3Q0_InitQuestData, ACT_III,{ 0,0,0 }, 100, 1,{ 0,0,0 }, QUEST_A3Q0_HRATLIGOSSIP, ACT3_PROLOGUE_SEEN },
+	{ ACT3Q1_InitQuestData, ACT_III,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A3Q1_LAMESENTOME, LAM_ESENS_TOME_COMPLETE },
+	{ ACT3Q2_InitQuestData, ACT_III,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A3Q2_KHALIMFLAIL, KHALIMS_FLAIL_COMPLETE },
+	{ ACT3Q3_InitQuestData, ACT_III,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A3Q3_GIDBINN, BLADE_OF_THE_OLD_RELIGION_COMPLETE },
+	{ ACT3Q4_InitQuestData, ACT_III,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A3Q4_GOLDENBIRD, THE_GOLDEN_BIRD_COMPLETE },
+	{ ACT3Q5_InitQuestData, ACT_III,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A3Q5_TRAVINCAL, THE_BLACKENED_TEMPLE_COMPLETE },
+	{ ACT3Q6_InitQuestData, ACT_III,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A3Q6_MEPHISTO, THE_GUARD_COMPLETE },
 
-	{ ACT3Q7_InitQuestData, ACT_III,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A3Q7_DARKWANDERER, QUESTSTATEFLAG_A3Q7 },
+	{ ACT3Q7_InitQuestData, ACT_III,{ 0,0,0 }, 100, 0,{ 0,0,0 }, QUEST_A3Q7_DARKWANDERER, DARK_WANDERER_SEEN },
 
-	{ ACT4Q0_InitQuestData, ACT_IV,{ 0,0,0 }, 100, 1,{ 0,0,0 }, QUEST_A4Q0_TYRAELGOSSIP, QUESTSTATEFLAG_A4Q0 },
-	{ ACT4Q1_InitQuestData, ACT_IV,{ 0,0,0 }, 0x0, 0,{ 0,0,0 }, QUEST_A4Q1_IZUAL, QUESTSTATEFLAG_A4Q1 },
-	{ ACT4Q2_InitQuestData, ACT_IV,{ 0,0,0 }, 0x0, 0,{ 0,0,0 }, QUEST_A4Q2_DIABLO, QUESTSTATEFLAG_A4Q2 },
-	{ ACT4Q3_InitQuestData, ACT_IV,{ 0,0,0 }, 0x0, 0,{ 0,0,0 }, QUEST_A4Q3_HELLFORGE, QUESTSTATEFLAG_A4Q3 },
+	{ ACT4Q0_InitQuestData, ACT_IV,{ 0,0,0 }, 100, 1,{ 0,0,0 }, QUEST_A4Q0_TYRAELGOSSIP, ACT4_PROLOGUE_SEEN },
+	{ ACT4Q1_InitQuestData, ACT_IV,{ 0,0,0 }, 0x0, 0,{ 0,0,0 }, QUEST_A4Q1_IZUAL, THE_FALLEN_ANGEL_COMPLETE },
+	{ ACT4Q2_InitQuestData, ACT_IV,{ 0,0,0 }, 0x0, 0,{ 0,0,0 }, QUEST_A4Q2_DIABLO, TERRORS_END_COMPLETE },
+	{ ACT4Q3_InitQuestData, ACT_IV,{ 0,0,0 }, 0x0, 0,{ 0,0,0 }, QUEST_A4Q3_HELLFORGE, SOUL_STONE_COMPLETE },
 
-	{ ACT1Q7_InitQuestData, ACT_I,{ 0,0,0 }, 100, 1,{ 0,0,0 }, QUEST_A1Q1EX_NAVI, QUESTSTATEFLAG_A1Q7 },
+	{ ACT1Q7_InitQuestData, ACT_I,{ 0,0,0 }, 100, 1,{ 0,0,0 }, QUEST_A1Q1EX_NAVI, ROGUE_WARNING_COMPLETE },
 
-	{ ACT4Q4_InitQuestData, ACT_IV,{ 0,0,0 }, 100, 1,{ 0,0,0 }, QUEST_A4Q4_MALACHAI, QUESTSTATEFLAG_A4Q4 },
+	{ ACT4Q4_InitQuestData, ACT_IV,{ 0,0,0 }, 100, 1,{ 0,0,0 }, QUEST_A4Q4_MALACHAI, ANGEL_WARNING_COMPLETE },
 
-	{ ACT5Q1_InitQuestData, ACT_V,{ 0,0,0 }, 0x0, 0,{ 0,0,0 }, QUEST_A5Q1_SHENK, QUESTSTATEFLAG_A5Q1 },
-	{ ACT5Q2_InitQuestData, ACT_V,{ 0,0,0 }, 0x0, 0,{ 0,0,0 }, QUEST_A5Q2_RESCUESOLDIERS, QUESTSTATEFLAG_A5Q2 },
-	{ ACT5Q3_InitQuestData, ACT_V,{ 0,0,0 }, 0x0, 0,{ 0,0,0 }, QUEST_A5Q3_PRISONOFICE, QUESTSTATEFLAG_A5Q3 },
-	{ ACT5Q4_InitQuestData, ACT_V,{ 0,0,0 }, 0x0, 0,{ 0,0,0 }, QUEST_A5Q4_NIHLATHAK, QUESTSTATEFLAG_A5Q4 },
-	{ ACT5Q5_InitQuestData, ACT_V,{ 0,0,0 }, 0x0, 0,{ 0,0,0 }, QUEST_A5Q5_ANCIENTS, QUESTSTATEFLAG_A5Q5 },
-	{ ACT5Q6_InitQuestData, ACT_V,{ 0,0,0 }, 0x0, 0,{ 0,0,0 }, QUEST_A5Q6_BAAL, QUESTSTATEFLAG_A5Q6 },
+	{ ACT5Q1_InitQuestData, ACT_V,{ 0,0,0 }, 0x0, 0,{ 0,0,0 }, QUEST_A5Q1_SHENK, STOP_THE_SIEGE_COMPLETE },
+	{ ACT5Q2_InitQuestData, ACT_V,{ 0,0,0 }, 0x0, 0,{ 0,0,0 }, QUEST_A5Q2_RESCUESOLDIERS, RESCUE_WUSSIES_COMPLETE },
+	{ ACT5Q3_InitQuestData, ACT_V,{ 0,0,0 }, 0x0, 0,{ 0,0,0 }, QUEST_A5Q3_PRISONOFICE, FREE_DREHYA_COMPLETE },
+	{ ACT5Q4_InitQuestData, ACT_V,{ 0,0,0 }, 0x0, 0,{ 0,0,0 }, QUEST_A5Q4_NIHLATHAK, NIHLATHAKS_SECRET_COMPLETE },
+	{ ACT5Q5_InitQuestData, ACT_V,{ 0,0,0 }, 0x0, 0,{ 0,0,0 }, QUEST_A5Q5_ANCIENTS, BATTLE_OF_THE_ANCIENTS_COMPLETE },
+	{ ACT5Q6_InitQuestData, ACT_V,{ 0,0,0 }, 0x0, 0,{ 0,0,0 }, QUEST_A5Q6_BAAL, DEFEAT_BAAL_COMPLETE },
 };
 
 constexpr D2QuestIntroTableStrc gpQuestIntroTable[] =
@@ -834,7 +834,7 @@ void __fastcall QUESTS_RefreshStatus(D2QuestDataStrc* pQuest, uint8_t* pQuestLis
 		return;
 	}
 
-	D2_ASSERT(pQuest->nQuestFilter < MAX_QUEST_STATUS);
+	D2_ASSERT(pQuest->nQuestFilter < NUM_QUESTS);
 
 	*pQuestList = pQuest->fLastState;
 }
@@ -857,7 +857,7 @@ void __fastcall QUESTS_StatusCallback(D2GameStrc* pGame, D2UnitStrc* pUnit)
 
 	for (D2QuestDataStrc* pQuest = pGame->pQuestControl->pLastQuest; pQuest; pQuest = pQuest->pPrev)
 	{
-		D2_ASSERT(pQuest->nQuestNo < MAX_QUEST_STATUS);
+		D2_ASSERT(pQuest->nQuestNo < NUM_QUESTS);
 
 		if (pQuest->fLastState)
 		{
@@ -880,7 +880,7 @@ void __fastcall QUESTS_StatusCallback(D2GameStrc* pGame, D2UnitStrc* pUnit)
 
 	bool bSendPacket0x50 = false;
 	D2GSPacketSrv50 packet50 = {};
-	if (packet52.pQuestList[QUESTSTATEFLAG_A1Q1] && pGame->pQuestControl)
+	if (packet52.pQuestList[DEN_OF_EVIL_COMPLETE] && pGame->pQuestControl)
 	{
 		D2QuestDataStrc* pQuestData1 = pGame->pQuestControl->pLastQuest;
 		while (pQuestData1 && pQuestData1->nQuestNo != 1)
@@ -895,7 +895,7 @@ void __fastcall QUESTS_StatusCallback(D2GameStrc* pGame, D2UnitStrc* pUnit)
 		}
 	}
 
-	if (packet52.pQuestList[QUESTSTATEFLAG_A5Q2] && pGame->pQuestControl)
+	if (packet52.pQuestList[RESCUE_WUSSIES_COMPLETE] && pGame->pQuestControl)
 	{
 		D2QuestDataStrc* pQuestData32 = pGame->pQuestControl->pLastQuest;
 		while (pQuestData32 && pQuestData32->nQuestNo != QUEST_A5Q2_RESCUESOLDIERS)
@@ -909,7 +909,7 @@ void __fastcall QUESTS_StatusCallback(D2GameStrc* pGame, D2UnitStrc* pUnit)
 			packet50.QuestsStatusPayload.nBarbsToBeRescued = ACT5Q2_GetBarbsToBeRescued(pQuestData32);
 		}
 	}
-	if ((QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_REWARDGRANTED) || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q4, QFLAG_PRIMARYGOALDONE)) && pGame->pAct[ACT_II])
+	if ((QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_REWARDGRANTED) || QUESTRECORD_GetQuestState(pQuestFlags, ARCANE_SANCTUARY_COMPLETE, QFLAG_PRIMARYGOALDONE)) && pGame->pAct[ACT_II])
 	{
 		bSendPacket0x50 = true;
 		packet50.QuestsStatusPayload.nStaffTombLevelOffset = DUNGEON_GetHoradricStaffTombLevelId(pGame->pAct[1]) - LEVEL_TALRASHASTOMB1;
@@ -1504,9 +1504,9 @@ void __fastcall OBJECTS_InitFunction20_TaintedAltar(D2ObjInitFnStrc* pOp)
 		}
 	}
 
-	if (!pOp->pObject || pOp->pObject->dwAnimMode != OBJMODE_OPENED)
+	if (!pOp->pObject || pOp->pObject->dwAnimMode != OBJECT_MODE_OPENED)
 	{
-		UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+		UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
 	}
 }
 
@@ -1530,16 +1530,16 @@ void __fastcall OBJECTS_InitFunction15_MalusStand(D2ObjInitFnStrc* pOp)
 			pQuestDataEx->nMalusGUID = nObjectId;
 			if (!pQuestData->bNotIntro)
 			{
-				pQuestDataEx->nMalusObjectMode = OBJMODE_OPENED;
+				pQuestDataEx->nMalusObjectMode = OBJECT_MODE_OPENED;
 			}
 			UNITS_ChangeAnimMode(pOp->pObject, pQuestDataEx->nMalusObjectMode);
 			return;
 		}
 	}
 
-	if (!pOp->pObject || pOp->pObject->dwAnimMode != OBJMODE_OPENED)
+	if (!pOp->pObject || pOp->pObject->dwAnimMode != OBJECT_MODE_OPENED)
 	{
-		UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+		UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
 	}
 }
 
@@ -1569,9 +1569,9 @@ void __fastcall OBJECTS_InitFunction07_CainGibbet(D2ObjInitFnStrc* pOp)
 		}
 	}
 
-	if (!pOp->pObject || pOp->pObject->dwAnimMode != OBJMODE_OPENED)
+	if (!pOp->pObject || pOp->pObject->dwAnimMode != OBJECT_MODE_OPENED)
 	{
-		UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+		UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
 	}
 }
 
@@ -1689,9 +1689,9 @@ void __fastcall QUESTS_ObjectEvents(D2GameStrc* pGame, D2UnitStrc* pUnit)
 				if (pFoundUnit)
 				{
 					UNITS_ChangeAnimMode(pFoundUnit, pAct3Quest2->nSewerStairsObjectMode);
-					if (pAct3Quest2->nSewerStairsObjectMode != OBJMODE_OPENED)
+					if (pAct3Quest2->nSewerStairsObjectMode != OBJECT_MODE_OPENED)
 					{
-						pAct3Quest2->nSewerStairsObjectMode = OBJMODE_OPENED;
+						pAct3Quest2->nSewerStairsObjectMode = OBJECT_MODE_OPENED;
 						D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pFoundUnit->dwClassId);
 						if (pObjectsTxtRecord)
 						{
@@ -1701,7 +1701,7 @@ void __fastcall QUESTS_ObjectEvents(D2GameStrc* pGame, D2UnitStrc* pUnit)
 				}
 				else
 				{
-					pAct3Quest2->nSewerStairsObjectMode = OBJMODE_OPENED;
+					pAct3Quest2->nSewerStairsObjectMode = OBJECT_MODE_OPENED;
 				}
 			}
 		}
@@ -1721,7 +1721,7 @@ void __fastcall QUESTS_ObjectEvents(D2GameStrc* pGame, D2UnitStrc* pUnit)
 			}
 
 			int32_t nItemLevel = 0;
-			if (pAct1Quest4->nGoldPilesToDropFromWirtsBody && D2GAME_DropItemAtUnit_6FC4FEC0(pQuestData->pGame, pUnit, ITEMQUAL_NORMAL, &nItemLevel, 0, -1, 0))
+			if (pAct1Quest4->nGoldPilesToDropFromWirtsBody && D2GAME_DropItemAtUnit_6FC4FEC0(pQuestData->pGame, pUnit, ITEMMODTYPE_NORMAL, &nItemLevel, 0, -1, 0))
 			{
 				--pAct1Quest4->nGoldPilesToDropFromWirtsBody;
 				if (pAct1Quest4->nGoldPilesToDropFromWirtsBody > 0)
@@ -1773,9 +1773,9 @@ void __fastcall QUESTS_ObjectEvents(D2GameStrc* pGame, D2UnitStrc* pUnit)
 	{
 		if (pRoom)
 		{
-			if (pUnit && pUnit->dwAnimMode == OBJMODE_OPERATING)
+			if (pUnit && pUnit->dwAnimMode == OBJECT_MODE_OPERATING)
 			{
-				UNITS_ChangeAnimMode(pUnit, OBJMODE_OPENED);
+				UNITS_ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
 			}
 
 			const int32_t nLevelId = DUNGEON_GetLevelIdFromRoom(pRoom);
@@ -1806,13 +1806,13 @@ void __fastcall QUESTS_ObjectEvents(D2GameStrc* pGame, D2UnitStrc* pUnit)
 		{
 			D2Act3Quest6Strc* pAct3Quest6 = (D2Act3Quest6Strc*)pQuestData->pQuestDataEx;
 
-			if (pAct3Quest6->nHellGatePortalObjectMode == OBJMODE_OPENED)
+			if (pAct3Quest6->nHellGatePortalObjectMode == OBJECT_MODE_OPENED)
 			{
-				int32_t nAnimMode = OBJMODE_NEUTRAL;
+				int32_t nAnimMode = OBJECT_MODE_NEUTRAL;
 				if (pUnit)
 				{
 					nAnimMode = pUnit->dwAnimMode;
-					if (nAnimMode == OBJMODE_OPENED)
+					if (nAnimMode == OBJECT_MODE_OPENED)
 					{
 						return;
 					}
@@ -1831,15 +1831,15 @@ void __fastcall QUESTS_ObjectEvents(D2GameStrc* pGame, D2UnitStrc* pUnit)
 						}
 					}
 
-					if (nAnimMode == OBJMODE_NEUTRAL)
+					if (nAnimMode == OBJECT_MODE_NEUTRAL)
 					{
-						pAct3Quest6->nMephistoBridgeObjectMode = OBJMODE_OPENED;
-						UNITS_ChangeAnimMode(pUnit, OBJMODE_OPERATING);
+						pAct3Quest6->nMephistoBridgeObjectMode = OBJECT_MODE_OPENED;
+						UNITS_ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
 					}
-					else if (nAnimMode == OBJMODE_OPERATING)
+					else if (nAnimMode == OBJECT_MODE_OPERATING)
 					{
-						pAct3Quest6->nMephistoBridgeObjectMode = OBJMODE_OPENED;
-						UNITS_ChangeAnimMode(pUnit, OBJMODE_OPENED);
+						pAct3Quest6->nMephistoBridgeObjectMode = OBJECT_MODE_OPENED;
+						UNITS_ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
 						UNITS_FreeCollisionPath(pUnit);
 					}
 				}
@@ -1873,7 +1873,7 @@ void __fastcall OBJECTS_InitFunction23_LamEsenTomeStand(D2ObjInitFnStrc* pOp)
 	}
 	else
 	{
-		UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+		UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
 	}
 }
 
@@ -2096,10 +2096,10 @@ void __fastcall QUESTS_ActChange_HirelingChangeAct(D2GameStrc* pGame, D2UnitStrc
 
 	if (pVendor->dwClassId == MONSTER_WARRIV1)
 	{
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1COMPLETED, QFLAG_REWARDGRANTED))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, ACT1_TRAVERSED, QFLAG_REWARDGRANTED))
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A1COMPLETED, QFLAG_REWARDGRANTED);
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A1COMPLETED, QFLAG_PRIMARYGOALDONE);
+			QUESTRECORD_SetQuestState(pQuestFlags, ACT1_TRAVERSED, QFLAG_REWARDGRANTED);
+			QUESTRECORD_SetQuestState(pQuestFlags, ACT1_TRAVERSED, QFLAG_PRIMARYGOALDONE);
 
 			D2GAME_SendPacket0x28_6FC3F2F0(pClient, 0x28u, 6u, 0, pQuestFlags, 0);
 
@@ -2112,7 +2112,7 @@ void __fastcall QUESTS_ActChange_HirelingChangeAct(D2GameStrc* pGame, D2UnitStrc
 			QUESTS_SetIntroFlags(pGame, pUnit, gpAct1_NPCIds, std::size(gpAct1_NPCIds));
 		}
 
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q6, QFLAG_PRIMARYGOALDONE) == 1 && QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q6, QFLAG_REWARDGRANTED) == 1)
+		if (QUESTRECORD_GetQuestState(pQuestFlags, SISTERS_TO_THE_SLAUGHTER_COMPLETE, QFLAG_PRIMARYGOALDONE) == 1 && QUESTRECORD_GetQuestState(pQuestFlags, SISTERS_TO_THE_SLAUGHTER_COMPLETE, QFLAG_REWARDGRANTED) == 1)
 		{
 			D2QuestDataStrc* pQuestData = QUESTS_GetQuestData(pGame, QUEST_A1Q6_ANDARIEL);
 			if (pQuestData && pQuestData->bNotIntro)
@@ -2140,12 +2140,12 @@ void __fastcall QUESTS_ActChange_HirelingChangeAct(D2GameStrc* pGame, D2UnitStrc
 	}
 	else if (pVendor->dwClassId == MONSTER_MESHIF1)
 	{
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2COMPLETED, QFLAG_REWARDGRANTED))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, ACT2_TRAVERSED, QFLAG_REWARDGRANTED))
 		{
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q2, QFLAG_REWARDGRANTED))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, STAFF_OF_MANY_PARTS_COMPLETE, QFLAG_REWARDGRANTED))
 			{
-				QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q2, QFLAG_REWARDGRANTED);
-				QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q2, QFLAG_PRIMARYGOALDONE);
+				QUESTRECORD_SetQuestState(pQuestFlags, STAFF_OF_MANY_PARTS_COMPLETE, QFLAG_REWARDGRANTED);
+				QUESTRECORD_SetQuestState(pQuestFlags, STAFF_OF_MANY_PARTS_COMPLETE, QFLAG_PRIMARYGOALDONE);
 
 				D2UnitStrc* pItem = ITEMS_FindQuestItem(pGame, pUnit, ' fsm');
 				if (pItem)
@@ -2160,8 +2160,8 @@ void __fastcall QUESTS_ActChange_HirelingChangeAct(D2GameStrc* pGame, D2UnitStrc
 				}
 			}
 
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2COMPLETED, QFLAG_REWARDGRANTED);
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A2COMPLETED, QFLAG_PRIMARYGOALDONE);
+			QUESTRECORD_SetQuestState(pQuestFlags, ACT2_TRAVERSED, QFLAG_REWARDGRANTED);
+			QUESTRECORD_SetQuestState(pQuestFlags, ACT2_TRAVERSED, QFLAG_PRIMARYGOALDONE);
 
 			QUESTS_SetIntroFlags(pGame, pUnit, gpAct2_NPCIds, std::size(gpAct2_NPCIds));
 
@@ -2176,10 +2176,10 @@ void __fastcall QUESTS_ActChange_HirelingChangeAct(D2GameStrc* pGame, D2UnitStrc
 	}
 	else if (pVendor->dwClassId == MONSTER_TYRAEL2)
 	{
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A4COMPLETED, QFLAG_REWARDGRANTED) && pGame->bExpansion)
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, ACT4_TRAVERSED, QFLAG_REWARDGRANTED) && pGame->bExpansion)
 		{
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A4COMPLETED, QFLAG_REWARDGRANTED);
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A4COMPLETED, QFLAG_PRIMARYGOALDONE);
+			QUESTRECORD_SetQuestState(pQuestFlags, ACT4_TRAVERSED, QFLAG_REWARDGRANTED);
+			QUESTRECORD_SetQuestState(pQuestFlags, ACT4_TRAVERSED, QFLAG_PRIMARYGOALDONE);
 
 			QUESTS_SetIntroFlags(pGame, pUnit, gpAct2_NPCIds, std::size(gpAct2_NPCIds)); // TODO: Act2??
 
@@ -2238,14 +2238,14 @@ void __fastcall QUESTS_HellPortalActChange(D2GameStrc* pGame, D2UnitStrc* pPlaye
 
 	if (nLevel == LEVEL_DURANCEOFHATELEV3)
 	{
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3COMPLETED, QFLAG_REWARDGRANTED))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, ACT3_TRAVERSED, QFLAG_REWARDGRANTED))
 		{
 			D2ClientStrc* pClient = SUNIT_GetClientFromPlayer(pPlayer, __FILE__, __LINE__);
 
-			if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q2, QFLAG_REWARDGRANTED))
+			if (!QUESTRECORD_GetQuestState(pQuestFlags, KHALIMS_FLAIL_COMPLETE, QFLAG_REWARDGRANTED))
 			{
-				QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q2, QFLAG_REWARDGRANTED);
-				QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q2, QFLAG_PRIMARYGOALDONE);
+				QUESTRECORD_SetQuestState(pQuestFlags, KHALIMS_FLAIL_COMPLETE, QFLAG_REWARDGRANTED);
+				QUESTRECORD_SetQuestState(pQuestFlags, KHALIMS_FLAIL_COMPLETE, QFLAG_PRIMARYGOALDONE);
 
 				D2UnitStrc* pItem = ITEMS_FindQuestItem(pGame, pPlayer, ' yeq');
 				if (pItem)
@@ -2278,8 +2278,8 @@ void __fastcall QUESTS_HellPortalActChange(D2GameStrc* pGame, D2UnitStrc* pPlaye
 				}
 			}
 
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3COMPLETED, QFLAG_REWARDGRANTED);
-			QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A3COMPLETED, QFLAG_PRIMARYGOALDONE);
+			QUESTRECORD_SetQuestState(pQuestFlags, ACT3_TRAVERSED, QFLAG_REWARDGRANTED);
+			QUESTRECORD_SetQuestState(pQuestFlags, ACT3_TRAVERSED, QFLAG_PRIMARYGOALDONE);
 			QUESTS_SetIntroFlags(pGame, pPlayer, gpAct3_NPCIds, std::size(gpAct3_NPCIds));
 
 			if (pPlayerData->bBusy != 1)
@@ -2295,15 +2295,15 @@ void __fastcall QUESTS_HellPortalActChange(D2GameStrc* pGame, D2UnitStrc* pPlaye
 		if (pQuestData)
 		{
 			D2Act3Quest6Strc* pQuestDataEx = (D2Act3Quest6Strc*)pQuestData->pQuestDataEx;
-			pQuestDataEx->nHellGatePortalObjectMode = OBJMODE_OPENED;
-			pQuestDataEx->nMephistoBridgeObjectMode = OBJMODE_OPENED;
+			pQuestDataEx->nHellGatePortalObjectMode = OBJECT_MODE_OPENED;
+			pQuestDataEx->nMephistoBridgeObjectMode = OBJECT_MODE_OPENED;
 
 			if (pQuestDataEx->bHellGatePortalInitialized)
 			{
 				D2UnitStrc* pHellGatePortal = SUNIT_GetServerUnit(pGame, UNIT_OBJECT, pQuestDataEx->nHellGatePortalGUID);
 				if (pHellGatePortal)
 				{
-					UNITS_ChangeAnimMode(pHellGatePortal, OBJMODE_OPERATING);
+					UNITS_ChangeAnimMode(pHellGatePortal, OBJECT_MODE_OPERATING);
 				}
 			}
 
@@ -2312,7 +2312,7 @@ void __fastcall QUESTS_HellPortalActChange(D2GameStrc* pGame, D2UnitStrc* pPlaye
 				D2UnitStrc* pMephistoBridge = SUNIT_GetServerUnit(pGame, UNIT_OBJECT, pQuestDataEx->nMephistoBridgeGUID);
 				if (pMephistoBridge)
 				{
-					UNITS_ChangeAnimMode(pMephistoBridge, OBJMODE_OPENED);
+					UNITS_ChangeAnimMode(pMephistoBridge, OBJECT_MODE_OPENED);
 				}
 			}
 		}
@@ -2626,7 +2626,7 @@ int32_t __fastcall QUESTS_PortalCheck(D2GameStrc* pGame, D2CoordStrc* pCoord, in
 int32_t __fastcall QUESTS_SetObjectSelection(D2ObjOperateFnStrc* pOp)
 {
 	D2UnitStrc* pObject = pOp->pObject;
-	if (pObject && pObject->dwAnimMode != OBJMODE_NEUTRAL)
+	if (pObject && pObject->dwAnimMode != OBJECT_MODE_NEUTRAL)
 	{
 		return 0;
 	}
@@ -2637,11 +2637,11 @@ int32_t __fastcall QUESTS_SetObjectSelection(D2ObjOperateFnStrc* pOp)
 	D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pOp->nObjectIdx);
 	if (!pObjectsTxtRecord->nMode[1])
 	{
-		UNITS_ChangeAnimMode(pObject, OBJMODE_OPENED);
+		UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPENED);
 	}
 	else
 	{
-		UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+		UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
 		EVENT_SetEvent(pOp->pGame, pOp->pObject, EVENTTYPE_ENDANIM, pOp->pGame->dwGameFrame + (pObjectsTxtRecord->dwFrameCnt[1] >> 8), 0, 0);
 	}
 

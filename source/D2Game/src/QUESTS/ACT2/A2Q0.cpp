@@ -45,7 +45,7 @@ void __fastcall ACT2Q0_InitQuestData(D2QuestDataStrc* pQuestData)
 	pQuestData->pfCallback[QUESTEVENT_PLAYERSTARTEDGAME] = ACT2Q0_Callback13_PlayerStartedGame;
 	pQuestData->pNPCMessages = gpAct2Q0NpcMessages;
 	pQuestData->bActive = 1;
-	pQuestData->nQuestFilter = QUESTSTATEFLAG_A2Q0;
+	pQuestData->nQuestFilter = ACT2_PROLOGUE_SEEN;
 	pQuestData->pfStatusFilter = ACT2Q0_StatusFilterCallback;
 	pQuestData->pfActiveFilter = ACT2Q0_ActiveFilterCallback;
 
@@ -62,8 +62,8 @@ void __fastcall ACT2Q0_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 	{
 		if (pQuestArg->nMessageIndex == 253)
 		{
-			QUESTRECORD_SetQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], QUESTSTATEFLAG_A2Q0, QFLAG_REWARDGRANTED);
-			QUESTS_SetGlobalState(pQuestArg->pGame, QUESTSTATEFLAG_A2Q0, QFLAG_PRIMARYGOALDONE);
+			QUESTRECORD_SetQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], ACT2_PROLOGUE_SEEN, QFLAG_REWARDGRANTED);
+			QUESTS_SetGlobalState(pQuestArg->pGame, ACT2_PROLOGUE_SEEN, QFLAG_PRIMARYGOALDONE);
 		}
 	}
 	else if (pQuestArg->nNPCNo == MONSTER_CAIN2)
@@ -95,7 +95,7 @@ void __fastcall ACT2Q0_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
 	if (nNpcId == MONSTER_JERHYN)
 	{
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q0, QFLAG_REWARDGRANTED))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, ACT2_PROLOGUE_SEEN, QFLAG_REWARDGRANTED))
 		{
 			QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, MONSTER_JERHYN, 0);
 		}
@@ -103,7 +103,7 @@ void __fastcall ACT2Q0_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 	else if (nNpcId == MONSTER_CAIN2)
 	{
 		D2Act2Quest0Strc* pQuestDataEx = (D2Act2Quest0Strc*)pQuestData->pQuestDataEx;
-		if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q4, QFLAG_COMPLETEDNOW) != 1)
+		if (QUESTRECORD_GetQuestState(pQuestFlags, CAIRN_STONES_COMPLETE, QFLAG_COMPLETEDNOW) != 1)
 		{
 			return;
 		}
@@ -129,7 +129,7 @@ void __fastcall ACT2Q0_Callback00_NpcActivate(D2QuestDataStrc* pQuestData, D2Que
 //D2Game.0x6FC9F510
 bool __fastcall ACT2Q0_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNpcId, D2UnitStrc* pPlayer, D2BitBufferStrc* pQuestFlags, D2UnitStrc* pNPC)
 {
-	return nNpcId == MONSTER_JERHYN && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q0, QFLAG_REWARDGRANTED);
+	return nNpcId == MONSTER_JERHYN && !QUESTRECORD_GetQuestState(pQuestFlags, ACT2_PROLOGUE_SEEN, QFLAG_REWARDGRANTED);
 }
 
 //D2Game.0x6FC9F540
@@ -150,9 +150,9 @@ void __fastcall ACT2Q0_Callback10_PlayerLeavesGame(D2QuestDataStrc* pQuestData, 
 //D2Game.0x6FC9F560
 void __fastcall ACT2Q0_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
-	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], QUESTSTATEFLAG_A2Q0, QFLAG_REWARDGRANTED) == 1)
+	if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty], ACT2_PROLOGUE_SEEN, QFLAG_REWARDGRANTED) == 1)
 	{
-		QUESTS_SetGlobalState(pQuestData->pGame, QUESTSTATEFLAG_A2Q0, QFLAG_PRIMARYGOALDONE);
+		QUESTS_SetGlobalState(pQuestData->pGame, ACT2_PROLOGUE_SEEN, QFLAG_PRIMARYGOALDONE);
 	}
 }
 

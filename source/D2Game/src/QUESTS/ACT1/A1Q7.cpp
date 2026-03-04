@@ -60,7 +60,7 @@ void __fastcall ACT1Q7_InitQuestData(D2QuestDataStrc* pQuestData)
 	pQuestData->bActive = 1;
 	pQuestData->fState = 0;
 	pQuestData->fLastState = 0;
-	pQuestData->nQuestFilter = QUESTSTATEFLAG_A1Q7;
+	pQuestData->nQuestFilter = ROGUE_WARNING_COMPLETE;
 	pQuestData->pfStatusFilter = ACT1Q7_StatusFilterCallback;
 	pQuestData->pfActiveFilter = ACT1Q7_ActiveFilterCallback;
 }
@@ -75,11 +75,11 @@ void __fastcall ACT1Q7_Callback00_NpcActivate(D2QuestDataStrc* pQuest, D2QuestAr
 
 	D2QuestDataStrc* pQuestData = QUESTS_GetQuestData(pQuest->pGame, QUEST_A1Q1_DENOFEVIL);
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestArg->pGame->nDifficulty];
-	if (QUESTS_GetGlobalState(pQuestArg->pGame, QUESTSTATEFLAG_A1Q1, QFLAG_PRIMARYGOALDONE)
+	if (QUESTS_GetGlobalState(pQuestArg->pGame, DEN_OF_EVIL_COMPLETE, QFLAG_PRIMARYGOALDONE)
 		|| !pQuestData->bNotIntro
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q1, QFLAG_REWARDGRANTED)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q1, QFLAG_PRIMARYGOALDONE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A1Q1, QFLAG_REWARDPENDING))
+		|| QUESTRECORD_GetQuestState(pQuestFlags, DEN_OF_EVIL_COMPLETE, QFLAG_REWARDGRANTED)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, DEN_OF_EVIL_COMPLETE, QFLAG_PRIMARYGOALDONE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, DEN_OF_EVIL_COMPLETE, QFLAG_REWARDPENDING))
 	{
 		QUESTS_InitScrollTextChain(pQuest, pQuestArg->pTextControl, MONSTER_NAVI, ITEMS_RollRandomNumber(&pQuestArg->pPlayer->pSeed) % 3 + 2);
 	}
@@ -92,16 +92,16 @@ void __fastcall ACT1Q7_Callback00_NpcActivate(D2QuestDataStrc* pQuest, D2QuestAr
 //D2Game.0x6FC9F0A0
 bool __fastcall ACT1Q7_ActiveFilterCallback(D2QuestDataStrc* pQuest, int32_t nNpcId, D2UnitStrc* pPlayer, D2BitBufferStrc* pQuestFlags, D2UnitStrc* pNPC)
 {
-	if (nNpcId != MONSTER_NAVI || !QUESTS_GetQuestData(pQuest->pGame, QUEST_A1Q1_DENOFEVIL)->bNotIntro || QUESTS_GetGlobalState(pQuest->pGame, QUESTSTATEFLAG_A1Q1, QFLAG_PRIMARYGOALDONE))
+	if (nNpcId != MONSTER_NAVI || !QUESTS_GetQuestData(pQuest->pGame, QUEST_A1Q1_DENOFEVIL)->bNotIntro || QUESTS_GetGlobalState(pQuest->pGame, DEN_OF_EVIL_COMPLETE, QFLAG_PRIMARYGOALDONE))
 	{
 		return false;
 	}
 
 	D2BitBufferStrc* pFlags = UNITS_GetPlayerData(pPlayer)->pQuestData[pQuest->pGame->nDifficulty];
 
-	return !QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A1Q1, QFLAG_REWARDGRANTED)
-		&& !QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A1Q1, QFLAG_PRIMARYGOALDONE)
-		&& !QUESTRECORD_GetQuestState(pFlags, QUESTSTATEFLAG_A1Q1, QFLAG_REWARDPENDING);
+	return !QUESTRECORD_GetQuestState(pFlags, DEN_OF_EVIL_COMPLETE, QFLAG_REWARDGRANTED)
+		&& !QUESTRECORD_GetQuestState(pFlags, DEN_OF_EVIL_COMPLETE, QFLAG_PRIMARYGOALDONE)
+		&& !QUESTRECORD_GetQuestState(pFlags, DEN_OF_EVIL_COMPLETE, QFLAG_REWARDPENDING);
 }
 
 //

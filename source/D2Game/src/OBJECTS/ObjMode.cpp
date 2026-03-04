@@ -774,12 +774,12 @@ int32_t __fastcall OBJECTS_OperateFunction30_ExplodingChest(D2ObjOperateFnStrc* 
 
     D2UnitStrc* pObject = pOp->pObject;
 
-    if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
     {
         OBJEVAL_ApplyTrapObjectDamage(pOp->pGame, pObject, pOp->pPlayer, 0);
         OBJEVAL_ApplyTrapObjectDamage(pOp->pGame, pObject, pOp->pPlayer, 1);
 
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
 
         D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pOp->nObjectIdx);
         EVENT_SetEvent(pOp->pGame, pObject, EVENTTYPE_ENDANIM, (pObjectsTxtRecord->dwFrameCnt[1] >> 8) + pOp->pGame->dwGameFrame + 1, 0, 0);
@@ -816,11 +816,11 @@ int32_t __fastcall OBJECTS_OperateFunction08_Door(D2ObjOperateFnStrc* pOp, int32
     {
         switch (nAnimMode)
         {
-        case OBJMODE_SPECIAL4:
+        case OBJECT_MODE_SPECIAL3:
             if (D2GAME_DoKeyCheck_6FC4A4B0(pOp->pGame, pOp->pPlayer))
             {
                 UNITS_FreeCollisionPath(pObject);
-                UNITS_ChangeAnimMode(pObject, OBJMODE_OPENED);
+                UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPENED);
                 pObject->dwTickCount = nTickCount;
                 return 1;
             }
@@ -828,35 +828,35 @@ int32_t __fastcall OBJECTS_OperateFunction08_Door(D2ObjOperateFnStrc* pOp, int32
             SUNIT_AttachSound(pOp->pPlayer, 0x16, pOp->pPlayer);
             return 1;
 
-        case OBJMODE_NEUTRAL:
+        case OBJECT_MODE_NEUTRAL:
             UNITS_FreeCollisionPath(pObject);
-            UNITS_ChangeAnimMode(pObject, OBJMODE_OPENED);
+            UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPENED);
             pObject->dwTickCount = nTickCount;
             return 1;
 
-        case OBJMODE_OPENED:
-        case OBJMODE_SPECIAL3:
+        case OBJECT_MODE_OPENED:
+        case OBJECT_MODE_SPECIAL2:
             if (!COLLISION_CheckMaskWithSizeXY(pRoom, pCoord.nX, pCoord.nY, nSizeX, nSizeY, COLLIDE_PLAYER | COLLIDE_MONSTER | COLLIDE_CORPSE))
             {
                 UNITS_BlockCollisionPath(pObject, pRoom, pCoord.nX, pCoord.nY);
-                UNITS_ChangeAnimMode(pObject, OBJMODE_NEUTRAL);
+                UNITS_ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
                 pObject->dwTickCount = nTickCount;
                 return 1;
             }
 
             if (COLLISION_CheckMaskWithSizeXY(pRoom, pCoord.nX, pCoord.nY, nSizeX, nSizeY, COLLIDE_CORPSE))
             {
-                UNITS_ChangeAnimMode(pObject, OBJMODE_SPECIAL2);
+                UNITS_ChangeAnimMode(pObject, OBJECT_MODE_SPECIAL1);
                 pObject->dwTickCount = nTickCount;
                 return 1;
             }
 
-            if (nAnimMode == OBJMODE_SPECIAL3)
+            if (nAnimMode == OBJECT_MODE_SPECIAL2)
             {
                 return 1;
             }
 
-            UNITS_ChangeAnimMode(pObject, OBJMODE_SPECIAL3);
+            UNITS_ChangeAnimMode(pObject, OBJECT_MODE_SPECIAL2);
             pObject->dwTickCount = nTickCount;
             return 1;
 
@@ -878,13 +878,13 @@ int32_t __fastcall OBJECTS_OperateFunction16_TrapDoor(D2ObjOperateFnStrc* pOp, i
 
     D2UnitStrc* pObject = pOp->pObject;
 
-    if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
     {
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPENED);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPENED);
         return 1;
     }
 
-    if (pObject->dwAnimMode != OBJMODE_OPENED)
+    if (pObject->dwAnimMode != OBJECT_MODE_OPENED)
     {
         return 1;
     }
@@ -914,14 +914,14 @@ int32_t __fastcall OBJECTS_OperateFunction47_Stair(D2ObjOperateFnStrc* pOp, int3
     D2UnitStrc* pObject = pOp->pObject;
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pObject);
 
-    if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
     {
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
 
         D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pOp->nObjectIdx);
         EVENT_SetEvent(pOp->pGame, pObject, EVENTTYPE_ENDANIM, (pObjectsTxtRecord->dwFrameCnt[1] >> 8) + pOp->pGame->dwGameFrame + 1, 0, 0);
     }
-    else if (pObject->dwAnimMode == OBJMODE_OPENED)
+    else if (pObject->dwAnimMode == OBJECT_MODE_OPENED)
     {
         for (D2UnitStrc* pTile = pRoom->pUnitFirst; pTile; pTile = pTile->pRoomNext)
         {
@@ -975,18 +975,18 @@ int32_t __fastcall OBJECTS_OperateFunction61_HarrogathMainGate(D2ObjOperateFnStr
     if (nTickCount >= pObject->dwTickCount + 500)
     {
         D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pOp->nObjectIdx);
-        if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+        if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
         {
             UNITS_FreeCollisionPath(pObject);
 
-            UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+            UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
             pObject->dwTickCount = nTickCount;
             EVENT_SetEvent(pOp->pGame, pObject, EVENTTYPE_ENDANIM, (pObjectsTxtRecord->dwFrameCnt[1] >> 8) + pOp->pGame->dwGameFrame + 1, 0, 0);
         }
-        else if (pObject->dwAnimMode == OBJMODE_OPENED)
+        else if (pObject->dwAnimMode == OBJECT_MODE_OPENED)
         {
             UNITS_BlockCollisionPath(pObject, pRoom, pCoord.nX, pCoord.nY);
-            UNITS_ChangeAnimMode(pObject, OBJMODE_NEUTRAL);
+            UNITS_ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
             pObject->dwTickCount = nTickCount;
         }
     }
@@ -997,7 +997,7 @@ int32_t __fastcall OBJECTS_OperateFunction61_HarrogathMainGate(D2ObjOperateFnStr
 //D2Game.0x6FC759F0
 int32_t __fastcall OBJECTS_OperateFunction50_Stair(D2ObjOperateFnStrc* pOp, int32_t nOperate)
 {
-    if (pOp && pOp->pObject && pOp->pObject->dwAnimMode == OBJMODE_OPENED)
+    if (pOp && pOp->pObject && pOp->pObject->dwAnimMode == OBJECT_MODE_OPENED)
     {
         return OBJECTS_OperateFunction47_Stair(pOp, nOperate);
     }
@@ -1015,9 +1015,9 @@ int32_t __fastcall OBJECTS_OperateFunction29_SlimeDoor(D2ObjOperateFnStrc* pOp, 
 
     D2UnitStrc* pObject = pOp->pObject;
 
-    if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
     {
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
         UNITS_FreeCollisionPath(pObject);
 
         if (!DATATBLS_GetObjectsTxtRecord(pOp->nObjectIdx)->nSelectable[pObject->dwAnimMode])
@@ -1176,16 +1176,16 @@ void __fastcall D2GAME_OBJECTS_TrapHandler4_6FC75E20(D2GameStrc* pGame, D2UnitSt
 //D2Game.0x6FC75EB0
 void __fastcall sub_6FC75EB0(D2ObjOperateFnStrc* pOp)
 {
-    if (!pOp->pObject || pOp->pObject->dwAnimMode == OBJMODE_NEUTRAL)
+    if (!pOp->pObject || pOp->pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
     {
         D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pOp->nObjectIdx);
 
         D2CoordStrc pCoord = {};
         UNITS_GetCoords(pOp->pObject, &pCoord);
 
-        OBJMODE_DropFromChestTCWithQuality(pOp, ITEMQUAL_MAGIC);
-        OBJMODE_DropFromChestTCWithQuality(pOp, ITEMQUAL_MAGIC);
-        OBJMODE_DropFromChestTCWithQuality(pOp, ITEMQUAL_MAGIC);
+        OBJMODE_DropFromChestTCWithQuality(pOp, ITEMMODTYPE_MAGIC);
+        OBJMODE_DropFromChestTCWithQuality(pOp, ITEMMODTYPE_MAGIC);
+        OBJMODE_DropFromChestTCWithQuality(pOp, ITEMMODTYPE_MAGIC);
 
         uint32_t dwCode = ITEMS_GetHealthPotionDropCode(pOp->pObject);
         D2_ASSERT(dwCode);
@@ -1228,12 +1228,12 @@ __forceinline void __fastcall OBJECTS_ChestEnd(D2ObjOperateFnStrc* pOp, int32_t 
 
     if (pObjectsTxtRecord->nMode[1])
     {
-        UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPERATING);
         EVENT_SetEvent(pOp->pGame, pOp->pObject, EVENTTYPE_ENDANIM, (pObjectsTxtRecord->dwFrameCnt[1] >> 8) + pOp->pGame->dwGameFrame + 1, 0, 0);
     }
     else
     {
-        UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+        UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
     }
 
     pOp->pObject->dwFlags &= ~UNITFLAG_TARGETABLE;
@@ -1241,7 +1241,7 @@ __forceinline void __fastcall OBJECTS_ChestEnd(D2ObjOperateFnStrc* pOp, int32_t 
     if (pOp->pObject->dwDropItemCode)
     {
         int32_t nItemLevel = 0;
-        D2GAME_DropItemAtUnit_6FC4FEC0(pOp->pGame, pOp->pObject, ITEMQUAL_NORMAL, &nItemLevel, 0, -1, 1);
+        D2GAME_DropItemAtUnit_6FC4FEC0(pOp->pGame, pOp->pObject, ITEMMODTYPE_NORMAL, &nItemLevel, 0, -1, 1);
     }
 
      D2GAME_SetTrapCallback_6FC764B0(pOp, nType & 0x7F);
@@ -1282,7 +1282,7 @@ int32_t __fastcall OBJECTS_OperateFunction04_Chest(D2ObjOperateFnStrc* pOp, int3
     if (pObject->bSparkChest & 1)
     {
         bSparkChest = true;
-        nItemQuality = (ITEMS_RollRandomNumber(&pOp->pObjectregion->pSeed) % 100) < 5 ? ITEMQUAL_RARE : ITEMQUAL_MAGIC;
+        nItemQuality = (ITEMS_RollRandomNumber(&pOp->pObjectregion->pSeed) % 100) < 5 ? ITEMMODTYPE_RARE : ITEMMODTYPE_MAGIC;
     }
 
     D2UnitStrc* pItem = nullptr;
@@ -1299,7 +1299,7 @@ int32_t __fastcall OBJECTS_OperateFunction04_Chest(D2ObjOperateFnStrc* pOp, int3
             while (nDrops)
             {
                 pItem = OBJMODE_DropFromChestTCWithQuality(pOp, nItemQuality);
-                if (pItem && pItem->dwUnitType == UNIT_ITEM && pItem->pItemData && pItem->pItemData->dwQualityNo >= ITEMQUAL_MAGIC && pItem->pItemData->dwQualityNo <= ITEMQUAL_TEMPERED)
+                if (pItem && pItem->dwUnitType == UNIT_ITEM && pItem->pItemData && pItem->pItemData->dwQualityNo >= ITEMMODTYPE_MAGIC && pItem->pItemData->dwQualityNo <= ITEMMODTYPE_TEMPERED)
                 {
                     ++nCounter;
                 }
@@ -1312,7 +1312,7 @@ int32_t __fastcall OBJECTS_OperateFunction04_Chest(D2ObjOperateFnStrc* pOp, int3
                 do
                 {
                     pItem = OBJMODE_DropFromChestTCWithQuality(pOp, nItemQuality);
-                    if (pItem && pItem->dwUnitType == UNIT_ITEM && pItem->pItemData && pItem->pItemData->dwQualityNo >= ITEMQUAL_MAGIC && pItem->pItemData->dwQualityNo <= ITEMQUAL_TEMPERED)
+                    if (pItem && pItem->dwUnitType == UNIT_ITEM && pItem->pItemData && pItem->pItemData->dwQualityNo >= ITEMMODTYPE_MAGIC && pItem->pItemData->dwQualityNo <= ITEMMODTYPE_TEMPERED)
                     {
                         break;
                     }
@@ -1334,13 +1334,13 @@ int32_t __fastcall OBJECTS_OperateFunction04_Chest(D2ObjOperateFnStrc* pOp, int3
 
             do
             {
-                pItem = OBJMODE_DropFromChestTCWithQuality(pOp, ITEMQUAL_UNIQUE);
+                pItem = OBJMODE_DropFromChestTCWithQuality(pOp, ITEMMODTYPE_UNIQUE);
                 if (!pItem)
                 {
                     break;
                 }
 
-                if (pItem->dwUnitType == UNIT_ITEM && pItem->pItemData && pItem->pItemData->dwQualityNo >= ITEMQUAL_MAGIC && pItem->pItemData->dwQualityNo <= ITEMQUAL_TEMPERED)
+                if (pItem->dwUnitType == UNIT_ITEM && pItem->pItemData && pItem->pItemData->dwQualityNo >= ITEMMODTYPE_MAGIC && pItem->pItemData->dwQualityNo <= ITEMMODTYPE_TEMPERED)
                 {
                     OBJECTS_ChestEnd(pOp, nType);
                     return 1;
@@ -1356,13 +1356,13 @@ int32_t __fastcall OBJECTS_OperateFunction04_Chest(D2ObjOperateFnStrc* pOp, int3
 
             do
             {
-                pItem = OBJMODE_DropFromChestTCWithQuality(pOp, ITEMQUAL_SET);
+                pItem = OBJMODE_DropFromChestTCWithQuality(pOp, ITEMMODTYPE_SET);
                 if (!pItem)
                 {
                     break;
                 }
 
-                if (pItem->dwUnitType == UNIT_ITEM && pItem->pItemData && pItem->pItemData->dwQualityNo >= ITEMQUAL_MAGIC && pItem->pItemData->dwQualityNo <= ITEMQUAL_TEMPERED)
+                if (pItem->dwUnitType == UNIT_ITEM && pItem->pItemData && pItem->pItemData->dwQualityNo >= ITEMMODTYPE_MAGIC && pItem->pItemData->dwQualityNo <= ITEMMODTYPE_TEMPERED)
                 {
                     OBJECTS_ChestEnd(pOp, nType);
                     return 1;
@@ -1378,13 +1378,13 @@ int32_t __fastcall OBJECTS_OperateFunction04_Chest(D2ObjOperateFnStrc* pOp, int3
 
             do
             {
-                pItem = OBJMODE_DropFromChestTCWithQuality(pOp, ITEMQUAL_RARE);
+                pItem = OBJMODE_DropFromChestTCWithQuality(pOp, ITEMMODTYPE_RARE);
                 if (!pItem)
                 {
                     break;
                 }
 
-                if (pItem->dwUnitType == UNIT_ITEM && pItem->pItemData && pItem->pItemData->dwQualityNo >= ITEMQUAL_MAGIC && pItem->pItemData->dwQualityNo <= ITEMQUAL_TEMPERED)
+                if (pItem->dwUnitType == UNIT_ITEM && pItem->pItemData && pItem->pItemData->dwQualityNo >= ITEMMODTYPE_MAGIC && pItem->pItemData->dwQualityNo <= ITEMMODTYPE_TEMPERED)
                 {
                     OBJECTS_ChestEnd(pOp, nType);
                     return 1;
@@ -1399,10 +1399,10 @@ int32_t __fastcall OBJECTS_OperateFunction04_Chest(D2ObjOperateFnStrc* pOp, int3
             nCounter = 0;
             do
             {
-                pItem = OBJMODE_DropFromChestTCWithQuality(pOp, ITEMQUAL_MAGIC);
+                pItem = OBJMODE_DropFromChestTCWithQuality(pOp, ITEMMODTYPE_MAGIC);
                 if (pItem)
                 {
-                    if (pItem->dwUnitType == UNIT_ITEM && pItem->pItemData && pItem->pItemData->dwQualityNo >= ITEMQUAL_MAGIC && pItem->pItemData->dwQualityNo <= ITEMQUAL_TEMPERED)
+                    if (pItem->dwUnitType == UNIT_ITEM && pItem->pItemData && pItem->pItemData->dwQualityNo >= ITEMMODTYPE_MAGIC && pItem->pItemData->dwQualityNo <= ITEMMODTYPE_TEMPERED)
                     {
                         ++nMagicItemsDropped;
                     }
@@ -1431,10 +1431,10 @@ int32_t __fastcall OBJECTS_OperateFunction04_Chest(D2ObjOperateFnStrc* pOp, int3
             nCounter = 0;
             do
             {
-                pItem = OBJMODE_DropFromChestTCWithQuality(pOp, ITEMQUAL_MAGIC);
+                pItem = OBJMODE_DropFromChestTCWithQuality(pOp, ITEMMODTYPE_MAGIC);
                 if (pItem)
                 {
-                    if (pItem->dwUnitType == UNIT_ITEM && pItem->pItemData && pItem->pItemData->dwQualityNo >= ITEMQUAL_MAGIC && pItem->pItemData->dwQualityNo <= ITEMQUAL_TEMPERED)
+                    if (pItem->dwUnitType == UNIT_ITEM && pItem->pItemData && pItem->pItemData->dwQualityNo >= ITEMMODTYPE_MAGIC && pItem->pItemData->dwQualityNo <= ITEMMODTYPE_TEMPERED)
                     {
                         ++nMagicItemsDropped;
                     }
@@ -1487,10 +1487,10 @@ int32_t __fastcall OBJECTS_OperateFunction04_Chest(D2ObjOperateFnStrc* pOp, int3
         nCounter = 0;
         do
         {
-            pItem = OBJMODE_DropFromChestTCWithQuality(pOp, ITEMQUAL_MAGIC);
+            pItem = OBJMODE_DropFromChestTCWithQuality(pOp, ITEMMODTYPE_MAGIC);
             if (pItem)
             {
-                if (pItem->dwUnitType == UNIT_ITEM && pItem->pItemData && pItem->pItemData->dwQualityNo >= ITEMQUAL_MAGIC && pItem->pItemData->dwQualityNo <= ITEMQUAL_TEMPERED)
+                if (pItem->dwUnitType == UNIT_ITEM && pItem->pItemData && pItem->pItemData->dwQualityNo >= ITEMMODTYPE_MAGIC && pItem->pItemData->dwQualityNo <= ITEMMODTYPE_TEMPERED)
                 {
                     break;
                 }
@@ -1600,7 +1600,7 @@ int32_t __fastcall OBJECTS_OperateFunction17_Obelisk(D2ObjOperateFnStrc* pOp, in
 
     D2UnitStrc* pInteractUnit = SUNIT_GetInteractUnit(pOp->pGame, pPlayer);
 
-    if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
     {
         if (PLAYER_IsBusy(pPlayer) != 1)
         {
@@ -1626,7 +1626,7 @@ int32_t __fastcall OBJECTS_OperateFunction17_Obelisk(D2ObjOperateFnStrc* pOp, in
             const int32_t nObjectGUID = pObject->dwUnitId;
 
             SUNIT_SetInteractInfo(pPlayer, UNIT_OBJECT, nObjectGUID);
-            UNITS_ChangeAnimMode(pObject, OBJMODE_SPECIAL1);
+            UNITS_ChangeAnimMode(pObject, OBJECT_MODE_SPECIAL0);
 
             D2GSPacketSrv58 packet58 = {};
             packet58.nHeader = 0x58;
@@ -1635,12 +1635,12 @@ int32_t __fastcall OBJECTS_OperateFunction17_Obelisk(D2ObjOperateFnStrc* pOp, in
             D2GAME_PACKETS_SendPacket_6FC3C710(SUNIT_GetClientFromPlayer(pPlayer, __FILE__, __LINE__), &packet58, sizeof(packet58));
         }
     }
-    else if (pObject->dwAnimMode == OBJMODE_SPECIAL1)
+    else if (pObject->dwAnimMode == OBJECT_MODE_SPECIAL0)
     {
         if (pInteractUnit == pObject)
         {
             SUNIT_ResetInteractInfo(pOp->pPlayer);
-            UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+            UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
         }
     }
 
@@ -1822,7 +1822,7 @@ int32_t __fastcall sub_6FC76A60(D2GameStrc* pGame, D2UnitStrc* pPlayer, int32_t 
         itemDrop.pGame = pGame;
         itemDrop.nSpawnType = 3;
         itemDrop.wUnitInitFlags = 1;
-        itemDrop.nQuality = ITEMQUAL_NORMAL;
+        itemDrop.nQuality = ITEMMODTYPE_NORMAL;
         itemDrop.nItemLvl = ITEMS_GetItemLevelForNewItem(pPlayer, 0);
 
         D2UnitStrc* pDroppedItem = D2GAME_CreateItemEx_6FC4ED80(pGame, &itemDrop, 0);
@@ -2372,7 +2372,7 @@ int32_t __fastcall OBJECTS_OperateFunction02_Shrine(D2ObjOperateFnStrc* pOp, int
         return 0;
     }
 
-    if (pObjectData->dwOperateGUID || pObject->dwAnimMode != OBJMODE_NEUTRAL)
+    if (pObjectData->dwOperateGUID || pObject->dwAnimMode != OBJECT_MODE_NEUTRAL)
     {
         return 0;
     }
@@ -2381,7 +2381,7 @@ int32_t __fastcall OBJECTS_OperateFunction02_Shrine(D2ObjOperateFnStrc* pOp, int
     UNITROOM_RefreshUnit(pObject);
 
     pObject->dwFlags |= UNITFLAG_DOUPDATE;
-    UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+    UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
 
     if (pObject->pHoverText)
     {
@@ -2425,7 +2425,7 @@ int32_t __fastcall OBJECTS_OperateFunction02_Shrine(D2ObjOperateFnStrc* pOp, int
         EVENT_SetEvent(pOp->pGame, pObject, EVENTTYPE_ACTIVESTATE, 1200 * pShrinesTxtRecord->nResetTimeInMins + pOp->pGame->dwGameFrame + 1, 0, 0);
     }
 
-    if (pObject->dwAnimMode == OBJMODE_OPERATING)
+    if (pObject->dwAnimMode == OBJECT_MODE_OPERATING)
     {
         D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pOp->nObjectIdx);
         if (!pObjectsTxtRecord->nCycleAnim[1] && pObjectsTxtRecord->nMode[2])
@@ -2447,9 +2447,9 @@ int32_t __fastcall OBJECTS_OperateFunction01_Casket(D2ObjOperateFnStrc* pOp, int
 
     D2UnitStrc* pObject = pOp->pObject;
 
-    if (pObject->dwAnimMode == OBJMODE_NEUTRAL && OBJMODE_DropFromChestTCWithQuality(pOp, 0))
+    if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL && OBJMODE_DropFromChestTCWithQuality(pOp, 0))
     {
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
         pObject->dwFlags &= ~(UNITFLAG_TARGETABLE);
 
         D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pOp->nObjectIdx);
@@ -2481,11 +2481,11 @@ int32_t __fastcall OBJECTS_OperateFunction68_EvilUrn(D2ObjOperateFnStrc* pOp, in
 
     D2UnitStrc* pObject = pOp->pObject;
 
-    if (pObject->dwAnimMode == OBJMODE_NEUTRAL && OBJMODE_DropFromChestTCWithQuality(pOp, 0))
+    if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL && OBJMODE_DropFromChestTCWithQuality(pOp, 0))
     {
         D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pObject);
         const int32_t nLevelId = DUNGEON_GetLevelIdFromRoom(pRoom);
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
 
         pObject->dwFlags &= ~(UNITFLAG_TARGETABLE);
 
@@ -2529,14 +2529,14 @@ int32_t __fastcall OBJECTS_OperateFunction33_WirtsBody(D2ObjOperateFnStrc* pOp, 
 
     D2UnitStrc* pObject = pOp->pObject;
 
-    if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
     {
         pObject->dwDropItemCode = ' gel';
 
         int32_t nItemLevel = 0;
-        if (D2GAME_DropItemAtUnit_6FC4FEC0(pOp->pGame, pObject, ITEMQUAL_NORMAL, &nItemLevel, 0, -1, 0))
+        if (D2GAME_DropItemAtUnit_6FC4FEC0(pOp->pGame, pObject, ITEMMODTYPE_NORMAL, &nItemLevel, 0, -1, 0))
         {
-            UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+            UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
 
             D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pOp->nObjectIdx);
             EVENT_SetEvent(pOp->pGame, pObject, EVENTTYPE_ENDANIM, (pObjectsTxtRecord->dwFrameCnt[1] >> 8) + pOp->pGame->dwGameFrame + 1, 0, 0);
@@ -2557,9 +2557,9 @@ int32_t __fastcall OBJECTS_OperateFunction03_Urn_Basket_Jar(D2ObjOperateFnStrc* 
 
     D2UnitStrc* pObject = pOp->pObject;
 
-    if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
     {
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
         pObject->dwFlags &= ~(UNITFLAG_TARGETABLE);
 
         D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pOp->nObjectIdx);
@@ -2591,10 +2591,10 @@ int32_t __fastcall OBJECTS_OperateFunction14_Corpse(D2ObjOperateFnStrc* pOp, int
 
     D2UnitStrc* pObject = pOp->pObject;
 
-    if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
     {
         OBJMODE_DropFromChestTCWithQuality(pOp, 0);
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
 
         D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pOp->nObjectIdx);
         EVENT_SetEvent(pOp->pGame, pObject, EVENTTYPE_ENDANIM, (pObjectsTxtRecord->dwFrameCnt[1] >> 8) + pOp->pGame->dwGameFrame + 1, 0, 0);
@@ -2635,9 +2635,9 @@ int32_t __fastcall OBJECTS_OperateFunction51_JungleStash(D2ObjOperateFnStrc* pOp
 
     D2UnitStrc* pObject = pOp->pObject;
 
-    if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
     {
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
 
         pObject->dwFlags &= ~UNITFLAG_TARGETABLE;
 
@@ -2668,9 +2668,9 @@ int32_t __fastcall OBJECTS_OperateFunction18_SecretDoor(D2ObjOperateFnStrc* pOp,
 
     D2UnitStrc* pObject = pOp->pObject;
 
-    if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
     {
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
         pObject->dwFlags &= ~(UNITFLAG_TARGETABLE);
 
         D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pOp->nObjectIdx);
@@ -2692,9 +2692,9 @@ int32_t __fastcall OBJECTS_OperateFunction26_BookShelf(D2ObjOperateFnStrc* pOp, 
 
     D2UnitStrc* pObject = pOp->pObject;
 
-    if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
     {
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPENED);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPENED);
         pObject->dwFlags &= ~(UNITFLAG_TARGETABLE);
 
         if (ITEMS_RollRandomNumber(&pOp->pObjectregion->pSeed) % 20 <= 12)
@@ -2721,7 +2721,7 @@ int32_t __fastcall OBJECTS_OperateFunction26_BookShelf(D2ObjOperateFnStrc* pOp, 
         }
 
         int32_t nItemLevel = 0;
-        D2GAME_DropItemAtUnit_6FC4FEC0(pOp->pGame, pObject, ITEMQUAL_NORMAL, &nItemLevel, 0, -1, 0);
+        D2GAME_DropItemAtUnit_6FC4FEC0(pOp->pGame, pObject, ITEMMODTYPE_NORMAL, &nItemLevel, 0, -1, 0);
     }
 
     return 1;
@@ -2737,7 +2737,7 @@ int32_t __fastcall OBJECTS_OperateFunction19_ArmorStand(D2ObjOperateFnStrc* pOp,
 
     D2UnitStrc* pObject = pOp->pObject;
 
-    if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
     {
         D2CoordStrc pCoord = {};
         UNITS_GetCoords(pObject, &pCoord);
@@ -2745,7 +2745,7 @@ int32_t __fastcall OBJECTS_OperateFunction19_ArmorStand(D2ObjOperateFnStrc* pOp,
         D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pObject);
         D2GAME_DropArmor_6FC4F830(pOp->pGame, pRoom, &pCoord, -1, 0, 0);
 
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPENED);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPENED);
         pObject->dwFlags &= ~(UNITFLAG_TARGETABLE);
     }
 
@@ -2762,7 +2762,7 @@ int32_t __fastcall OBJECTS_OperateFunction20_WeaponRack(D2ObjOperateFnStrc* pOp,
 
     D2UnitStrc* pObject = pOp->pObject;
 
-    if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
     {
         D2CoordStrc pCoord = {};
         UNITS_GetCoords(pObject, &pCoord);
@@ -2770,7 +2770,7 @@ int32_t __fastcall OBJECTS_OperateFunction20_WeaponRack(D2ObjOperateFnStrc* pOp,
         D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pObject);
         D2GAME_DropWeapon_6FC4FA50(pOp->pGame, pRoom, &pCoord, -1, 0, 0);
 
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPENED);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPENED);
         pObject->dwFlags &= ~(UNITFLAG_TARGETABLE);
     }
 
@@ -2787,7 +2787,7 @@ int32_t __fastcall OBJECTS_OperateFunction05_Barrel(D2ObjOperateFnStrc* pOp, int
 
     D2UnitStrc* pObject = pOp->pObject;
 
-    if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
     {
         D2UnitStrc* pPlayer = pOp->pPlayer;
         if (pPlayer && pPlayer->dwUnitType == UNIT_PLAYER)
@@ -2801,7 +2801,7 @@ int32_t __fastcall OBJECTS_OperateFunction05_Barrel(D2ObjOperateFnStrc* pOp, int
             }
         }
 
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
         pObject->dwFlags &= ~(UNITFLAG_TARGETABLE);
 
         UNITS_FreeCollisionPath(pObject);
@@ -2835,9 +2835,9 @@ int32_t __fastcall OBJECTS_OperateFunction07_ExplodingBarrel(D2ObjOperateFnStrc*
 
     D2UnitStrc* pObject = pOp->pObject;
 
-    if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
     {
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
         pObject->dwFlags &= ~(UNITFLAG_TARGETABLE);
 
         D2ObjOperateFnStrc pNewOp = {};
@@ -2869,7 +2869,7 @@ int32_t __fastcall OBJECTS_OperateFunction07_ExplodingBarrel(D2ObjOperateFnStrc*
                 }
                 else if (nUnitType == UNIT_OBJECT)
                 {
-                    if (i && i->dwClassId == 11 && i->dwAnimMode == OBJMODE_NEUTRAL && UNITS_GetDistanceToOtherUnit(pObject, i) <= 2)
+                    if (i && i->dwClassId == 11 && i->dwAnimMode == OBJECT_MODE_NEUTRAL && UNITS_GetDistanceToOtherUnit(pObject, i) <= 2)
                     {
                         pNewOp.pObject = i;
                         OBJECTS_OperateFunction07_ExplodingBarrel(&pNewOp, nOperate);
@@ -2897,16 +2897,16 @@ int32_t __fastcall OBJECTS_OperateFunction13_TorchTiki(D2ObjOperateFnStrc* pOp, 
 
     D2UnitStrc* pObject = pOp->pObject;
 
-    if (pObject->dwAnimMode != OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode != OBJECT_MODE_NEUTRAL)
     {
-        if (pObject->dwAnimMode == OBJMODE_OPERATING)
+        if (pObject->dwAnimMode == OBJECT_MODE_OPERATING)
         {
-            UNITS_ChangeAnimMode(pObject, OBJMODE_NEUTRAL);
+            UNITS_ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
         }
     }
     else
     {
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
     }
 
     return 1;
@@ -2922,16 +2922,16 @@ int32_t __fastcall OBJECTS_OperateFunction11_Torch(D2ObjOperateFnStrc* pOp, int3
 
     D2UnitStrc* pObject = pOp->pObject;
 
-    if (pObject->dwAnimMode != OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode != OBJECT_MODE_NEUTRAL)
     {
-        if (pObject->dwAnimMode <= OBJMODE_OPENED)
+        if (pObject->dwAnimMode <= OBJECT_MODE_OPENED)
         {
-            UNITS_ChangeAnimMode(pObject, OBJMODE_NEUTRAL);
+            UNITS_ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
         }
     }
     else
     {
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
         pObject->dwFlags &= ~(UNITFLAG_TARGETABLE);
     }
 
@@ -3024,20 +3024,20 @@ void __fastcall sub_6FC78BB0(D2GameStrc* pGame, int32_t nUnused, int32_t nObject
     const int32_t nAnimMode = pObject->dwAnimMode;
     if (nAnimMode)
     {
-        if (nAnimMode == OBJMODE_OPENED || nAnimMode == OBJMODE_SPECIAL3)
+        if (nAnimMode == OBJECT_MODE_OPENED || nAnimMode == OBJECT_MODE_SPECIAL2)
         {
             if (COLLISION_CheckMaskWithSizeXY(UNITS_GetRoom(pObject), pCoord.nX, pCoord.nY, nUnitSizeX, nUnitSizeY, COLLIDE_MASK_BLOCKS_DOOR))
             {
-                if (nAnimMode != OBJMODE_SPECIAL3)
+                if (nAnimMode != OBJECT_MODE_SPECIAL2)
                 {
-                    UNITS_ChangeAnimMode(pObject, OBJMODE_SPECIAL3);
+                    UNITS_ChangeAnimMode(pObject, OBJECT_MODE_SPECIAL2);
                 }
             }
             else
             {
-                if (nAnimMode != OBJMODE_OPENED)
+                if (nAnimMode != OBJECT_MODE_OPENED)
                 {
-                    UNITS_ChangeAnimMode(pObject, OBJMODE_OPENED);
+                    UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPENED);
                 }
             }
         }
@@ -3061,7 +3061,7 @@ int32_t __fastcall OBJECTS_OperateFunction34_ArcaneSanctuaryPortal(D2ObjOperateF
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pObject);
     const int32_t nLevelId = DUNGEON_GetLevelIdFromRoom(pRoom);
 
-    if (pObject->dwAnimMode != OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode != OBJECT_MODE_NEUTRAL)
     {
         if (nLevelId == LEVEL_ARCANESANCTUARY)
         {
@@ -3076,7 +3076,7 @@ int32_t __fastcall OBJECTS_OperateFunction34_ArcaneSanctuaryPortal(D2ObjOperateF
     }
     else
     {
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
 
         D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pOp->nObjectIdx);
         EVENT_SetEvent(pOp->pGame, pObject, EVENTTYPE_ENDANIM, (pObjectsTxtRecord->dwFrameCnt[1] >> 8) + pOp->pGame->dwGameFrame + 1, 0, 0);
@@ -3098,10 +3098,10 @@ int32_t __fastcall OBJECTS_OperateFunction46_HellGatePortal(D2ObjOperateFnStrc* 
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pObject);
     const int32_t nLevelId = DUNGEON_GetLevelIdFromRoom(pRoom);
 
-    if (pObject->dwAnimMode != OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode != OBJECT_MODE_NEUTRAL)
     {
         D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pOp->pPlayer)->pQuestData[pOp->pGame->nDifficulty];
-        if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q6, QFLAG_PRIMARYGOALDONE) || QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q6, QFLAG_REWARDGRANTED))
+        if (QUESTRECORD_GetQuestState(pQuestFlags, THE_GUARD_COMPLETE, QFLAG_PRIMARYGOALDONE) || QUESTRECORD_GetQuestState(pQuestFlags, THE_GUARD_COMPLETE, QFLAG_REWARDGRANTED))
         {
             QUESTS_HellPortalActChange(pOp->pGame, pOp->pPlayer, nLevelId, pObject);
             if (nLevelId == LEVEL_DURANCEOFHATELEV3)
@@ -3255,7 +3255,7 @@ int32_t __fastcall OBJECTS_OperateFunction15_Portal(D2ObjOperateFnStrc* pOp, int
                 }
                 else
                 {
-                    if (pObject->dwAnimMode == OBJMODE_OPERATING)
+                    if (pObject->dwAnimMode == OBJECT_MODE_OPERATING)
                     {
                         D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pObject->dwClassId);
                         EVENT_SetEvent(pGame, pObject, EVENTTYPE_ENDANIM, (pObjectsTxtRecord->dwFrameCnt[1] >> 8) + pGame->dwGameFrame + 1, 0, 0);
@@ -3346,14 +3346,14 @@ int32_t __fastcall OBJECTS_OperateFunction23_Waypoint(D2ObjOperateFnStrc* pOp, i
         WAYPOINTS_ActivateWaypoint(pWaypointFlags, nWpNo);
     }
 
-    if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
     {
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
 
         D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pOp->nObjectIdx);
         EVENT_SetEvent(pOp->pGame, pObject, EVENTTYPE_ENDANIM, (pObjectsTxtRecord->dwFrameCnt[1] >> 8) + pOp->pGame->dwGameFrame + 1, 0, 0);
     }
-    else if (pObject->dwAnimMode == OBJMODE_OPENED || pObject->dwAnimMode == OBJMODE_OPERATING)
+    else if (pObject->dwAnimMode == OBJECT_MODE_OPENED || pObject->dwAnimMode == OBJECT_MODE_OPERATING)
     {
         if (!PLAYER_IsBusy(pOp->pPlayer))
         {
@@ -3540,7 +3540,7 @@ int32_t __fastcall OBJMODE_MainObeliskHandler(D2GameStrc* pGame, int32_t nPlayer
         packet58.unk0x05 = 1;
         D2GAME_PACKETS_SendPacket_6FC3C710(pClient, &packet58, sizeof(packet58));
 
-        UNITS_ChangeAnimMode(pObject, OBJMODE_NEUTRAL);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
         SUNIT_ResetInteractInfo(pPlayer);
     }
     else if (nState == 3)
@@ -3599,12 +3599,12 @@ int32_t __fastcall OBJMODE_MainObeliskHandler(D2GameStrc* pGame, int32_t nPlayer
 
         if (packet58.unk0x06 == 1)
         {
-            UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+            UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
 
             D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pObject->dwClassId);
             if (pObject->dwClassId == OBJECT_ORIFICE)
             {
-                UNITS_ChangeAnimMode(pObject, OBJMODE_OPENED);
+                UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPENED);
                 ACT2Q6_DeleteAllHoradricItemsAndOpenTomb(pGame, pPlayer, pObject);
             }
             else
@@ -3614,7 +3614,7 @@ int32_t __fastcall OBJMODE_MainObeliskHandler(D2GameStrc* pGame, int32_t nPlayer
         }
         else
         {
-            UNITS_ChangeAnimMode(pObject, OBJMODE_NEUTRAL);
+            UNITS_ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
         }
     }
 
@@ -3645,7 +3645,7 @@ void __fastcall sub_6FC79B50(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* p
         }
         case OBJECT_ORIFICE:
         {
-            UNITS_ChangeAnimMode(pObject, OBJMODE_NEUTRAL);
+            UNITS_ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
             break;
         }
 		default:
@@ -3696,7 +3696,7 @@ void __fastcall sub_6FC79C30(D2GameStrc* pGame, int32_t nUnused, int32_t nPortal
     pPortal->pObjectData->InteractType = nDestLevel;
 
     UNITS_SetObjectPortalFlags(pPortal, UNITS_GetObjectPortalFlags(pPortal) | 1);
-    UNITS_ChangeAnimMode(pPortal, OBJMODE_SPECIAL1);
+    UNITS_ChangeAnimMode(pPortal, OBJECT_MODE_SPECIAL0);
     DUNGEON_AllocDrlgDelete(UNITS_GetRoom(pOwner), UNIT_OBJECT, pOwner->dwUnitId);
     SUNIT_RemoveUnit(pGame, pOwner);
 
@@ -3842,7 +3842,7 @@ int32_t __fastcall OBJECTS_OperateFunction48_TrappedSoul(D2ObjOperateFnStrc* pOp
 
     D2UnitStrc* pObject = pOp->pObject;
 
-    if (pObject->dwAnimMode != OBJMODE_NEUTRAL)
+    if (pObject->dwAnimMode != OBJECT_MODE_NEUTRAL)
     {
         return 0;
     }
@@ -3851,7 +3851,7 @@ int32_t __fastcall OBJECTS_OperateFunction48_TrappedSoul(D2ObjOperateFnStrc* pOp
 
     if (ITEMS_RollRandomNumber(&pOp->pObjectregion->pSeed) % 100 >= 90)
     {
-        UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+        UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
 
         EVENT_SetEvent(pOp->pGame, pObject, EVENTTYPE_ENDANIM, (pObjectsTxtRecord->dwFrameCnt[1] >> 8) + pOp->pGame->dwGameFrame + 1, 0, 0);
         EVENT_SetEvent(pOp->pGame, pObject, EVENTTYPE_PERIODICSTATS, pOp->pGame->dwGameFrame + 20, 0, 0);
@@ -3860,7 +3860,7 @@ int32_t __fastcall OBJECTS_OperateFunction48_TrappedSoul(D2ObjOperateFnStrc* pOp
     {
         if (OBJMODE_DropFromChestTCWithQuality(pOp, 0))
         {
-            UNITS_ChangeAnimMode(pObject, OBJMODE_SPECIAL3);
+            UNITS_ChangeAnimMode(pObject, OBJECT_MODE_SPECIAL2);
         }
     }
 

@@ -470,7 +470,7 @@ D2UnitStrc* __fastcall sub_6FCF1CB0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Unit
 {
 	D2DoorObjectAiCallbackArgStrc* pArg = (D2DoorObjectAiCallbackArgStrc*)pCallbackArg;
 
-	if (!pTarget || pTarget->dwUnitType != UNIT_OBJECT || !UNITS_IsDoor(pTarget) || pTarget->dwAnimMode != OBJMODE_NEUTRAL)
+	if (!pTarget || pTarget->dwUnitType != UNIT_OBJECT || !UNITS_IsDoor(pTarget) || pTarget->dwAnimMode != OBJECT_MODE_NEUTRAL)
 	{
 		return nullptr;
 	}

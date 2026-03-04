@@ -156,7 +156,7 @@ int32_t __fastcall PLRTRADE_CheckCubeInput(D2GameStrc* pGame, D2InventoryStrc* p
 
                 if (pCubeMainTxt->pInputItem[nInputIndex].nQuality && ITEMS_GetItemQuality(pItem) != pCubeMainTxt->pInputItem[nInputIndex].nQuality)
                 {
-                    //if (pCubeMainTxt->pInputItem[nInputIndex].nQuality == ITEMQUAL_TEMPERED)
+                    //if (pCubeMainTxt->pInputItem[nInputIndex].nQuality == ITEMMODTYPE_TEMPERED)
                     //{
                     //    STATLIST_GetFullStatsCountFromUnit(pItem);
                     //}
@@ -671,13 +671,13 @@ void __fastcall PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, D2UnitStrc* pUnit,
                 UNITS_ChangeAnimMode(pDupeItem, IMODE_ONCURSOR);
                 ITEMS_SetInvPage(pItem, INVPAGE_CUBE);
 
-                if (pCubeOutput->nQuality == ITEMQUAL_TEMPERED)
+                if (pCubeOutput->nQuality == ITEMMODTYPE_TEMPERED)
                 {
                     const uint16_t nPrefix = ITEMS_RollTemperedItemAffix(pDupeItem, 1);
                     const uint16_t nSuffix = ITEMS_RollTemperedItemAffix(pDupeItem, 0);
                     if (nPrefix && nSuffix)
                     {
-                        ITEMS_SetItemQuality(pDupeItem, ITEMQUAL_TEMPERED);
+                        ITEMS_SetItemQuality(pDupeItem, ITEMMODTYPE_TEMPERED);
                         ITEMS_AssignRarePrefix(pDupeItem, nPrefix);
                         ITEMS_AssignRareSuffix(pDupeItem, nSuffix);
                     }
@@ -707,7 +707,7 @@ void __fastcall PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, D2UnitStrc* pUnit,
                             nItemId = nItemFileIndex + 1;
                             nLevel = ITEMS_GetItemLevel(pItem);
                             nQuality = ITEMS_GetItemQuality(pItem);
-                            if (nQuality == ITEMQUAL_UNIQUE && !(pGame->dwUniqueFlags[nItemFileIndex >> 5] & gdwBitMasks[nItemFileIndex & 0x1F]))
+                            if (nQuality == ITEMMODTYPE_UNIQUE && !(pGame->dwUniqueFlags[nItemFileIndex >> 5] & gdwBitMasks[nItemFileIndex & 0x1F]))
                             {
                                 nUniqueItemId = nItemFileIndex;
                             }
@@ -900,17 +900,17 @@ void __fastcall PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, D2UnitStrc* pUnit,
 
                         switch (ITEMS_GetItemQuality(pCurrentOutput))
                         {
-                        case ITEMQUAL_MAGIC:
-                        case ITEMQUAL_TEMPERED:
+                        case ITEMMODTYPE_MAGIC:
+                        case ITEMMODTYPE_TEMPERED:
                             if (nMaxSockets > 3)
                             {
                                 nMaxSockets = 3;
                             }
                             break;
-                        case ITEMQUAL_SET:
-                        case ITEMQUAL_RARE:
-                        case ITEMQUAL_UNIQUE:
-                        case ITEMQUAL_CRAFT:
+                        case ITEMMODTYPE_SET:
+                        case ITEMMODTYPE_RARE:
+                        case ITEMMODTYPE_UNIQUE:
+                        case ITEMMODTYPE_CRAFTED:
                             if (nMaxSockets > 1)
                             {
                                 nMaxSockets = 1;
@@ -2488,7 +2488,7 @@ int32_t __fastcall sub_6FC93430(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitSt
             }
             else
             {
-                if (pItem->dwUnitType == UNIT_ITEM && ITEMS_GetItemQuality(pItem) == ITEMQUAL_UNIQUE)
+                if (pItem->dwUnitType == UNIT_ITEM && ITEMS_GetItemQuality(pItem) == ITEMMODTYPE_UNIQUE)
                 {
                     D2UniqueItemsTxt* pUniqueItemsTxtRecord = ITEMS_GetUniqueItemsTxtRecord(ITEMS_GetFileIndex(pItem));
                     if (pUniqueItemsTxtRecord && pUniqueItemsTxtRecord->dwUniqueItemFlags & gdwBitMasks[UNIQUEITEMSFLAGINDEX_CARRY1])

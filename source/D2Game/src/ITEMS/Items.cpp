@@ -105,7 +105,7 @@ int32_t __fastcall ITEMS_CanUniqueItemBeDropped(D2GameStrc* pGame, D2UnitStrc* p
         return 1;
     }
 
-    if ((pItemsTxtRecord->nQuest || ITEMS_GetItemQuality(pItem) != ITEMQUAL_UNIQUE || !ITEMS_HasUniqueBeenDroppedAlready(pGame, nFileIndex)) && nFileIndex <= 4096)
+    if ((pItemsTxtRecord->nQuest || ITEMS_GetItemQuality(pItem) != ITEMMODTYPE_UNIQUE || !ITEMS_HasUniqueBeenDroppedAlready(pGame, nFileIndex)) && nFileIndex <= 4096)
     {
         pGame->dwUniqueFlags[nFileIndex >> 5] |= gdwBitMasks[nFileIndex & 0x1F];
         return 1;
@@ -233,7 +233,7 @@ void __fastcall ITEMS_MakeEthereal(D2UnitStrc* pItem, D2ItemDropStrc* pItemDrop)
     }
 
     const int32_t nItemQuality = ITEMS_GetItemQuality(pItem);
-    if (nItemQuality == ITEMQUAL_INFERIOR || nItemQuality == ITEMQUAL_SET || ITEMS_IsQuestItem(pItem))
+    if (nItemQuality == ITEMMODTYPE_LOWQUALITY || nItemQuality == ITEMMODTYPE_SET || ITEMS_IsQuestItem(pItem))
     {
         return;
     }
@@ -428,7 +428,7 @@ int32_t __fastcall ITEMS_RollItemQuality(D2UnitStrc* pItem, D2ItemDropStrc* pIte
 {
     constexpr int32_t nItemQualities[] =
     {
-        ITEMQUAL_UNIQUE, ITEMQUAL_RARE, ITEMQUAL_SET, ITEMQUAL_MAGIC, ITEMQUAL_SUPERIOR, ITEMQUAL_NORMAL
+        ITEMMODTYPE_UNIQUE, ITEMMODTYPE_RARE, ITEMMODTYPE_SET, ITEMMODTYPE_MAGIC, ITEMMODTYPE_HIQUALITY, ITEMMODTYPE_NORMAL
     };
 
     if (ITEMS_GetItemFormat(pItem) >= 1u && pItemDrop->nQuality != 0)
@@ -446,7 +446,7 @@ int32_t __fastcall ITEMS_RollItemQuality(D2UnitStrc* pItem, D2ItemDropStrc* pIte
 
     if (pItemsTxtRecord->nQuest)
     {
-        return ITEMQUAL_NORMAL;
+        return ITEMMODTYPE_NORMAL;
     }
 
     int32_t nItemLevel = pItemDrop->nItemLvl;
@@ -462,7 +462,7 @@ int32_t __fastcall ITEMS_RollItemQuality(D2UnitStrc* pItem, D2ItemDropStrc* pIte
         }
     }
 
-    int32_t nItemQuality = ITEMQUAL_INFERIOR;
+    int32_t nItemQuality = ITEMMODTYPE_LOWQUALITY;
 
     int32_t nChance = 0;
     if (ITEMS_GetItemFormat(pItem) < 1u)
@@ -471,33 +471,33 @@ int32_t __fastcall ITEMS_RollItemQuality(D2UnitStrc* pItem, D2ItemDropStrc* pIte
         {
             switch (nItemQualities[i])
             {
-            case ITEMQUAL_UNIQUE:
-                nItemQuality = ITEMQUAL_UNIQUE;
+            case ITEMMODTYPE_UNIQUE:
+                nItemQuality = ITEMMODTYPE_UNIQUE;
                 nChance = pItemRatioTxtRecord->dwUnique - nItemLevel;
                 break;
 
-            case ITEMQUAL_RARE:
-                nItemQuality = ITEMQUAL_RARE;
+            case ITEMMODTYPE_RARE:
+                nItemQuality = ITEMMODTYPE_RARE;
                 nChance = pItemRatioTxtRecord->dwRare - nItemLevel;
                 break;
 
-            case ITEMQUAL_SET:
-                nItemQuality = ITEMQUAL_SET;
+            case ITEMMODTYPE_SET:
+                nItemQuality = ITEMMODTYPE_SET;
                 nChance = pItemRatioTxtRecord->dwSet - nItemLevel;
                 break;
 
-            case ITEMQUAL_MAGIC:
-                nItemQuality = ITEMQUAL_MAGIC;
+            case ITEMMODTYPE_MAGIC:
+                nItemQuality = ITEMMODTYPE_MAGIC;
                 nChance = pItemRatioTxtRecord->dwMagic - nItemLevel / pItemRatioTxtRecord->dwMagicDivisor;
                 break;
 
-            case ITEMQUAL_SUPERIOR:
-                nItemQuality = ITEMQUAL_SUPERIOR;
+            case ITEMMODTYPE_HIQUALITY:
+                nItemQuality = ITEMMODTYPE_HIQUALITY;
                 nChance = pItemRatioTxtRecord->dwHiQuality - nItemLevel / pItemRatioTxtRecord->dwHiQualityDivisor;
                 break;
 
-            case ITEMQUAL_NORMAL:
-                nItemQuality = ITEMQUAL_NORMAL;
+            case ITEMMODTYPE_NORMAL:
+                nItemQuality = ITEMMODTYPE_NORMAL;
                 nChance = pItemRatioTxtRecord->dwNormal - nItemLevel / pItemRatioTxtRecord->dwNormalDivisor;
                 break;
 
@@ -517,33 +517,33 @@ int32_t __fastcall ITEMS_RollItemQuality(D2UnitStrc* pItem, D2ItemDropStrc* pIte
         {
             switch (nItemQualities[i])
             {
-            case ITEMQUAL_UNIQUE:
-                nItemQuality = ITEMQUAL_UNIQUE;
+            case ITEMMODTYPE_UNIQUE:
+                nItemQuality = ITEMMODTYPE_UNIQUE;
                 nChance = pItemRatioTxtRecord->dwUnique - nItemLevel / pItemRatioTxtRecord->dwUniqueDivisor;
                 break;
 
-            case ITEMQUAL_RARE:
-                nItemQuality = ITEMQUAL_RARE;
+            case ITEMMODTYPE_RARE:
+                nItemQuality = ITEMMODTYPE_RARE;
                 nChance = pItemRatioTxtRecord->dwRare - nItemLevel / pItemRatioTxtRecord->dwRareDivisor;
                 break;
 
-            case ITEMQUAL_SET:
-                nItemQuality = ITEMQUAL_SET;
+            case ITEMMODTYPE_SET:
+                nItemQuality = ITEMMODTYPE_SET;
                 nChance = pItemRatioTxtRecord->dwSet - nItemLevel / pItemRatioTxtRecord->dwSetDivisor;
                 break;
 
-            case ITEMQUAL_MAGIC:
-                nItemQuality = ITEMQUAL_MAGIC;
+            case ITEMMODTYPE_MAGIC:
+                nItemQuality = ITEMMODTYPE_MAGIC;
                 nChance = pItemRatioTxtRecord->dwMagic - nItemLevel / pItemRatioTxtRecord->dwMagicDivisor;
                 break;
 
-            case ITEMQUAL_SUPERIOR:
-                nItemQuality = ITEMQUAL_SUPERIOR;
+            case ITEMMODTYPE_HIQUALITY:
+                nItemQuality = ITEMMODTYPE_HIQUALITY;
                 nChance = pItemRatioTxtRecord->dwHiQuality - nItemLevel / pItemRatioTxtRecord->dwHiQualityDivisor;
                 break;
 
-            case ITEMQUAL_NORMAL:
-                nItemQuality = ITEMQUAL_NORMAL;
+            case ITEMMODTYPE_NORMAL:
+                nItemQuality = ITEMMODTYPE_NORMAL;
                 nChance = pItemRatioTxtRecord->dwNormal - nItemLevel / pItemRatioTxtRecord->dwNormalDivisor;
                 break;
 
@@ -558,7 +558,7 @@ int32_t __fastcall ITEMS_RollItemQuality(D2UnitStrc* pItem, D2ItemDropStrc* pIte
         }
     }
 
-    return (pItemDrop->dwFlags2 & ITEMDROPFLAG_SUPERIOR) ? ITEMQUAL_SUPERIOR : ITEMQUAL_INFERIOR;
+    return (pItemDrop->dwFlags2 & ITEMDROPFLAG_SUPERIOR) ? ITEMMODTYPE_HIQUALITY : ITEMMODTYPE_LOWQUALITY;
 }
 
 //D2Game.0x6FC4E1A0
@@ -583,8 +583,8 @@ void __fastcall sub_6FC4E1F0(D2GameStrc* pGame, D2ItemDropStrc* pItemDrop, D2Uni
     ITEMS_SetItemStartSeed(*ppItem, nLowSeed);
     SEED_InitLowSeed(ITEMS_GetItemSeed(*ppItem), nLowSeed);
     ITEMS_RollItemQuality(*ppItem, pItemDrop);
-    ITEMS_SetItemQuality(*ppItem, ITEMQUAL_NORMAL);
-    pItemDrop->nQuality = ITEMQUAL_NORMAL;
+    ITEMS_SetItemQuality(*ppItem, ITEMMODTYPE_NORMAL);
+    pItemDrop->nQuality = ITEMMODTYPE_NORMAL;
 
     sub_6FC4DC20(pGame, *ppItem, pItemDrop);
 }
@@ -598,8 +598,8 @@ int32_t __fastcall sub_6FC4E430(D2GameStrc* pGame, D2ItemDropStrc* pItemDrop, D2
     ITEMS_SetItemStartSeed(*ppItem, *pLowSeed);
     SEED_InitLowSeed(ITEMS_GetItemSeed(*ppItem), *pLowSeed);
     ITEMS_RollItemQuality(*ppItem, pItemDrop);
-    ITEMS_SetItemQuality(*ppItem, ITEMQUAL_SUPERIOR);
-    pItemDrop->nQuality = ITEMQUAL_SUPERIOR;
+    ITEMS_SetItemQuality(*ppItem, ITEMMODTYPE_HIQUALITY);
+    pItemDrop->nQuality = ITEMMODTYPE_HIQUALITY;
     *pLowSeed = SEED_GetLowSeed(ITEMS_GetItemSeed(*ppItem));
     return sub_6FC54690(*ppItem, pItemDrop);
 }
@@ -1386,7 +1386,7 @@ D2UnitStrc* __fastcall D2GAME_DropItemAtUnit_6FC4FEC0(D2GameStrc* pGame, D2UnitS
     else
     {
         nItemId = sub_6FC4F4A0(pGame, pSeed, *pItemLevel, a6, a7, bIsMonster);
-        if (nQuality == ITEMQUAL_MAGIC)
+        if (nQuality == ITEMMODTYPE_MAGIC)
         {
             int32_t nCounter = 0;
             D2ItemsTxt* pItemsTxtRecord = DATATBLS_GetItemsTxtRecord(nItemId);
@@ -1828,7 +1828,7 @@ void __fastcall ITEMS_DropGoldPile(D2GameStrc* pGame, D2UnitStrc* pUnit, uint32_
         pRoom = COLLISION_GetFreeCoordinatesWithField(pRoom, &spawnCoords, &unitCoords, 1, COLLIDE_MASK_SPAWN, 0x801u, 1);
         if (pRoom)
         {
-            D2UnitStrc* pGoldPile = D2GAME_CreateItemUnit_6FC501A0(pUnit, nGoldItemId, pGame, 4u, ITEMQUAL_NORMAL, 1u, 1u, 1u, 0, 0, 0);
+            D2UnitStrc* pGoldPile = D2GAME_CreateItemUnit_6FC501A0(pUnit, nGoldItemId, pGame, 4u, ITEMMODTYPE_NORMAL, 1u, 1u, 1u, 0, 0, 0);
             if (pGoldPile)
             {
                 if (nPileValue >= 0 && (pGoldPile->dwUnitType != UNIT_PLAYER || nPileValue <= UNITS_GetInventoryGoldLimit(pGoldPile)))
@@ -2291,12 +2291,12 @@ void __fastcall D2GAME_DropTC_6FC51360(D2GameStrc* pGame, D2UnitStrc* pMonster, 
                     int32_t nItemIndex = 0;
                     if (pTCExInfo->nFlags & 1)
                     {
-                        nItemQuality = ITEMQUAL_UNIQUE;
+                        nItemQuality = ITEMMODTYPE_UNIQUE;
                         nItemIndex = pTCExInfo->nTxtRow + 1;
                     }
                     else if (pTCExInfo->nFlags & 2)
                     {
-                        nItemQuality = ITEMQUAL_SET;
+                        nItemQuality = ITEMMODTYPE_SET;
                         nItemIndex = pTCExInfo->nTxtRow + 1;
                     }
                     else
@@ -2320,11 +2320,11 @@ void __fastcall D2GAME_DropTC_6FC51360(D2GameStrc* pGame, D2UnitStrc* pMonster, 
                                 {
                                     if (pItemTypesTxtRecord->nNormal)
                                     {
-                                        nItemQuality = ITEMQUAL_NORMAL;
+                                        nItemQuality = ITEMMODTYPE_NORMAL;
                                     }
                                     else if (pItemsTxtRecord->nUnique || (pItemTypesTxtRecord->nMagic && pItemsTxtRecord->nQuest))
                                     {
-                                        nItemQuality = ITEMQUAL_UNIQUE;
+                                        nItemQuality = ITEMMODTYPE_UNIQUE;
                                     }
                                     else
                                     {
@@ -2361,7 +2361,7 @@ void __fastcall D2GAME_DropTC_6FC51360(D2GameStrc* pGame, D2UnitStrc* pMonster, 
                                             const int32_t nUniqueChance = nUniqueBase - nUniqueBase * tcArray[nCounter].nUnique / 1024;
                                             if (nUniqueChance <= 0 || ITEMS_RollLimitedRandomNumber(&pMonster->pSeed, nUniqueChance) < 128)
                                             {
-                                                nItemQuality = ITEMQUAL_UNIQUE;
+                                                nItemQuality = ITEMMODTYPE_UNIQUE;
                                             }
                                             else
                                             {
@@ -2380,7 +2380,7 @@ void __fastcall D2GAME_DropTC_6FC51360(D2GameStrc* pGame, D2UnitStrc* pMonster, 
                                                 const int32_t nSetChance = nSetBase - nSetBase * tcArray[nCounter].nSet / 1024;
                                                 if (nSetChance <= 0 || ITEMS_RollLimitedRandomNumber(&pMonster->pSeed, nSetChance) < 128)
                                                 {
-                                                    nItemQuality = ITEMQUAL_SET;
+                                                    nItemQuality = ITEMMODTYPE_SET;
                                                 }
                                                 else
                                                 {
@@ -2401,7 +2401,7 @@ void __fastcall D2GAME_DropTC_6FC51360(D2GameStrc* pGame, D2UnitStrc* pMonster, 
                                                         const int32_t nRareChance = nRareBase - nRareBase * tcArray[nCounter].nRare / 1024;
                                                         if (nRareChance <= 0 || (uint32_t)ITEMS_RollLimitedRandomNumber(&pMonster->pSeed, nRareChance) < 128)
                                                         {
-                                                            nItemQuality = ITEMQUAL_RARE;
+                                                            nItemQuality = ITEMMODTYPE_RARE;
                                                         }
                                                     }
 
@@ -2409,7 +2409,7 @@ void __fastcall D2GAME_DropTC_6FC51360(D2GameStrc* pGame, D2UnitStrc* pMonster, 
                                                     {
                                                         if (pItemTypesTxtRecord->nMagic)
                                                         {
-                                                            nItemQuality = ITEMQUAL_MAGIC;
+                                                            nItemQuality = ITEMMODTYPE_MAGIC;
                                                         }
                                                         else
                                                         {
@@ -2424,7 +2424,7 @@ void __fastcall D2GAME_DropTC_6FC51360(D2GameStrc* pGame, D2UnitStrc* pMonster, 
                                                             const int32_t nMagicChance = nMagicBase - nMagicBase * tcArray[nCounter].nMagic / 1024;
                                                             if (nMagicChance <= 0 || ITEMS_RollLimitedRandomNumber(&pMonster->pSeed, nMagicChance) < 128)
                                                             {
-                                                                nItemQuality = ITEMQUAL_MAGIC;
+                                                                nItemQuality = ITEMMODTYPE_MAGIC;
                                                             }
                                                         }
                                                     }
@@ -2437,18 +2437,18 @@ void __fastcall D2GAME_DropTC_6FC51360(D2GameStrc* pGame, D2UnitStrc* pMonster, 
                                             const int32_t nHighQualityChance = (pItemRatioTxtRecord->dwHiQuality - nLevelDiff / pItemRatioTxtRecord->dwHiQualityDivisor) << 7;
                                             if (nHighQualityChance <= 0 || (uint32_t)ITEMS_RollLimitedRandomNumber(&pMonster->pSeed, nHighQualityChance) < 128)
                                             {
-                                                nItemQuality = ITEMQUAL_SUPERIOR;
+                                                nItemQuality = ITEMMODTYPE_HIQUALITY;
                                             }
                                             else
                                             {
                                                 const int32_t nNormalChance = (pItemRatioTxtRecord->dwNormal - nLevelDiff / pItemRatioTxtRecord->dwNormalDivisor) << 7;
                                                 if (nNormalChance <= 0 || ITEMS_RollLimitedRandomNumber(&pMonster->pSeed, nNormalChance) < 128)
                                                 {
-                                                    nItemQuality = ITEMQUAL_NORMAL;
+                                                    nItemQuality = ITEMMODTYPE_NORMAL;
                                                 }
                                                 else
                                                 {
-                                                    nItemQuality = ITEMQUAL_INFERIOR;
+                                                    nItemQuality = ITEMMODTYPE_LOWQUALITY;
                                                 }
                                             }
                                         }
@@ -2603,7 +2603,7 @@ int32_t __fastcall ITEMS_GetGroundRemovalTime(D2GameStrc* pGame, D2UnitStrc* pUn
     }
 
 	const int32_t nItemQuality = ITEMS_GetItemQuality(pUnit);
-    if (nItemQuality > ITEMQUAL_MAGIC && nItemQuality <= ITEMQUAL_TEMPERED)
+    if (nItemQuality > ITEMMODTYPE_MAGIC && nItemQuality <= ITEMMODTYPE_TEMPERED)
     {
         return pGame->dwGameFrame + 45000;
     }
@@ -2808,7 +2808,7 @@ void __fastcall sub_6FC52650(D2UnitStrc* pUnit, int32_t nItemLvl, int32_t nClass
 
         nBaseLayer = std::max(nBaseLayer, 1);
 
-        if (ITEMS_GetItemQuality(pUnit) == ITEMQUAL_INFERIOR && nBaseLayer >= 4)
+        if (ITEMS_GetItemQuality(pUnit) == ITEMMODTYPE_LOWQUALITY && nBaseLayer >= 4)
         {
             nBaseLayer = 4;
         }
@@ -2831,7 +2831,7 @@ void __fastcall sub_6FC52650(D2UnitStrc* pUnit, int32_t nItemLvl, int32_t nClass
         }
 
         int32_t nValue = 1;
-        if (ITEMS_GetItemFormat(pUnit) < 100u || ITEMS_GetItemQuality(pUnit) != ITEMQUAL_INFERIOR)
+        if (ITEMS_GetItemFormat(pUnit) < 100u || ITEMS_GetItemQuality(pUnit) != ITEMMODTYPE_LOWQUALITY)
         {
             nRand = nItemDropLvl / 2 + ITEMS_RollRandomNumber(ITEMS_GetItemSeed(pUnit)) % 100;
             if (nRand >= 90)

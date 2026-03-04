@@ -109,7 +109,7 @@ D2NPCMessageTableStrc gpAct5Q5NpcMessages[] =
 void __fastcall ACT5Q5_SpawnAncientMonsters(D2QuestDataStrc* pQuestData, D2UnitStrc* pUnit)
 {
 	D2Act5Quest5Strc* pQuestDataEx = (D2Act5Quest5Strc*)pQuestData->pQuestDataEx;
-	if ((pUnit && pUnit->dwAnimMode == OBJMODE_SPECIAL2) || pQuestDataEx->nAncientsSpawned >= 3)
+	if ((pUnit && pUnit->dwAnimMode == OBJECT_MODE_SPECIAL1) || pQuestDataEx->nAncientsSpawned >= 3)
 	{
 		return;
 	}
@@ -158,10 +158,10 @@ void __fastcall ACT5Q5_SpawnAncientMonsters(D2QuestDataStrc* pQuestData, D2UnitS
 		return;
 	}
 
-	if (!pUnit || pUnit->dwAnimMode != OBJMODE_SPECIAL2)
+	if (!pUnit || pUnit->dwAnimMode != OBJECT_MODE_SPECIAL1)
 	{
-		UNITS_ChangeAnimMode(pUnit, OBJMODE_SPECIAL2);
-		pQuestDataEx->nAncientStatueObjectMode[nIndex] = OBJMODE_SPECIAL2;
+		UNITS_ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL1);
+		pQuestDataEx->nAncientStatueObjectMode[nIndex] = OBJECT_MODE_SPECIAL1;
 	}
 
 	pQuestDataEx->bAncientMonsterSpawned[pQuestDataEx->nAncientsSpawned] = 1;
@@ -219,16 +219,16 @@ void __fastcall ACT5Q5_DeactivateAncientMonsters(D2GameStrc* pGame, D2QuestDataS
 		D2UnitStrc* pAncientStatue = SUNIT_GetServerUnit(pQuestData->pGame, UNIT_OBJECT, pQuestDataEx->nAncientStatueGUID[i]);
 		if (pAncientStatue)
 		{
-			UNITS_ChangeAnimMode(pAncientStatue, OBJMODE_NEUTRAL);
+			UNITS_ChangeAnimMode(pAncientStatue, OBJECT_MODE_NEUTRAL);
 		}
-		pQuestDataEx->nAncientStatueObjectMode[i] = OBJMODE_NEUTRAL;
+		pQuestDataEx->nAncientStatueObjectMode[i] = OBJECT_MODE_NEUTRAL;
 	}
 
-	pQuestDataEx->nAltarObjectMode = OBJMODE_NEUTRAL;
+	pQuestDataEx->nAltarObjectMode = OBJECT_MODE_NEUTRAL;
 	D2UnitStrc* pAltar = SUNIT_GetServerUnit(pGame, UNIT_OBJECT, pQuestDataEx->nAltarGUID);
 	if (pAltar)
 	{
-		UNITS_ChangeAnimMode(pAltar, OBJMODE_NEUTRAL);
+		UNITS_ChangeAnimMode(pAltar, OBJECT_MODE_NEUTRAL);
 	}
 }
 
@@ -236,7 +236,7 @@ void __fastcall ACT5Q5_DeactivateAncientMonsters(D2GameStrc* pGame, D2QuestDataS
 void __fastcall ACT5Q5_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_REWARDGRANTED) || STATLIST_GetUnitBaseStat(pUnit, STAT_LEVEL, 0) < 20 * (pGame->nDifficulty + 1))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, BATTLE_OF_THE_ANCIENTS_COMPLETE, QFLAG_REWARDGRANTED) || STATLIST_GetUnitBaseStat(pUnit, STAT_LEVEL, 0) < 20 * (pGame->nDifficulty + 1))
 	{
 		return;
 	}
@@ -253,8 +253,8 @@ void __fastcall ACT5Q5_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pGame, D2UnitS
 		return;
 	}
 
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_REWARDGRANTED);
-	QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_PRIMARYGOALDONE);
+	QUESTRECORD_SetQuestState(pQuestFlags, BATTLE_OF_THE_ANCIENTS_COMPLETE, QFLAG_REWARDGRANTED);
+	QUESTRECORD_SetQuestState(pQuestFlags, BATTLE_OF_THE_ANCIENTS_COMPLETE, QFLAG_PRIMARYGOALDONE);
 	ACT5Q5_RewardPlayer(pGame, pUnit);
 }
 
@@ -352,7 +352,7 @@ void __fastcall ACT5Q5_InitQuestData(D2QuestDataStrc* pQuestData)
 	
 	D2Act5Quest5Strc* pQuestDataEx = D2_ALLOC_STRC_POOL(pQuestData->pGame->pMemoryPool, D2Act5Quest5Strc);
 	pQuestData->pQuestDataEx = pQuestDataEx;
-	pQuestData->nQuestFilter = QUESTSTATEFLAG_A5Q5;
+	pQuestData->nQuestFilter = BATTLE_OF_THE_ANCIENTS_COMPLETE;
 	pQuestData->pfStatusFilter = 0;
 	pQuestData->nInitNo = 4;
 	pQuestData->pfActiveFilter = ACT5Q5_ActiveFilterCallback;
@@ -385,9 +385,9 @@ int32_t __fastcall ACT5Q5_UnitIterate_StatusCyclerEx(D2GameStrc* pGame, D2UnitSt
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_COMPLETEDBEFORE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_PRIMARYGOALDONE)
-		|| QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_COMPLETEDNOW))
+	if (!QUESTRECORD_GetQuestState(pQuestFlags, BATTLE_OF_THE_ANCIENTS_COMPLETE, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, BATTLE_OF_THE_ANCIENTS_COMPLETE, QFLAG_COMPLETEDBEFORE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, BATTLE_OF_THE_ANCIENTS_COMPLETE, QFLAG_PRIMARYGOALDONE)
+		|| QUESTRECORD_GetQuestState(pQuestFlags, BATTLE_OF_THE_ANCIENTS_COMPLETE, QFLAG_COMPLETEDNOW))
 	{
 		QUESTS_StatusCyclerEx(pGame, pUnit, QUEST_A5Q5_ANCIENTS);
 	}
@@ -436,7 +436,7 @@ void __fastcall ACT5Q5_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 		D2UnitStrc* pUnit[3] = {};
 		int32_t i = 0;
 		int32_t j = 0; // TODO: Does j need to ne reset inside the loop?
-		while (pQuestDataEx->nAncientStatueObjectMode[i] == OBJMODE_NEUTRAL)
+		while (pQuestDataEx->nAncientStatueObjectMode[i] == OBJECT_MODE_NEUTRAL)
 		{
 			++i;
 			if (i >= 3)
@@ -455,10 +455,10 @@ void __fastcall ACT5Q5_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 					{
 						for (int32_t k = 0; k < 3; ++k)
 						{
-							UNITS_ChangeAnimMode(pUnit[k], OBJMODE_SPECIAL1);
+							UNITS_ChangeAnimMode(pUnit[k], OBJECT_MODE_SPECIAL0);
 							UNITS_FreeCollisionPath(pUnit[k]);
 							EVENT_SetEvent(pQuestData->pGame, pUnit[k], EVENTTYPE_QUESTFN, pQuestData->pGame->dwGameFrame + 20, 0, 0);
-							pQuestDataEx->nAncientStatueObjectMode[k] = OBJMODE_SPECIAL1;
+							pQuestDataEx->nAncientStatueObjectMode[k] = OBJECT_MODE_SPECIAL0;
 						}
 
 						pQuestDataEx->nAncientsSpawned = 0;
@@ -475,7 +475,7 @@ void __fastcall ACT5Q5_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2Q
 	}
 	else if (nMessageIndex == 20169)
 	{
-		QUESTRECORD_SetQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestData->pGame->nDifficulty], QUESTSTATEFLAG_A5Q5, QFLAG_ENTERAREA);
+		QUESTRECORD_SetQuestState(UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestData->pGame->nDifficulty], BATTLE_OF_THE_ANCIENTS_COMPLETE, QFLAG_ENTERAREA);
 		return;
 	}
 
@@ -526,7 +526,7 @@ int32_t __fastcall ACT5Q5_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_REWARDGRANTED) == 1 || STATLIST_GetUnitBaseStat(pUnit, STAT_LEVEL, 0) < 20 * (pGame->nDifficulty + 1))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, BATTLE_OF_THE_ANCIENTS_COMPLETE, QFLAG_REWARDGRANTED) == 1 || STATLIST_GetUnitBaseStat(pUnit, STAT_LEVEL, 0) < 20 * (pGame->nDifficulty + 1))
 	{
 		return 0;
 	}
@@ -539,11 +539,11 @@ int32_t __fastcall ACT5Q5_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pGame, D
 
 	if (pQuestData->fState == 2)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_STARTED);
+		QUESTRECORD_SetQuestState(pQuestFlags, BATTLE_OF_THE_ANCIENTS_COMPLETE, QFLAG_STARTED);
 	}
 	else if (pQuestData->fState == 3)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_LEAVETOWN);
+		QUESTRECORD_SetQuestState(pQuestFlags, BATTLE_OF_THE_ANCIENTS_COMPLETE, QFLAG_LEAVETOWN);
 	}
 
 	return 0;
@@ -730,12 +730,12 @@ void __fastcall ACT5Q5_Callback08_MonsterKilled(D2QuestDataStrc* pQuestData, D2Q
 	if (pQuestArg->pPlayer)
 	{
 		D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pQuestArg->pPlayer)->pQuestData[pQuestData->pGame->nDifficulty];
-		if (!QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_REWARDGRANTED))
+		if (!QUESTRECORD_GetQuestState(pQuestFlags, BATTLE_OF_THE_ANCIENTS_COMPLETE, QFLAG_REWARDGRANTED))
 		{
 			if (STATLIST_GetUnitBaseStat(pQuestArg->pPlayer, STAT_LEVEL, 0) >= 20 * (pQuestData->pGame->nDifficulty + 1))
 			{
-				QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_REWARDGRANTED);
-				QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_PRIMARYGOALDONE);
+				QUESTRECORD_SetQuestState(pQuestFlags, BATTLE_OF_THE_ANCIENTS_COMPLETE, QFLAG_REWARDGRANTED);
+				QUESTRECORD_SetQuestState(pQuestFlags, BATTLE_OF_THE_ANCIENTS_COMPLETE, QFLAG_PRIMARYGOALDONE);
 				ACT5Q5_RewardPlayer(pQuestArg->pGame, pQuestArg->pPlayer);
 			}
 		}
@@ -785,13 +785,13 @@ bool __fastcall ACT5Q5_Timer_RespawnAncientStatueObjects(D2GameStrc* pGame, D2Qu
 
 			if (pAncientStatue)
 			{
-				UNITS_ChangeAnimMode(pAncientStatue, OBJMODE_OPERATING);
+				UNITS_ChangeAnimMode(pAncientStatue, OBJECT_MODE_OPERATING);
 
 				D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pAncientStatue->dwClassId);
 				EVENT_SetEvent(pGame, pAncientStatue, EVENTTYPE_ENDANIM, pGame->dwGameFrame + (pObjectsTxtRecord->dwFrameCnt[1] >> 8), 0, 0);
 
 				pQuestDataEx->bAncienStatueRespawned[i] = 0;
-				pQuestDataEx->nAncientStatueObjectMode[i] = OBJMODE_OPENED;
+				pQuestDataEx->nAncientStatueObjectMode[i] = OBJECT_MODE_OPENED;
 			}
 			else
 			{
@@ -814,9 +814,9 @@ int32_t __fastcall ACT5Q5_UnitIterate_SetCompletionFlag(D2GameStrc* pGame, D2Uni
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty];
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_REWARDGRANTED) != 1 && QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_PRIMARYGOALDONE) != 1)
+	if (QUESTRECORD_GetQuestState(pQuestFlags, BATTLE_OF_THE_ANCIENTS_COMPLETE, QFLAG_REWARDGRANTED) != 1 && QUESTRECORD_GetQuestState(pQuestFlags, BATTLE_OF_THE_ANCIENTS_COMPLETE, QFLAG_PRIMARYGOALDONE) != 1)
 	{
-		QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_COMPLETEDNOW);
+		QUESTRECORD_SetQuestState(pQuestFlags, BATTLE_OF_THE_ANCIENTS_COMPLETE, QFLAG_COMPLETEDNOW);
 		QUESTS_SendLogUpdateEx(pUnit, QUEST_A5Q5_ANCIENTS, 0);
 	}
 
@@ -905,10 +905,10 @@ void __fastcall ACT5Q5_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2Qu
 				if (!pQuestDataEx->bAncientsDefeated && pQuestDataEx->bSummitDoorInitialized)
 				{
 					D2UnitStrc* pSummitDoor = SUNIT_GetServerUnit(pQuestData->pGame, UNIT_OBJECT, pQuestDataEx->nSummitDoorGUID);
-					if (pSummitDoor && pQuestDataEx->nSummitDoorObjectMode == OBJMODE_NEUTRAL)
+					if (pSummitDoor && pQuestDataEx->nSummitDoorObjectMode == OBJECT_MODE_NEUTRAL)
 					{
-						pQuestDataEx->nSummitDoorObjectMode = OBJMODE_OPENED;
-						UNITS_ChangeAnimMode(pSummitDoor, OBJMODE_OPERATING);
+						pQuestDataEx->nSummitDoorObjectMode = OBJECT_MODE_OPENED;
+						UNITS_ChangeAnimMode(pSummitDoor, OBJECT_MODE_OPERATING);
 					}
 				}
 				return;
@@ -924,10 +924,10 @@ void __fastcall ACT5Q5_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2Qu
 		if (!pQuestDataEx->bAncientsDefeated && pQuestDataEx->bSummitDoorInitialized)
 		{
 			D2UnitStrc* pSummitDoor = SUNIT_GetServerUnit(pQuestData->pGame, UNIT_OBJECT, pQuestDataEx->nSummitDoorGUID);
-			if (pSummitDoor && pQuestDataEx->nSummitDoorObjectMode == OBJMODE_NEUTRAL)
+			if (pSummitDoor && pQuestDataEx->nSummitDoorObjectMode == OBJECT_MODE_NEUTRAL)
 			{
-				pQuestDataEx->nSummitDoorObjectMode = OBJMODE_OPENED;
-				UNITS_ChangeAnimMode(pSummitDoor, OBJMODE_OPERATING);
+				pQuestDataEx->nSummitDoorObjectMode = OBJECT_MODE_OPENED;
+				UNITS_ChangeAnimMode(pSummitDoor, OBJECT_MODE_OPERATING);
 			}
 		}
 	}
@@ -1190,11 +1190,11 @@ void __fastcall OBJECTS_InitFunction73_AncientsDoor(D2ObjInitFnStrc* pOp)
 
 	if (((D2Act5Quest5Strc*)pQuestData->pQuestDataEx)->bQuestCompletedBefore)
 	{
-		UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPENED);
+		UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPENED);
 	}
 	else
 	{
-		UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_NEUTRAL);
+		UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_NEUTRAL);
 	}
 }
 
@@ -1217,7 +1217,7 @@ int32_t __fastcall OBJECTS_OperateFunction65_AncientsAltar(D2ObjOperateFnStrc* p
 
 	D2Act5Quest5Strc* pQuestDataEx = (D2Act5Quest5Strc*)pQuestData->pQuestDataEx;
 
-	if (pObject->dwAnimMode != OBJMODE_NEUTRAL)
+	if (pObject->dwAnimMode != OBJECT_MODE_NEUTRAL)
 	{
 		return 1;
 	}
@@ -1254,8 +1254,8 @@ int32_t __fastcall OBJECTS_OperateFunction65_AncientsAltar(D2ObjOperateFnStrc* p
 		QUESTS_SendScrollMessage(pOp->pPlayer, pObject, 20002);
 	}
 
-	UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
-	pQuestDataEx->nAltarObjectMode = OBJMODE_OPENED;
+	UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
+	pQuestDataEx->nAltarObjectMode = OBJECT_MODE_OPENED;
 	return 1;
 }
 
@@ -1314,13 +1314,13 @@ int32_t __fastcall OBJECTS_OperateFunction66_AncientsDoor(D2ObjOperateFnStrc* pO
 
 	D2ObjectsTxt* pObjectsTxtRecord = DATATBLS_GetObjectsTxtRecord(pOp->nObjectIdx);
 
-	if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+	if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
 	{
-		UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
+		UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
 		DUNGEON_ToggleHasPortalFlag(UNITS_GetRoom(pObject), 0);
 		EVENT_SetEvent(pOp->pGame, pObject, EVENTTYPE_ENDANIM, pOp->pGame->dwGameFrame + (pObjectsTxtRecord->dwFrameCnt[1] >> 8), 0, 0);
 	}
-	else if (pObject->dwAnimMode == OBJMODE_OPENED)
+	else if (pObject->dwAnimMode == OBJECT_MODE_OPENED)
 	{
 		D2GAME_WarpPlayerToTile_6FCA5B20(pOp);
 		DUNGEON_ToggleHasPortalFlag(UNITS_GetRoom(pObject), 1);
@@ -1390,7 +1390,7 @@ int32_t __fastcall OBJECTS_OperateFunction69_InvisibleAncient(D2ObjOperateFnStrc
 {
 	D2BitBufferStrc* pQuestFlags = UNITS_GetPlayerData(pOp->pPlayer)->pQuestData[pOp->pGame->nDifficulty];
 
-	if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q5, QFLAG_ENTERAREA))
+	if (QUESTRECORD_GetQuestState(pQuestFlags, BATTLE_OF_THE_ANCIENTS_COMPLETE, QFLAG_REWARDGRANTED) && !QUESTRECORD_GetQuestState(pQuestFlags, BATTLE_OF_THE_ANCIENTS_COMPLETE, QFLAG_ENTERAREA))
 	{
 		QUESTS_SendScrollMessage(pOp->pPlayer, pOp->pObject, 20169);
 	}
@@ -1412,10 +1412,10 @@ void __fastcall OBJECTS_InitFunction76_SummitDoor(D2ObjInitFnStrc* pOp)
 	pQuestDataEx->nSummitDoorGUID = nUnitId;
 
 	UNITS_ChangeAnimMode(pOp->pObject, pQuestDataEx->nSummitDoorObjectMode);
-	if (!pQuestDataEx->bAncientsDefeated && pQuestDataEx->nSummitDoorObjectMode != OBJMODE_OPENED)
+	if (!pQuestDataEx->bAncientsDefeated && pQuestDataEx->nSummitDoorObjectMode != OBJECT_MODE_OPENED)
 	{
-		pQuestDataEx->nSummitDoorObjectMode = OBJMODE_OPENED;
-		UNITS_ChangeAnimMode(pOp->pObject, OBJMODE_OPERATING);
+		pQuestDataEx->nSummitDoorObjectMode = OBJECT_MODE_OPENED;
+		UNITS_ChangeAnimMode(pOp->pObject, OBJECT_MODE_OPERATING);
 	}
 }
 
@@ -1437,12 +1437,12 @@ int32_t __fastcall OBJECTS_OperateFunction71_SummitDoor(D2ObjOperateFnStrc* pOp,
 
 	D2Act5Quest5Strc* pQuestDataEx = (D2Act5Quest5Strc*)pQuestData->pQuestDataEx;
 
-	if (pObject->dwAnimMode == OBJMODE_NEUTRAL)
+	if (pObject->dwAnimMode == OBJECT_MODE_NEUTRAL)
 	{
 		if (!pQuestDataEx->bAncientsDefeated)
 		{
-			UNITS_ChangeAnimMode(pObject, OBJMODE_OPERATING);
-			pQuestDataEx->nSummitDoorObjectMode = OBJMODE_OPENED;
+			UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
+			pQuestDataEx->nSummitDoorObjectMode = OBJECT_MODE_OPENED;
 			return 0;
 		}
 
@@ -1450,16 +1450,16 @@ int32_t __fastcall OBJECTS_OperateFunction71_SummitDoor(D2ObjOperateFnStrc* pOp,
 		return 0;
 	}
 
-	if (pObject->dwAnimMode != OBJMODE_OPERATING)
+	if (pObject->dwAnimMode != OBJECT_MODE_OPERATING)
 	{
-		if (pObject->dwAnimMode == OBJMODE_OPENED)
+		if (pObject->dwAnimMode == OBJECT_MODE_OPENED)
 		{
 			if (pQuestDataEx->bAncientsDefeated)
 			{
 				if (pQuestDataEx->bAncientsActivated)
 				{
-					UNITS_ChangeAnimMode(pObject, OBJMODE_NEUTRAL);
-					pQuestDataEx->nSummitDoorObjectMode = OBJMODE_NEUTRAL;
+					UNITS_ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
+					pQuestDataEx->nSummitDoorObjectMode = OBJECT_MODE_NEUTRAL;
 				}
 			}
 			else
@@ -1469,13 +1469,13 @@ int32_t __fastcall OBJECTS_OperateFunction71_SummitDoor(D2ObjOperateFnStrc* pOp,
 
 			if (pQuestDataEx->bAncientsDefeated)
 			{
-				pQuestDataEx->nSummitDoorObjectMode = OBJMODE_NEUTRAL;
-				UNITS_ChangeAnimMode(pObject, OBJMODE_NEUTRAL);
+				pQuestDataEx->nSummitDoorObjectMode = OBJECT_MODE_NEUTRAL;
+				UNITS_ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
 			}
 			else
 			{
 				SUNIT_AttachSound(pOp->pPlayer, 19, pOp->pPlayer);
-				UNITS_ChangeAnimMode(pObject, OBJMODE_OPENED);
+				UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPENED);
 			}
 		}
 		return 0;
@@ -1483,13 +1483,13 @@ int32_t __fastcall OBJECTS_OperateFunction71_SummitDoor(D2ObjOperateFnStrc* pOp,
 
 	if (pQuestDataEx->bAncientsDefeated)
 	{
-		pQuestDataEx->nSummitDoorObjectMode = OBJMODE_NEUTRAL;
-		UNITS_ChangeAnimMode(pObject, OBJMODE_NEUTRAL);
+		pQuestDataEx->nSummitDoorObjectMode = OBJECT_MODE_NEUTRAL;
+		UNITS_ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
 	}
 	else
 	{
 		SUNIT_AttachSound(pOp->pPlayer, 19, pOp->pPlayer);
-		UNITS_ChangeAnimMode(pObject, OBJMODE_OPENED);
+		UNITS_ChangeAnimMode(pObject, OBJECT_MODE_OPENED);
 	}
 
 	return 1;

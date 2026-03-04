@@ -527,7 +527,7 @@ void __fastcall D2GAME_ITEMS_UpdateItemStatlist_6FC42310(D2GameStrc* pGame, D2Un
     }
     else
     {
-        if (ITEMS_GetItemQuality(pItem) == ITEMQUAL_SET)
+        if (ITEMS_GetItemQuality(pItem) == ITEMMODTYPE_SET)
         {
             ITEMS_UpdateSets(pUnit, pItem, 0, 0);
         }
@@ -579,7 +579,7 @@ void __fastcall D2GAME_ITEMS_UpdateTransferredProperties_6FC424E0(D2GameStrc* pG
         return;
     }
 
-    if (ITEMS_GetItemQuality(pItem) == ITEMQUAL_SET)
+    if (ITEMS_GetItemQuality(pItem) == ITEMMODTYPE_SET)
     {
         ITEMS_UpdateSets(pTarget, pItem, 1, 0);
     }
@@ -617,10 +617,10 @@ int32_t __fastcall sub_6FC425F0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc
 {
     constexpr int nQuestIds[8] =
     {
-        QUESTSTATEFLAG_A1Q3, QUESTSTATEFLAG_A1Q4,
-        QUESTSTATEFLAG_A3Q2, QUESTSTATEFLAG_A3Q1,
-        QUESTSTATEFLAG_A3Q3, QUESTSTATEFLAG_A3Q2,
-        QUESTSTATEFLAG_A4Q3, QUESTSTATEFLAG_A4Q1
+        TOOLS_OF_THE_TRADE_COMPLETE, CAIRN_STONES_COMPLETE,
+        KHALIMS_FLAIL_COMPLETE, LAM_ESENS_TOME_COMPLETE,
+        BLADE_OF_THE_OLD_RELIGION_COMPLETE, KHALIMS_FLAIL_COMPLETE,
+        SOUL_STONE_COMPLETE, THE_FALLEN_ANGEL_COMPLETE
     };
 
     D2UnitStrc* pPreviousItem = INVENTORY_GetFirstItem(pUnit->pInventory);
@@ -635,7 +635,7 @@ int32_t __fastcall sub_6FC425F0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc
         return 0;
     }
     
-    if (pItem && pItem->dwUnitType == UNIT_ITEM && ITEMS_GetItemQuality(pItem) == ITEMQUAL_UNIQUE)
+    if (pItem && pItem->dwUnitType == UNIT_ITEM && ITEMS_GetItemQuality(pItem) == ITEMMODTYPE_UNIQUE)
     {
         D2UniqueItemsTxt* pUniqueItemsTxtRecord = ITEMS_GetUniqueItemsTxtRecord(ITEMS_GetFileIndex(pItem));
         if (pUniqueItemsTxtRecord && pUniqueItemsTxtRecord->dwUniqueItemFlags & gdwBitMasks[UNIQUEITEMSFLAGINDEX_CARRY1] && sub_6FC428F0(pItem, pItemsTxtRecord, pPreviousItem))
@@ -652,60 +652,60 @@ int32_t __fastcall sub_6FC425F0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc
     const uint32_t nItemCode = pItemsTxtRecord->dwCode;
     if (nItemCode == ' ssa')
     {
-        if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A2Q1, QFLAG_CUSTOM1))
+        if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], RADAMENTS_LAIR_COMPLETE, QFLAG_CUSTOM1))
         {
             return 0;
         }
     }
     else if (nItemCode == ' 43j')
     {
-        if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A3Q4, QFLAG_REWARDGRANTED))
+        if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], THE_GOLDEN_BIRD_COMPLETE, QFLAG_REWARDGRANTED))
         {
             return 0;
         }
     }
     else if (nItemCode == ' zyx')
     {
-        if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A3Q4, QFLAG_CUSTOM1))
+        if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], THE_GOLDEN_BIRD_COMPLETE, QFLAG_CUSTOM1))
         {
             return 0;
         }
     }
     else if (nItemCode == ' 33g')
     {
-        if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM3))
+        if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM3))
         {
             return 0;
         }
 
-        if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A3Q3, QFLAG_CUSTOM4))
+        if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], BLADE_OF_THE_OLD_RELIGION_COMPLETE, QFLAG_CUSTOM4))
         {
             return 0;
         }
     }
     else if (nItemCode == ' 2rt')
     {
-        if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM4))
+        if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], FREE_DREHYA_COMPLETE, QFLAG_CUSTOM4))
         {
             return 0;
         }
 
-        if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM3))
+        if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], FREE_DREHYA_COMPLETE, QFLAG_CUSTOM3))
         {
             return 0;
         }
     }
 
-    if (pItemsTxtRecord->nQuest == QUESTSTATEFLAG_A2Q2)
+    if (pItemsTxtRecord->nQuest == STAFF_OF_MANY_PARTS_COMPLETE)
     {
-        if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A2Q2, QFLAG_REWARDGRANTED) && pItemsTxtRecord->dwCode != ' xob')
+        if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], STAFF_OF_MANY_PARTS_COMPLETE, QFLAG_REWARDGRANTED) && pItemsTxtRecord->dwCode != ' xob')
         {
             return 0;
         }
     }
-    else if (pItemsTxtRecord->nQuest == QUESTSTATEFLAG_A1Q5)
+    else if (pItemsTxtRecord->nQuest == FORGOTTEN_TOWER_COMPLETE)
     {
-        if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A1Q4, QFLAG_REWARDGRANTED) && pItemsTxtRecord->dwCode != ' gel')
+        if (QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pUnit)->pQuestData[pGame->nDifficulty], CAIRN_STONES_COMPLETE, QFLAG_REWARDGRANTED) && pItemsTxtRecord->dwCode != ' gel')
         {
             return 0;
         }
@@ -746,7 +746,7 @@ int32_t __fastcall sub_6FC425F0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc
 int32_t __fastcall sub_6FC428F0(D2UnitStrc* pItem, D2ItemsTxt* pItemsTxtRecordArg, D2UnitStrc* pPreviousItem)
 {
     int32_t nUniqueId = -1;
-    if (pItem && pItem->dwUnitType == UNIT_ITEM && ITEMS_GetItemQuality(pItem) == ITEMQUAL_UNIQUE)
+    if (pItem && pItem->dwUnitType == UNIT_ITEM && ITEMS_GetItemQuality(pItem) == ITEMMODTYPE_UNIQUE)
     {
         D2UniqueItemsTxt* pUniqueItemsTxtRecord = ITEMS_GetUniqueItemsTxtRecord(ITEMS_GetFileIndex(pItem));
         if (pUniqueItemsTxtRecord && pUniqueItemsTxtRecord->dwUniqueItemFlags & gdwBitMasks[UNIQUEITEMSFLAGINDEX_CARRY1])
@@ -767,7 +767,7 @@ int32_t __fastcall sub_6FC428F0(D2UnitStrc* pItem, D2ItemsTxt* pItemsTxtRecordAr
 
         if (pCheckedItem)
         {
-            if (nUniqueId >= 0 && ITEMS_GetInvPage(pCheckedItem) != 1 && ITEMS_GetItemQuality(pCheckedItem) == ITEMQUAL_UNIQUE && ITEMS_GetFileIndex(pCheckedItem) == nUniqueId)
+            if (nUniqueId >= 0 && ITEMS_GetInvPage(pCheckedItem) != 1 && ITEMS_GetItemQuality(pCheckedItem) == ITEMMODTYPE_UNIQUE && ITEMS_GetFileIndex(pCheckedItem) == nUniqueId)
             {
                 return 1;
             }
@@ -2094,7 +2094,7 @@ void __fastcall D2GAME_ITEMS_UpdateInventoryItems_6FC44A90(D2GameStrc* pGame, D2
     {
         D2UnitStrc* pBodyLocItem = INVENTORY_GetItemFromBodyLoc(pUnit->pInventory, i);
         if (pBodyLocItem
-            && ITEMS_GetItemQuality(pBodyLocItem) == ITEMQUAL_SET
+            && ITEMS_GetItemQuality(pBodyLocItem) == ITEMMODTYPE_SET
             && !ITEMS_CheckItemFlag(pBodyLocItem, IFLAG_BROKEN, __LINE__, __FILE__)
             && !ITEMS_CheckItemFlag(pBodyLocItem, IFLAG_NOEQUIP, __LINE__, __FILE__))
         {
@@ -3907,9 +3907,9 @@ int32_t __fastcall sub_6FC47D30(D2GameStrc* pGame, D2UnitStrc* pUnit, int32_t nI
                         }
                     }
 
-                    if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_CUSTOM1))
+                    if (QUESTRECORD_GetQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_CUSTOM1))
                     {
-                        QUESTRECORD_ClearQuestState(pQuestFlags, QUESTSTATEFLAG_A2Q1, QFLAG_CUSTOM1);
+                        QUESTRECORD_ClearQuestState(pQuestFlags, RADAMENTS_LAIR_COMPLETE, QFLAG_CUSTOM1);
                         STATLIST_AddUnitStat(pUnit, STAT_SKILLPTS, 1, 0);
                         QUESTS_SendLogUpdate(pUnit, QUEST_A2Q1_RADAMENT);
                         D2GAME_UpdateClientItem_6FC3E9D0(SUNIT_GetClientFromPlayer(pUnit, __FILE__, __LINE__), pUnit, pItem, 0x20);
@@ -3934,9 +3934,9 @@ int32_t __fastcall sub_6FC47D30(D2GameStrc* pGame, D2UnitStrc* pUnit, int32_t nI
                         }
                     }
 
-                    if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_CUSTOM1))
+                    if (QUESTRECORD_GetQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_CUSTOM1))
                     {
-                        QUESTRECORD_ClearQuestState(pQuestFlags, QUESTSTATEFLAG_A3Q4, QFLAG_CUSTOM1);
+                        QUESTRECORD_ClearQuestState(pQuestFlags, THE_GOLDEN_BIRD_COMPLETE, QFLAG_CUSTOM1);
                         STATLIST_AddUnitStat(pUnit, STAT_MAXHP, 5120, 0);
                         QUESTS_SendLogUpdate(pUnit, QUEST_A3Q4_GOLDENBIRD);
                         D2GAME_UpdateClientItem_6FC3E9D0(SUNIT_GetClientFromPlayer(pUnit, __FILE__, __LINE__), pUnit, pItem, 0x20);
@@ -3961,9 +3961,9 @@ int32_t __fastcall sub_6FC47D30(D2GameStrc* pGame, D2UnitStrc* pUnit, int32_t nI
                         }
                     }
 
-                    if (QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM4) && !QUESTRECORD_GetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM3))
+                    if (QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_CUSTOM4) && !QUESTRECORD_GetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_CUSTOM3))
                     {
-                        QUESTRECORD_SetQuestState(pQuestFlags, QUESTSTATEFLAG_A5Q3, QFLAG_CUSTOM3);
+                        QUESTRECORD_SetQuestState(pQuestFlags, FREE_DREHYA_COMPLETE, QFLAG_CUSTOM3);
                         ACT5Q3_ApplyResistanceReward(pGame, pUnit);
                         QUESTS_SendLogUpdate(pUnit, QUEST_A5Q3_PRISONOFICE);
                         D2GAME_UpdateClientItem_6FC3E9D0(SUNIT_GetClientFromPlayer(pUnit, __FILE__, __LINE__), pUnit, pItem, 0x20);
@@ -6278,13 +6278,13 @@ int32_t __fastcall sub_6FC4C5F0_End(D2GameStrc* pGame, D2UnitStrc* pItem, D2Item
     {
         switch (nItemQuality)
         {
-        case ITEMQUAL_INFERIOR:
-        case ITEMQUAL_NORMAL:
-        case ITEMQUAL_SUPERIOR:
-        case ITEMQUAL_MAGIC:
-        case ITEMQUAL_RARE:
-        case ITEMQUAL_CRAFT:
-        case ITEMQUAL_TEMPERED:
+        case ITEMMODTYPE_LOWQUALITY:
+        case ITEMMODTYPE_NORMAL:
+        case ITEMMODTYPE_HIQUALITY:
+        case ITEMMODTYPE_MAGIC:
+        case ITEMMODTYPE_RARE:
+        case ITEMMODTYPE_CRAFTED:
+        case ITEMMODTYPE_TEMPERED:
             if (pItemsTxtRecord->wAutoPrefix)
             {
                 const int16_t nAutoAffix = ITEMS_RollMagicAffixes(pItem, 0, 1, 0, 1, 0, pItemsTxtRecord->wAutoPrefix);
@@ -6340,33 +6340,33 @@ int32_t __fastcall sub_6FC4C5F0(D2GameStrc* pGame, D2UnitStrc** ppUnit, D2ItemDr
     {
         if (ITEMS_IsQuestItem(pItem))
         {
-            ITEMS_SetItemQuality(pItem, ITEMQUAL_UNIQUE);
+            ITEMS_SetItemQuality(pItem, ITEMMODTYPE_UNIQUE);
         }
         else if (!ITEMS_IsMagSetRarUniCrfOrTmp(pItem))
         {
-            ITEMS_SetItemQuality(pItem, ITEMQUAL_MAGIC);
+            ITEMS_SetItemQuality(pItem, ITEMMODTYPE_MAGIC);
         }
     }
 
-    if (!ITEMS_CanBeRare(pItem) && ITEMS_GetItemQuality(pItem) == ITEMQUAL_RARE)
+    if (!ITEMS_CanBeRare(pItem) && ITEMS_GetItemQuality(pItem) == ITEMMODTYPE_RARE)
     {
-        ITEMS_SetItemQuality(pItem, ITEMQUAL_MAGIC);
+        ITEMS_SetItemQuality(pItem, ITEMMODTYPE_MAGIC);
     }
 
     if (ITEMS_GetUniqueColumnFromItemsTxt(pItem))
     {
-        ITEMS_SetItemQuality(pItem, ITEMQUAL_UNIQUE);
+        ITEMS_SetItemQuality(pItem, ITEMMODTYPE_UNIQUE);
     }
 
     if (ITEMS_CanBeNormal(pItem))
     {
-        ITEMS_SetItemQuality(pItem, ITEMQUAL_NORMAL);
+        ITEMS_SetItemQuality(pItem, ITEMMODTYPE_NORMAL);
     }
 
     uint32_t nSeed = 0;
     switch (ITEMS_GetItemQuality(pItem))
     {
-    case ITEMQUAL_INFERIOR:
+    case ITEMMODTYPE_LOWQUALITY:
     {
         nSeed = SEED_GetLowSeed(ITEMS_GetItemSeed(pItem));
         if (!sub_6FC55270(pItem, pItemDrop))
@@ -6384,13 +6384,13 @@ int32_t __fastcall sub_6FC4C5F0(D2GameStrc* pGame, D2UnitStrc** ppUnit, D2ItemDr
             ITEMS_SetItemStartSeed(pItem, nSeed);
             SEED_InitLowSeed(ITEMS_GetItemSeed(pItem), nSeed);
             ITEMS_RollItemQuality(pItem, pItemDrop);
-            ITEMS_SetItemQuality(pItem, ITEMQUAL_NORMAL);
-            pItemDrop->nQuality = ITEMQUAL_NORMAL;
+            ITEMS_SetItemQuality(pItem, ITEMMODTYPE_NORMAL);
+            pItemDrop->nQuality = ITEMMODTYPE_NORMAL;
             sub_6FC4DC20(pGame, pItem, pItemDrop);
         }
         break;
     }
-    case ITEMQUAL_NORMAL:
+    case ITEMMODTYPE_NORMAL:
     {
         if (ITEMS_GetItemFormat(pItem))
         {
@@ -6403,7 +6403,7 @@ int32_t __fastcall sub_6FC4C5F0(D2GameStrc* pGame, D2UnitStrc** ppUnit, D2ItemDr
 
         break;
     }
-    case ITEMQUAL_SUPERIOR:
+    case ITEMMODTYPE_HIQUALITY:
     {
         ITEMS_SetFileIndex(pItem, -1);
         nSeed = SEED_GetLowSeed(ITEMS_GetItemSeed(pItem));
@@ -6423,13 +6423,13 @@ int32_t __fastcall sub_6FC4C5F0(D2GameStrc* pGame, D2UnitStrc** ppUnit, D2ItemDr
             ITEMS_SetItemStartSeed(pItem, nSeed);
             SEED_InitLowSeed(ITEMS_GetItemSeed(pItem), nSeed);
             ITEMS_RollItemQuality(pItem, pItemDrop);
-            ITEMS_SetItemQuality(pItem, ITEMQUAL_NORMAL);
-            pItemDrop->nQuality = ITEMQUAL_NORMAL;
+            ITEMS_SetItemQuality(pItem, ITEMMODTYPE_NORMAL);
+            pItemDrop->nQuality = ITEMMODTYPE_NORMAL;
             sub_6FC4DC20(pGame, pItem, pItemDrop);
         }
         break;
     }
-    case ITEMQUAL_RARE:
+    case ITEMMODTYPE_RARE:
     {
         ITEMS_AssignRarePrefix(pItem, 0);
         ITEMS_AssignRareSuffix(pItem, 0);
@@ -6450,8 +6450,8 @@ int32_t __fastcall sub_6FC4C5F0(D2GameStrc* pGame, D2UnitStrc** ppUnit, D2ItemDr
             ITEMS_SetItemStartSeed(pItem, nSeed);
             SEED_InitLowSeed(ITEMS_GetItemSeed(pItem), nSeed);
             ITEMS_RollItemQuality(pItem, pItemDrop);
-            ITEMS_SetItemQuality(pItem, ITEMQUAL_MAGIC);
-            pItemDrop->nQuality = ITEMQUAL_MAGIC;
+            ITEMS_SetItemQuality(pItem, ITEMMODTYPE_MAGIC);
+            pItemDrop->nQuality = ITEMMODTYPE_MAGIC;
 
             nSeed = SEED_GetLowSeed(ITEMS_GetItemSeed(pItem));
             if (!sub_6FC4D5E0(ppUnit, pItemDrop))
@@ -6469,8 +6469,8 @@ int32_t __fastcall sub_6FC4C5F0(D2GameStrc* pGame, D2UnitStrc** ppUnit, D2ItemDr
                 ITEMS_SetItemStartSeed(pItem, nSeed);
                 SEED_InitLowSeed(ITEMS_GetItemSeed(pItem), nSeed);
                 ITEMS_RollItemQuality(pItem, pItemDrop);
-                ITEMS_SetItemQuality(pItem, ITEMQUAL_SUPERIOR);
-                pItemDrop->nQuality = ITEMQUAL_SUPERIOR;
+                ITEMS_SetItemQuality(pItem, ITEMMODTYPE_HIQUALITY);
+                pItemDrop->nQuality = ITEMMODTYPE_HIQUALITY;
 
                 nSeed = SEED_GetLowSeed(ITEMS_GetItemSeed(pItem));
                 if (!sub_6FC54690(pItem, pItemDrop))
@@ -6488,15 +6488,15 @@ int32_t __fastcall sub_6FC4C5F0(D2GameStrc* pGame, D2UnitStrc** ppUnit, D2ItemDr
                     ITEMS_SetItemStartSeed(pItem, nSeed);
                     SEED_InitLowSeed(ITEMS_GetItemSeed(pItem), nSeed);
                     ITEMS_RollItemQuality(pItem, pItemDrop);
-                    ITEMS_SetItemQuality(pItem, ITEMQUAL_NORMAL);
-                    pItemDrop->nQuality = ITEMQUAL_NORMAL;
+                    ITEMS_SetItemQuality(pItem, ITEMMODTYPE_NORMAL);
+                    pItemDrop->nQuality = ITEMMODTYPE_NORMAL;
                     sub_6FC4DC20(pGame, pItem, pItemDrop);
                 }
             }
         }
         break;
     }
-    case ITEMQUAL_MAGIC:
+    case ITEMMODTYPE_MAGIC:
     {
         nSeed = SEED_GetLowSeed(ITEMS_GetItemSeed(pItem));
         if (!sub_6FC4D5E0(ppUnit, pItemDrop))
@@ -6514,8 +6514,8 @@ int32_t __fastcall sub_6FC4C5F0(D2GameStrc* pGame, D2UnitStrc** ppUnit, D2ItemDr
             ITEMS_SetItemStartSeed(pItem, nSeed);
             SEED_InitLowSeed(ITEMS_GetItemSeed(pItem), nSeed);
             ITEMS_RollItemQuality(pItem, pItemDrop);
-            ITEMS_SetItemQuality(pItem, ITEMQUAL_SUPERIOR);
-            pItemDrop->nQuality = ITEMQUAL_SUPERIOR;
+            ITEMS_SetItemQuality(pItem, ITEMMODTYPE_HIQUALITY);
+            pItemDrop->nQuality = ITEMMODTYPE_HIQUALITY;
             nSeed = SEED_GetLowSeed(ITEMS_GetItemSeed(pItem));
             if (!sub_6FC54690(pItem, pItemDrop))
             {
@@ -6532,14 +6532,14 @@ int32_t __fastcall sub_6FC4C5F0(D2GameStrc* pGame, D2UnitStrc** ppUnit, D2ItemDr
                 ITEMS_SetItemStartSeed(pItem, nSeed);
                 SEED_InitLowSeed(ITEMS_GetItemSeed(pItem), nSeed);
                 ITEMS_RollItemQuality(pItem, pItemDrop);
-                ITEMS_SetItemQuality(pItem, ITEMQUAL_NORMAL);
-                pItemDrop->nQuality = ITEMQUAL_NORMAL;
+                ITEMS_SetItemQuality(pItem, ITEMMODTYPE_NORMAL);
+                pItemDrop->nQuality = ITEMMODTYPE_NORMAL;
                 sub_6FC4DC20(pGame, pItem, pItemDrop);
             }
         }
         break;
     }
-    case ITEMQUAL_UNIQUE:
+    case ITEMMODTYPE_UNIQUE:
     {
         ITEMS_SetFileIndex(pItem, -1);
         nSeed = SEED_GetLowSeed(ITEMS_GetItemSeed(pItem));
@@ -6681,8 +6681,8 @@ int32_t __fastcall sub_6FC4C5F0(D2GameStrc* pGame, D2UnitStrc** ppUnit, D2ItemDr
         ITEMS_SetItemStartSeed(pItem, nSeed);
         SEED_InitLowSeed(ITEMS_GetItemSeed(pItem), nSeed);
         ITEMS_RollItemQuality(pItem, pItemDrop);
-        ITEMS_SetItemQuality(pItem, ITEMQUAL_RARE);
-        pItemDrop->nQuality = ITEMQUAL_RARE;
+        ITEMS_SetItemQuality(pItem, ITEMMODTYPE_RARE);
+        pItemDrop->nQuality = ITEMMODTYPE_RARE;
 
         nSeed = SEED_GetLowSeed(ITEMS_GetItemSeed(pItem));
         if (!D2GAME_RollRareItem_6FC53360(pItem, pItemDrop))
@@ -6691,8 +6691,8 @@ int32_t __fastcall sub_6FC4C5F0(D2GameStrc* pGame, D2UnitStrc** ppUnit, D2ItemDr
             ITEMS_SetItemStartSeed(pItem, nSeed);
             SEED_InitLowSeed(ITEMS_GetItemSeed(pItem), nSeed);
             ITEMS_RollItemQuality(pItem, pItemDrop);
-            ITEMS_SetItemQuality(pItem, ITEMQUAL_MAGIC);
-            pItemDrop->nQuality = ITEMQUAL_MAGIC;
+            ITEMS_SetItemQuality(pItem, ITEMMODTYPE_MAGIC);
+            pItemDrop->nQuality = ITEMMODTYPE_MAGIC;
             nSeed = SEED_GetLowSeed(ITEMS_GetItemSeed(pItem));
             if (!sub_6FC4D5E0(ppUnit, pItemDrop))
             {
@@ -6700,8 +6700,8 @@ int32_t __fastcall sub_6FC4C5F0(D2GameStrc* pGame, D2UnitStrc** ppUnit, D2ItemDr
                 ITEMS_SetItemStartSeed(pItem, nSeed);
                 SEED_InitLowSeed(ITEMS_GetItemSeed(pItem), nSeed);
                 ITEMS_RollItemQuality(pItem, pItemDrop);
-                ITEMS_SetItemQuality(pItem, ITEMQUAL_SUPERIOR);
-                pItemDrop->nQuality = ITEMQUAL_SUPERIOR;
+                ITEMS_SetItemQuality(pItem, ITEMMODTYPE_HIQUALITY);
+                pItemDrop->nQuality = ITEMMODTYPE_HIQUALITY;
                 nSeed = SEED_GetLowSeed(ITEMS_GetItemSeed(pItem));
                 if (!sub_6FC54690(pItem, pItemDrop))
                 {
@@ -6709,8 +6709,8 @@ int32_t __fastcall sub_6FC4C5F0(D2GameStrc* pGame, D2UnitStrc** ppUnit, D2ItemDr
                     ITEMS_SetItemStartSeed(pItem, nSeed);
                     SEED_InitLowSeed(ITEMS_GetItemSeed(pItem), nSeed);
                     ITEMS_RollItemQuality(pItem, pItemDrop);
-                    ITEMS_SetItemQuality(pItem, ITEMQUAL_NORMAL);
-                    pItemDrop->nQuality = ITEMQUAL_NORMAL;
+                    ITEMS_SetItemQuality(pItem, ITEMMODTYPE_NORMAL);
+                    pItemDrop->nQuality = ITEMMODTYPE_NORMAL;
                     sub_6FC4DC20(pGame, pItem, pItemDrop);
                 }
             }
@@ -6718,7 +6718,7 @@ int32_t __fastcall sub_6FC4C5F0(D2GameStrc* pGame, D2UnitStrc** ppUnit, D2ItemDr
 
         break;
     }
-    case ITEMQUAL_CRAFT:
+    case ITEMMODTYPE_CRAFTED:
     {
         ITEMS_AssignRarePrefix(pItem, 0);
         ITEMS_AssignRareSuffix(pItem, 0);
@@ -6730,13 +6730,13 @@ int32_t __fastcall sub_6FC4C5F0(D2GameStrc* pGame, D2UnitStrc** ppUnit, D2ItemDr
             ITEMS_SetItemStartSeed(pItem, nSeed);
             SEED_InitLowSeed(ITEMS_GetItemSeed(pItem), nSeed);
             ITEMS_RollItemQuality(pItem, pItemDrop);
-            ITEMS_SetItemQuality(pItem, ITEMQUAL_NORMAL);
-            pItemDrop->nQuality = ITEMQUAL_NORMAL;
+            ITEMS_SetItemQuality(pItem, ITEMMODTYPE_NORMAL);
+            pItemDrop->nQuality = ITEMMODTYPE_NORMAL;
             sub_6FC4DC20(pGame, pItem, pItemDrop);
         }
         break;
     }
-    case ITEMQUAL_TEMPERED:
+    case ITEMMODTYPE_TEMPERED:
     {
         ITEMS_AssignRarePrefix(pItem, 0);
         ITEMS_AssignRareSuffix(pItem, 0);
@@ -6756,13 +6756,13 @@ int32_t __fastcall sub_6FC4C5F0(D2GameStrc* pGame, D2UnitStrc** ppUnit, D2ItemDr
             ITEMS_SetItemStartSeed(pItem, nSeed);
             SEED_InitLowSeed(ITEMS_GetItemSeed(pItem), nSeed);
             ITEMS_RollItemQuality(pItem, pItemDrop);
-            ITEMS_SetItemQuality(pItem, ITEMQUAL_NORMAL);
-            pItemDrop->nQuality = ITEMQUAL_NORMAL;
+            ITEMS_SetItemQuality(pItem, ITEMMODTYPE_NORMAL);
+            pItemDrop->nQuality = ITEMMODTYPE_NORMAL;
             sub_6FC4DC20(pGame, pItem, pItemDrop);
         }
         break;
     }
-    case ITEMQUAL_SET:
+    case ITEMMODTYPE_SET:
     {
         ITEMS_SetFileIndex(pItem, -1);
 
@@ -6779,8 +6779,8 @@ int32_t __fastcall sub_6FC4C5F0(D2GameStrc* pGame, D2UnitStrc** ppUnit, D2ItemDr
             ITEMS_SetItemStartSeed(pItem, nSeed);
             SEED_InitLowSeed(ITEMS_GetItemSeed(pItem), nSeed);
             ITEMS_RollItemQuality(pItem, pItemDrop);
-            ITEMS_SetItemQuality(pItem, ITEMQUAL_MAGIC);
-            pItemDrop->nQuality = ITEMQUAL_MAGIC;
+            ITEMS_SetItemQuality(pItem, ITEMMODTYPE_MAGIC);
+            pItemDrop->nQuality = ITEMMODTYPE_MAGIC;
 
             nSeed = SEED_GetLowSeed(ITEMS_GetItemSeed(pItem));
             if (!sub_6FC4D5E0(ppUnit, pItemDrop) && !sub_6FC4E430(pGame, pItemDrop, ppUnit, &nSeed))

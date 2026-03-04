@@ -3063,7 +3063,7 @@ D2UnitStrc* __fastcall D2GAME_CreateLinkPortal_6FD13B20(D2GameStrc* pGame, D2Uni
 
     pLinkPortal->pObjectData->InteractType = nLocalLevelId;
     UNITS_SetObjectPortalFlags(pLinkPortal, UNITS_GetObjectPortalFlags(pLinkPortal) | 3);
-    UNITS_ChangeAnimMode(pLinkPortal, OBJMODE_OPENED);
+    UNITS_ChangeAnimMode(pLinkPortal, OBJECT_MODE_OPENED);
     sub_6FCBC9C0(pPortal, pLinkPortal);
     UNITS_StoreOwner(pPortal, pLinkPortal);
     UNITS_StoreOwner(pLinkPortal, pPortal);

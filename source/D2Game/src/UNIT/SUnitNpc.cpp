@@ -204,7 +204,7 @@ D2UnitStrc* __fastcall D2GAME_NPC_GenerateStoreItem_6FCC6A60(D2UnitStrc* pNpc, i
             int32_t bValidItem = 1;
 
             pItem = D2GAME_CreateItemUnit_6FC501A0(pNpc, nItemId, pGame, 4u, nItemQuality, 0, 1u, nItemLevel, 0, 0, 0);
-            if (ITEMS_GetItemQuality(pItem) == ITEMQUAL_INFERIOR)
+            if (ITEMS_GetItemQuality(pItem) == ITEMMODTYPE_LOWQUALITY)
             {
                 D2LowQualityItemsTxt* pLowQualityItemsTxtRecord = DATATBLS_GetLowQualityItemsTxtRecord(ITEMS_GetFileIndex(pItem));
                 if (!_strcmpi(pLowQualityItemsTxtRecord->szName, "Cracked"))
@@ -234,7 +234,7 @@ D2UnitStrc* __fastcall D2GAME_NPC_GenerateStoreItem_6FCC6A60(D2UnitStrc* pNpc, i
         else
         {
             ITEMS_RemoveFromAllPlayers(pGame, pItem);
-            nItemQuality = ITEMQUAL_NORMAL;
+            nItemQuality = ITEMMODTYPE_NORMAL;
             pItem = nullptr;
         }
 
@@ -407,21 +407,21 @@ void __fastcall D2GAME_NPC_FillStoreInventory_6FCC7100(D2GameStrc* pGame, D2Unit
                 {
                     const uint32_t nQualityRoll = ITEMS_RollRandomNumber(pSeed) % 100;
 
-                    int32_t nQuality = ITEMQUAL_NORMAL;
+                    int32_t nQuality = ITEMMODTYPE_NORMAL;
                     if (nItemLevel >= 5)
                     {
                         if (nItemLevel >= 10)
                         {
                             if (nQualityRoll >= 75)
                             {
-                                nQuality = ITEMQUAL_SUPERIOR;
+                                nQuality = ITEMMODTYPE_HIQUALITY;
                             }
                         }
                         else
                         {
                             if (nQualityRoll > 85)
                             {
-                                nQuality = ITEMQUAL_SUPERIOR;
+                                nQuality = ITEMMODTYPE_HIQUALITY;
                             }
                         }
                     }
@@ -429,7 +429,7 @@ void __fastcall D2GAME_NPC_FillStoreInventory_6FCC7100(D2GameStrc* pGame, D2Unit
                     {
                         if (nQualityRoll > 90)
                         {
-                            nQuality = ITEMQUAL_INFERIOR;
+                            nQuality = ITEMMODTYPE_LOWQUALITY;
                         }
                     }
 
@@ -458,7 +458,7 @@ void __fastcall D2GAME_NPC_FillStoreInventory_6FCC7100(D2GameStrc* pGame, D2Unit
                     const int32_t nMagicItems = pNpcRecord->npcTrade.pProxy.pItemCache[i].nMagicMin + ITEMS_RollLimitedRandomNumber(pSeed, nMinItems + pNpcRecord->npcTrade.pProxy.pItemCache[i].nMagicMax - pNpcRecord->npcTrade.pProxy.pItemCache[i].nMagicMin);
                     for (int32_t j = 0; j < nMagicItems; ++j)
                     {
-                        if (!D2GAME_NPC_GenerateStoreItem_6FCC6A60(pNpc, pNpcRecord->npcTrade.pProxy.pItemCache[i].dwCode, pGame, 1, ITEMQUAL_MAGIC, nItemLevel, nLevel))
+                        if (!D2GAME_NPC_GenerateStoreItem_6FCC6A60(pNpc, pNpcRecord->npcTrade.pProxy.pItemCache[i].dwCode, pGame, 1, ITEMMODTYPE_MAGIC, nItemLevel, nLevel))
                         {
                             ++nSpawnedItems;
                         }
@@ -470,7 +470,7 @@ void __fastcall D2GAME_NPC_FillStoreInventory_6FCC7100(D2GameStrc* pGame, D2Unit
 
     for (int32_t i = 0; i < pNpcRecord->npcTrade.pProxy.nPerms; ++i)
     {
-        D2UnitStrc* pStoreItem = D2GAME_NPC_GenerateStoreItem_6FCC6A60(pNpc, pNpcRecord->npcTrade.pProxy.pPermCache[i], pGame, 1, ITEMQUAL_NORMAL, nItemLevel, nLevel);
+        D2UnitStrc* pStoreItem = D2GAME_NPC_GenerateStoreItem_6FCC6A60(pNpc, pNpcRecord->npcTrade.pProxy.pPermCache[i], pGame, 1, ITEMMODTYPE_NORMAL, nItemLevel, nLevel);
         if (pStoreItem)
         {
             const int32_t nItemCode = DATATBLS_GetItemRecordFromItemCode(pTrade->pProxy.pPermCache[i], &nUnused)->dwCode;
@@ -611,7 +611,7 @@ int32_t __fastcall D2GAME_STORES_SellItem_6FCC7680(D2GameStrc* pGame, D2UnitStrc
 
     int32_t bReSellAble = 1;
 
-    if (ITEMS_GetItemQuality(pItem) == ITEMQUAL_INFERIOR)
+    if (ITEMS_GetItemQuality(pItem) == ITEMMODTYPE_LOWQUALITY)
     {
         D2LowQualityItemsTxt* pLowQualityItemsTxtRecord = DATATBLS_GetLowQualityItemsTxtRecord(ITEMS_GetFileIndex(pItem));
         if (!_strcmpi(pLowQualityItemsTxtRecord->szName, "Cracked"))
@@ -645,7 +645,7 @@ int32_t __fastcall D2GAME_STORES_SellItem_6FCC7680(D2GameStrc* pGame, D2UnitStrc
         bReSellAble = 0;
     }
 
-    if (pItem->dwUnitType == UNIT_ITEM && ITEMS_GetItemQuality(pItem) == ITEMQUAL_UNIQUE)
+    if (pItem->dwUnitType == UNIT_ITEM && ITEMS_GetItemQuality(pItem) == ITEMMODTYPE_UNIQUE)
     {
         D2UniqueItemsTxt* pUniqueItemsTxtRecord = ITEMS_GetUniqueItemsTxtRecord(ITEMS_GetFileIndex(pItem));
         if (pUniqueItemsTxtRecord && pUniqueItemsTxtRecord->dwUniqueItemFlags & gdwBitMasks[UNIQUEITEMSFLAGINDEX_CARRY1])
@@ -2062,7 +2062,7 @@ int32_t __fastcall NPC_HandleDialogMessage(D2GameStrc* pGame, D2UnitStrc* pPlaye
         }
 
         D2UnitStrc* pInput = SUNIT_GetServerUnit(pGame, UNIT_ITEM, nItemGUID);
-        if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A1Q3, QFLAG_REWARDPENDING))
+        if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty], TOOLS_OF_THE_TRADE_COMPLETE, QFLAG_REWARDPENDING))
         {
             packet58.unk0x05 = 7;
             D2GAME_SendPacket0x58_6FC3F520(pClient, &packet58);
@@ -2105,7 +2105,7 @@ int32_t __fastcall NPC_HandleDialogMessage(D2GameStrc* pGame, D2UnitStrc* pPlaye
             return 0;
         }
 
-        itemDrop.nQuality = ITEMQUAL_RARE;
+        itemDrop.nQuality = ITEMMODTYPE_RARE;
         itemDrop.nItemLvl = ITEMS_GetItemLevelForNewItem(pPlayer, 0);
         if (itemDrop.nItemLvl > 5)
         {
@@ -2148,7 +2148,7 @@ int32_t __fastcall NPC_HandleDialogMessage(D2GameStrc* pGame, D2UnitStrc* pPlaye
     }
     case MONSTER_WARRIV1:
     {
-        if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A1Q6, QFLAG_REWARDGRANTED))
+        if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty], SISTERS_TO_THE_SLAUGHTER_COMPLETE, QFLAG_REWARDGRANTED))
         {
             return 0;
         }
@@ -2171,7 +2171,7 @@ int32_t __fastcall NPC_HandleDialogMessage(D2GameStrc* pGame, D2UnitStrc* pPlaye
     }
     case MONSTER_MESHIF1:
     {
-        if (nType || !QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A2Q6, QFLAG_REWARDGRANTED))
+        if (nType || !QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty], SEVEN_TOMBS_COMPLETE, QFLAG_REWARDGRANTED))
         {
             return 0;
         }
@@ -2197,7 +2197,7 @@ int32_t __fastcall NPC_HandleDialogMessage(D2GameStrc* pGame, D2UnitStrc* pPlaye
     }
     case MONSTER_TYRAEL2:
     {
-        if (nType || !pGame->bExpansion || !QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A4Q2, QFLAG_REWARDGRANTED))
+        if (nType || !pGame->bExpansion || !QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty], TERRORS_END_COMPLETE, QFLAG_REWARDGRANTED))
         {
             return 0;
         }
@@ -2232,7 +2232,7 @@ int32_t __fastcall NPC_HandleDialogMessage(D2GameStrc* pGame, D2UnitStrc* pPlaye
         }
 
         D2UnitStrc* pInput = SUNIT_GetServerUnit(pGame, UNIT_ITEM, nItemGUID);
-        if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A5Q1, QFLAG_REWARDPENDING))
+        if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty], STOP_THE_SIEGE_COMPLETE, QFLAG_REWARDPENDING))
         {
             packet58.unk0x05 = 7;
             D2GAME_SendPacket0x58_6FC3F520(pClient, &packet58);
@@ -2274,7 +2274,7 @@ int32_t __fastcall NPC_HandleDialogMessage(D2GameStrc* pGame, D2UnitStrc* pPlaye
 
         int32_t nSockets = ITEMS_GetMaxSockets(pOutput);
         const int32_t nQuality = ITEMS_GetItemQuality(pOutput);
-        if (nQuality == ITEMQUAL_MAGIC)
+        if (nQuality == ITEMMODTYPE_MAGIC)
         {
             if (nSockets > 2)
             {
@@ -2283,7 +2283,7 @@ int32_t __fastcall NPC_HandleDialogMessage(D2GameStrc* pGame, D2UnitStrc* pPlaye
 
             nSockets = ITEMS_RollLimitedRandomNumber(ITEMS_GetItemSeed(pOutput), nSockets) + 1;
         }
-        else if (nQuality > ITEMQUAL_MAGIC && nQuality <= ITEMQUAL_TEMPERED && nSockets > 1)
+        else if (nQuality > ITEMMODTYPE_MAGIC && nQuality <= ITEMMODTYPE_TEMPERED && nSockets > 1)
         {
             nSockets = 1;
         }
@@ -2328,7 +2328,7 @@ int32_t __fastcall NPC_HandleDialogMessage(D2GameStrc* pGame, D2UnitStrc* pPlaye
         }
 
         D2UnitStrc* pInput = SUNIT_GetServerUnit(pGame, UNIT_ITEM, nItemGUID);
-        if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty], QUESTSTATEFLAG_A5Q4, QFLAG_REWARDPENDING))
+        if (!QUESTRECORD_GetQuestState(UNITS_GetPlayerData(pPlayer)->pQuestData[pGame->nDifficulty], NIHLATHAKS_SECRET_COMPLETE, QFLAG_REWARDPENDING))
         {
             packet58.unk0x05 = 7;
             D2GAME_SendPacket0x58_6FC3F520(pClient, &packet58);
@@ -2540,7 +2540,7 @@ void __fastcall D2GAME_STORES_FillGamble_6FCCA9F0(D2GameStrc* pGame, D2UnitStrc*
             }
         }
 
-        int32_t nItemQuality = ITEMQUAL_MAGIC;
+        int32_t nItemQuality = ITEMMODTYPE_MAGIC;
         if (nHighQualityChance > 0)
         {
             const uint32_t nQualityRoll = ITEMS_RollRandomNumber(pSeed) % 100000;
@@ -2548,11 +2548,11 @@ void __fastcall D2GAME_STORES_FillGamble_6FCCA9F0(D2GameStrc* pGame, D2UnitStrc*
             {
                 if (nQualityRoll >= pDifficultyLevelsTxtRecord->dwGambleUniq)
                 {
-                    nItemQuality = (nQualityRoll >= (pDifficultyLevelsTxtRecord->dwGambleUniq + pDifficultyLevelsTxtRecord->dwGambleSet)) ? ITEMQUAL_RARE : ITEMQUAL_SET;
+                    nItemQuality = (nQualityRoll >= (pDifficultyLevelsTxtRecord->dwGambleUniq + pDifficultyLevelsTxtRecord->dwGambleSet)) ? ITEMMODTYPE_RARE : ITEMMODTYPE_SET;
                 }
                 else
                 {
-                    nItemQuality = ITEMQUAL_UNIQUE;
+                    nItemQuality = ITEMMODTYPE_UNIQUE;
                 }
             }
         }
